@@ -195,15 +195,27 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--titles")
     ap.add_argument("--frozen", default="")
     ap.add_argument("--collect-titles", metavar="ROOT")
+    ap.add_argument("--no-git", action="store_true", help="28日以内にコミットのあったページを外さない")
     args = ap.parse_args(argv)
     if args.collect_titles:
         print(json.dumps(collect_titles(pathlib.Path(args.collect_titles)), ensure_ascii=False, indent=1))
         return 0
     snap = json.loads(pathlib.Path(args.snapshot).read_text())
     titles = json.loads(pathlib.Path(args.titles).read_text()) if args.titles else {}
+    import datetime as dt
+    import ledger
+    repo = str(pathlib.Path(__file__).resolve().parents[2])
+    run_date = dt.date.fromisoformat(snap["meta"]["run_date"])
+    ledger_path = client.data_dir() / "改善台帳.md"
+    ledger.ensure_ledger(ledger_path)
+    verdicts = [] if snap.get("meta", {}).get("incomplete") else ledger.apply_results(
+        ledger_path, snap.get("page_windows", []),
+        touched_fn=lambda a, b: ledger.touched_pages(a, b, cwd=repo))
     frozen = {normalize_page(p) for p in args.frozen.split(",") if p.strip()}
+    frozen |= {normalize_page(r["ページ"]) for r in ledger.read_ledger(ledger_path) if not r["判定"]}
+    if not args.no_git:
+        frozen |= ledger.touched_pages(run_date - dt.timedelta(days=28), run_date, cwd=repo)
     cands = find_candidates(snap, frozen, titles)
-    verdicts = snap.get("verdicts", [])
     report_dir = client.data_dir() / "reports"
     report_dir.mkdir(parents=True, exist_ok=True)
     path = report_dir / f"{snap['meta']['run_date']}.md"

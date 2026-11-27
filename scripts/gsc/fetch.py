@@ -129,7 +129,10 @@ def main(argv: list[str] | None = None, page_windows: list[dict] | None = None) 
     except client.AuthError as e:
         print(str(e))
         return 3
-    snap = collect(client.build_service(creds), args.date, page_windows or [])
+    if page_windows is None:
+        import ledger
+        page_windows = ledger.prepare_windows(client.data_dir() / "改善台帳.md", args.date)
+    snap = collect(client.build_service(creds), args.date, page_windows)
     problems = check_complete(snap)
     snap["meta"]["incomplete"] = bool(problems)
     snap["meta"]["problems"] = problems
