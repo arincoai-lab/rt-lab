@@ -56,6 +56,10 @@ jobs:
       - name: Radiology department game checks
         run: node scripts/test-rad-dept-sim.js
 
+      # Search Console 週次点検（規則・判定・台帳。API には触れない・依存なし）
+      - name: GSC weekly analysis checks
+        run: python3 -m unittest discover -s scripts/gsc/tests -v
+
       - name: Generated blocks are up to date
         run: |
           node scripts/generate-related.js --check
