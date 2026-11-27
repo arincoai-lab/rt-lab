@@ -32,10 +32,34 @@ def windows(run_date: dt.date) -> dict[str, tuple[dt.date, dt.date]]:
     }
 
 
-def _with_page(rows: list[dict], page_index: int) -> list[dict]:
+def merge_page_rows(rows: list[dict], page_index: int) -> list[dict]:
+    """同じページの URL のゆれ（#見出しへのジャンプリンクなど）を1行にまとめる。
+
+    クリックは足す。表示と順位は飾りのない URL の行を使う（ジャンプリンクは本体の結果と一緒に
+    表示されるので、表示まで足すと CTR が実際より低く出る）。飾りのない行がなければ、表示が最多の行を使う。
+    """
+    groups: dict[tuple, list[dict]] = {}
     for r in rows:
-        r["page"] = normalize_page(r["keys"][page_index])
-    return rows
+        keys = list(r["keys"])
+        page = normalize_page(keys[page_index])
+        keys[page_index] = page
+        groups.setdefault(tuple(keys), []).append(r)
+    out = []
+    for keys, rs in groups.items():
+        page = keys[page_index]
+        plain = [r for r in rs if "#" not in r["keys"][page_index] and "?" not in r["keys"][page_index]]
+        base = max(plain or rs, key=lambda r: r["impressions"])
+        clicks = sum(r["clicks"] for r in rs)
+        imps = base["impressions"]
+        out.append({"keys": list(keys), "page": page, "clicks": clicks, "impressions": imps,
+                    "ctr": clicks / imps if imps else 0.0, "position": base["position"],
+                    "variant_impressions": sum(r["impressions"] for r in rs) - imps,
+                    "urls": [r["keys"][page_index] for r in rs]})
+    return out
+
+
+def _with_page(rows: list[dict], page_index: int) -> list[dict]:
+    return merge_page_rows(rows, page_index)
 
 
 def _sum_row(rows: list[dict]) -> dict:

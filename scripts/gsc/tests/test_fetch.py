@@ -61,6 +61,37 @@ class SaveSnapshotTest(unittest.TestCase):
             self.assertEqual(json.loads(p1.read_text())["meta"]["run_date"], "2026-11-30")
 
 
+class MergeVariantsTest(unittest.TestCase):
+    def r(self, url, clicks, imps, pos):
+        return {"keys": [url], "clicks": clicks, "impressions": imps, "ctr": 0, "position": pos}
+
+    def test_merges_anchor_variants(self):
+        rows = [self.r("https://rt-ai-lab.com/blog/c/", 131, 1828, 4.6),
+                self.r("https://rt-ai-lab.com/blog/c/#why", 1, 522, 4.8),
+                self.r("https://rt-ai-lab.com/blog/c/#idr", 0, 494, 4.9),
+                self.r("https://rt-ai-lab.com/x/", 5, 50, 7.0)]
+        got = {m["page"]: m for m in fetch.merge_page_rows(rows, page_index=0)}
+        self.assertEqual(len(got), 2)
+        c = got["/blog/c/"]
+        self.assertEqual(c["clicks"], 132)
+        self.assertEqual(c["impressions"], 1828)
+        self.assertEqual(c["position"], 4.6)
+        self.assertEqual(c["variant_impressions"], 1016)
+        self.assertAlmostEqual(c["ctr"], 132 / 1828)
+
+    def test_only_anchor_rows_uses_largest(self):
+        rows = [self.r("https://rt-ai-lab.com/y/#a", 0, 30, 9.0), self.r("https://rt-ai-lab.com/y/#b", 1, 80, 8.0)]
+        (m,) = fetch.merge_page_rows(rows, page_index=0)
+        self.assertEqual((m["clicks"], m["impressions"], m["position"]), (1, 80, 8.0))
+
+    def test_merges_query_page_by_pair(self):
+        rows = [{"keys": ["q", "https://rt-ai-lab.com/c/"], "clicks": 2, "impressions": 10, "ctr": 0, "position": 3.0},
+                {"keys": ["q", "https://rt-ai-lab.com/c/#a"], "clicks": 1, "impressions": 9, "ctr": 0, "position": 3.0},
+                {"keys": ["r", "https://rt-ai-lab.com/c/"], "clicks": 0, "impressions": 4, "ctr": 0, "position": 6.0}]
+        got = fetch.merge_page_rows(rows, page_index=1)
+        self.assertEqual(sorted((m["keys"][0], m["clicks"]) for m in got), [("q", 3), ("r", 0)])
+
+
 class CollectTest(unittest.TestCase):
     def test_collect_adds_normalized_page_and_windows(self):
         calls = []
