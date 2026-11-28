@@ -114,3 +114,19 @@ class CollectTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewFixesFetchTest(unittest.TestCase):
+    def test_plain_variants_sum_impressions(self):
+        rows = [{"keys": ["https://rt-ai-lab.com/x/"], "clicks": 10, "impressions": 500, "ctr": 0, "position": 5.0},
+                {"keys": ["https://rt-ai-lab.com/x/index.html"], "clicks": 10, "impressions": 300, "ctr": 0, "position": 7.0},
+                {"keys": ["https://rt-ai-lab.com/x/#a"], "clicks": 1, "impressions": 400, "ctr": 0, "position": 5.0}]
+        (mrow,) = fetch.merge_page_rows(rows, page_index=0)
+        self.assertEqual((mrow["clicks"], mrow["impressions"]), (21, 800))
+        self.assertAlmostEqual(mrow["position"], (5.0 * 500 + 7.0 * 300) / 800)
+
+    def test_main_network_error_exit_4(self):
+        from unittest import mock
+        with mock.patch.object(fetch.client, "load_credentials", return_value=object()), \
+             mock.patch.object(fetch.client, "build_service", side_effect=OSError("network down")):
+            self.assertEqual(fetch.main(["--date", "2026-11-30"], page_windows=[]), 4)

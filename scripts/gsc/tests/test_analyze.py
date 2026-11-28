@@ -147,3 +147,20 @@ class TitlesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewFixesAnalyzeTest(unittest.TestCase):
+    def test_r3_zero_clicks_not_falling(self):
+        s = snapshot()
+        s["pages_cur28"].append(prow("/zero/", 0, 300, 9.0))
+        s["pages_prev28"].append(prow("/zero/", 0, 310, 9.0))
+        c = analyze.find_candidates(s, set(), TITLES)
+        self.assertNotIn("/zero/", [x["page"] for x in c["r3"]])
+
+    def test_r3_flags_page_missing_from_current(self):
+        s = snapshot()
+        s["pages_prev28"].append(prow("/gone/", 40, 800, 6.0))
+        c = analyze.find_candidates(s, set(), TITLES)
+        gone = [x for x in c["r3"] if x["page"] == "/gone/"]
+        self.assertEqual(len(gone), 1)
+        self.assertEqual((gone[0]["clicks"], gone[0]["impressions"]), (0, 0))

@@ -31,6 +31,7 @@ BASE_DAYS = 28
 AFTER_OFFSET = 3
 AFTER_DAYS = 28
 DATA_LAG = 3
+SITEWIDE_FILES = 10
 _SPLIT = re.compile(r"(?<!\\)\|")
 
 
@@ -110,27 +111,40 @@ def deploy_date(pr_number: int, runner=subprocess.run) -> dt.date | None:
 
 def touched_pages(since: dt.date, until: dt.date, runner=subprocess.run, cwd: str | None = None) -> set[str]:
     """origin/main で、期間中にコミットがあったページ（`<dir>/index.html` → `/<dir>/`）。"""
-    res = runner(["git", "log", "origin/main", f"--since={since}", f"--until={until} 23:59:59",
-                  "--name-only", "--format="], capture_output=True, text=True, cwd=cwd)
+    got = runner(["git", "fetch", "origin", "main"], capture_output=True, text=True, cwd=cwd)
+    if got.returncode != 0:
+        raise RuntimeError("git fetch に失敗（最新のコミットが分からないので判定しない）")
+    # rt-lab はマージコミットで取り込むので、main に入った日（--first-parent）とマージで入ったファイル（-m）で見る
+    res = runner(["git", "log", "origin/main", "--first-parent", "-m", f"--since={since}",
+                  f"--until={until} 23:59:59", "--name-only", "--format=@@%H"], capture_output=True, text=True, cwd=cwd)
     if res.returncode != 0:
         raise RuntimeError("git log に失敗（コミットの有無が分からないので判定しない）")
-    return {normalize_page(p) for p in res.stdout.splitlines() if p.strip().endswith("index.html")}
+    pages: set[str] = set()
+    for block in res.stdout.split("@@")[1:]:
+        files = [f.strip() for f in block.splitlines()[1:] if f.strip().endswith("index.html")]
+        # 10ページ以上を一度に変えたコミットはサイト全体のひな形の変更（favicon・関連リンクなど）とみなし数えない
+        if len(files) < SITEWIDE_FILES:
+            pages |= {normalize_page(f) for f in files}
+    return pages
 
 
 def _fmt_base(r: dict) -> str:
-    return f"{r['impressions']}/{r['ctr']:.2%}/{r['position']:.1f}"
+    pos = "—" if r.get("position") is None else f"{r['position']:.1f}"
+    return f"{r['impressions']}/{r['ctr']:.2%}/{pos}"
 
 
 def _parse_base(s: str) -> dict | None:
-    mt = re.match(r"\s*(\d+)/([\d.]+)%/([\d.]+)\s*$", s or "")
+    mt = re.match(r"\s*(\d+)/([\d.]+)%/([\d.]+|—)\s*$", s or "")
     if not mt:
         return None
-    imps, ctr, pos = int(mt.group(1)), float(mt.group(2)) / 100, float(mt.group(3))
+    imps, ctr = int(mt.group(1)), float(mt.group(2)) / 100
+    pos = None if mt.group(3) == "—" else float(mt.group(3))
     return {"impressions": imps, "ctr": ctr, "position": pos, "clicks": round(imps * ctr)}
 
 
 def judge(entry: dict, base: dict, after: dict, touched: bool) -> tuple[str, str]:
-    metric = "ctr" if entry.get("kind", entry.get("種類")) == "R1" else "clicks"
+    kind = entry.get("kind", entry.get("種類"))
+    metric = "ctr" if kind == "R1" else "clicks"
     label = {"ctr": "CTR", "clicks": "クリック"}[metric]
     fmt = (lambda v: f"{v:.1%}") if metric == "ctr" else (lambda v: f"{v}")
     change = f"{label} {fmt(base[metric])}→{fmt(after[metric])}、表示 {base['impressions']}→{after['impressions']}"
@@ -138,12 +152,14 @@ def judge(entry: dict, base: dict, after: dict, touched: bool) -> tuple[str, str
         return "判定不能", f"判定期間中に同じページへ別のコミットがあった（{change}）"
     if base["impressions"] < MIN_IMPRESSIONS or after["impressions"] < MIN_IMPRESSIONS:
         return "判定不能", f"表示が {MIN_IMPRESSIONS} 未満の期間がある（{change}）"
-    if base["position"] is not None and after["position"] is not None and \
+    # 順位の動きで判定不能にするのは R1 だけ（R2 は順位を上げるための直しなので、順位が動いて当然）
+    if kind == "R1" and base["position"] is not None and after["position"] is not None and \
             abs(after["position"] - base["position"]) >= POSITION_SHIFT:
         return "判定不能", f"順位が {base['position']:.1f}→{after['position']:.1f} と ±{POSITION_SHIFT:.0f} 以上動いた（{change}）"
     b, a = base[metric], after[metric]
     effective = a > 0 if b == 0 else a / b >= RATIO
-    return ("効いた" if effective else "効かない"), change
+    note = "（R3 は仮の規則: 前の水準に戻ったかではなく、クリック1.2倍で見ている）" if kind == "R3" else ""
+    return ("効いた" if effective else "効かない"), change + note
 
 
 def _num(row: dict) -> int:
@@ -167,7 +183,7 @@ def prepare_windows(path: pathlib.Path, today: dt.date, deploy_fn=deploy_date) -
             update_cells(path, _num(row), {"本番日": str(d), "判定日": str(d + dt.timedelta(days=AFTER_OFFSET + AFTER_DAYS - 1 + DATA_LAG)), "メモ": ""})
         d = dt.date.fromisoformat(row["本番日"])
         page = normalize_page(row["ページ"])
-        if not _parse_base(row["基準(表示/CTR/順位)"]):
+        if not _parse_base(row["基準(表示/CTR/順位)"]) and d - dt.timedelta(days=1) <= today - dt.timedelta(days=DATA_LAG):
             wins.append({"number": _num(row), "which": "base", "page": page,
                          "start": str(d - dt.timedelta(days=BASE_DAYS)), "end": str(d - dt.timedelta(days=1))})
         a_start, a_end = d + dt.timedelta(days=AFTER_OFFSET), d + dt.timedelta(days=AFTER_OFFSET + AFTER_DAYS - 1)

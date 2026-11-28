@@ -44,14 +44,22 @@ def _request():
 
 
 def _save_token(creds, path: pathlib.Path) -> None:
-    path.write_text(creds.to_json())
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        f.write(creds.to_json())
     path.chmod(0o600)
 
 
 def load_credentials(interactive: bool = False):
     """保存済みトークンを読み、必要なら更新する。interactive=True のときだけブラウザで同意する。"""
     token = config_dir() / "token.json"
-    creds = _creds_from_file(token) if token.exists() else None
+    try:
+        creds = _creds_from_file(token) if token.exists() else None
+    except (ValueError, OSError) as e:
+        if not interactive:
+            raise AuthError(f"{REAUTH_HINT}（トークンを読めない: {type(e).__name__}）") from e
+        creds = None
     if creds is not None and creds.expired and creds.refresh_token:
         try:
             creds.refresh(_request())

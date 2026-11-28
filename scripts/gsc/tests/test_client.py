@@ -91,3 +91,19 @@ class ClientTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewFixesClientTest(unittest.TestCase):
+    def test_corrupt_token_is_auth_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            pathlib.Path(d, "token.json").write_text("not json")
+            with mock.patch.dict(os.environ, {"RTLAB_GSC_DIR": d}), \
+                 mock.patch.object(client, "_creds_from_file", side_effect=ValueError("bad")):
+                with self.assertRaises(client.AuthError):
+                    client.load_credentials(interactive=False)
+
+    def test_save_token_creates_dir_with_0600(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d, "sub", "token.json")
+            client._save_token(mock.Mock(to_json=lambda: "{}"), path)
+            self.assertEqual(path.stat().st_mode & 0o777, 0o600)

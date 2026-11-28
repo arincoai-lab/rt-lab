@@ -96,10 +96,20 @@ def find_candidates(snapshot: dict, frozen_pages: set[str], titles: dict[str, di
             out["r2"].append(_cand(p, "R2", max(0.0, p["impressions"] * (target - ctr)), qp))
         b = prev.get(p["page"])
         if b and b["impressions"] >= R3_MIN_PREV_IMPRESSIONS and (
-                p["clicks"] <= b["clicks"] * (1 - R3_DROP) or p["impressions"] <= b["impressions"] * (1 - R3_DROP)):
+                (b["clicks"] > 0 and p["clicks"] <= b["clicks"] * (1 - R3_DROP))
+                or p["impressions"] <= b["impressions"] * (1 - R3_DROP)):
             c = _cand(p, "R3", b["clicks"] - p["clicks"], qp)
             c["prev"] = {"clicks": b["clicks"], "impressions": b["impressions"], "position": b["position"]}
             out["r3"].append(c)
+    cur_pages = {p["page"] for p in cur}
+    for page, b in prev.items():  # 検索結果から消えたページ（前はあって今はない）
+        if page in cur_pages or page in frozen_pages or b["impressions"] < R3_MIN_PREV_IMPRESSIONS:
+            continue
+        gone = {"page": page, "clicks": 0, "impressions": 0, "position": b["position"]}
+        c = _cand(gone, "R3", b["clicks"], qp)
+        c["prev"] = {"clicks": b["clicks"], "impressions": b["impressions"], "position": b["position"]}
+        c["missing"] = True
+        out["r3"].append(c)
     for k in ("r1", "r2", "r3"):
         out[k].sort(key=lambda c: -c["expected_gain"])
     for q in snapshot.get("queries_cur28", []):

@@ -133,7 +133,7 @@ class GhGitTest(unittest.TestCase):
         self.assertIsNone(ledger.deploy_date(50, runner=run))
 
     def test_touched_pages_maps_index_html(self):
-        run = FakeRun({"git log": (0, "blog/x/index.html\nassets/site.css\nindex.html\n\ntool/index.html\n")})
+        run = FakeRun({"fetch": (0, ""), "git log": (0, "@@c1\nblog/x/index.html\nassets/site.css\nindex.html\n\n@@c2\ntool/index.html\n")})
         got = ledger.touched_pages(D(2026, 11, 1), D(2026, 11, 28), runner=run)
         self.assertEqual(got, {"/blog/x/", "/", "/tool/"})
 
@@ -179,3 +179,49 @@ class WindowsFlowTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewFixesLedgerTest(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.TemporaryDirectory()
+        self.path = pathlib.Path(self.d.name, "改善台帳.md")
+        self.path.write_text(LEDGER)
+
+    def tearDown(self):
+        self.d.cleanup()
+
+    def test_touched_pages_fetches_and_follows_first_parent(self):
+        run = FakeRun({"fetch": (0, ""), "git log": (0, "blog/x/index.html\n")})
+        ledger.touched_pages(D(2026, 11, 1), D(2026, 11, 28), runner=run)
+        self.assertEqual(run.calls[0][:3], ["git", "fetch", "origin"])
+        log = next(c for c in run.calls if c[1] == "log")
+        self.assertIn("--first-parent", log)
+        self.assertIn("-m", log)
+
+    def test_r2_position_rise_still_judged(self):
+        v, _ = ledger.judge({"kind": "R2"}, m(300, 0.01, 12.0, clicks=3), m(600, 0.05, 6.0, clicks=30), touched=False)
+        self.assertEqual(v, "効いた")
+
+    def test_apply_results_handles_empty_base(self):
+        wins = ledger.prepare_windows(self.path, D(2026, 11, 30), deploy_fn=lambda pr: D(2026, 11, 2))
+        res = [{**w, "impressions": 0, "clicks": 0, "ctr": 0.0, "position": None} for w in wins]
+        ledger.apply_results(self.path, res, touched_fn=lambda a, b: set())
+        rows = {r["番号"]: r for r in ledger.read_ledger(self.path)}
+        self.assertEqual(rows["2"]["基準(表示/CTR/順位)"], "0/0.00%/—")
+        self.assertEqual(rows["3"]["判定"], "判定不能")
+
+    def test_prepare_skips_base_until_data_final(self):
+        # 本番日 11/29 → 基準は 11/01〜11/28。11/30 の実行では確定値が 11/27 までなので取らない
+        wins = ledger.prepare_windows(self.path, D(2026, 11, 30), deploy_fn=lambda pr: D(2026, 11, 29))
+        self.assertNotIn((2, "base"), {(w["number"], w["which"]) for w in wins})
+        wins = ledger.prepare_windows(self.path, D(2026, 12, 1), deploy_fn=lambda pr: D(2026, 11, 29))
+        self.assertIn((2, "base"), {(w["number"], w["which"]) for w in wins})
+
+
+class SitewideCommitTest(unittest.TestCase):
+    def test_sitewide_commits_ignored(self):
+        many = "\n".join(f"tool{i}/index.html" for i in range(12))
+        out = f"@@aaa\n{many}\n\n@@bbb\nblog/x/index.html\nassets/site.css\n"
+        run = FakeRun({"fetch": (0, ""), "git log": (0, out)})
+        got = ledger.touched_pages(D(2026, 11, 1), D(2026, 11, 28), runner=run)
+        self.assertEqual(got, {"/blog/x/"})
