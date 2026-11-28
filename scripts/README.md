@@ -170,3 +170,22 @@ node scripts/generate-faq.js --check  # 差分があれば exit 1
 **DRL値を変更するときは、必ず原典PDFの該当節と突き合わせ、この照合表も更新すること。**
 2026-09-09 以前は、CT成人以外の37値がDRLs2025より前の世代の値のまま残っており、
 小児CT・一般撮影では実際のDRLより高い値だったため「DRL以下」と誤判定される状態だった。
+
+## gsc/（Search Console 週次点検）
+
+毎週月曜 8:00 の定期実行「【毎週】RT-Lab 検索の点検」が使う。設計は
+`~/Documents/Claude/plan/2026-11-28-rt-lab-gsc-weekly-design.md`。**データ・報告・改善台帳はリポジトリの外**
+（`~/Documents/Claude/Projects/content-hub/metrics/gsc/`、`RTLAB_GSC_DATA` で変更可）に置き、ここには入れない。
+
+```bash
+python3 scripts/gsc/fetch.py                     # 取得 → snapshots/YYYY-MM-DD/snapshot.json（0 完全／2 欠けあり／3 認証切れ）
+python3 scripts/gsc/analyze.py --collect-titles . > /tmp/titles.json
+python3 scripts/gsc/analyze.py <snapshot.json> --titles /tmp/titles.json   # 報告 reports/YYYY-MM-DD.md と判定
+python3 scripts/gsc/blog_ledger.py <snapshot.json>   # ブログ企画台帳の公開台帳の数字
+python3 scripts/gsc/fetch.py --auth              # 認証が切れたとき（ブラウザで同意）
+python3 -m unittest discover -s scripts/gsc/tests    # テスト（API に触れない）
+```
+
+- 認証: `~/.config/rt-lab-gsc/{oauth-client.json,token.json}`（`RTLAB_GSC_DIR` で変更可）。読むだけの権限（webmasters.readonly）。
+- 規則（R1〜R4）・判定の基準は各ファイル冒頭の定数。しきい値は仮の値で、4週回したあとに1回見直す。
+- 緊急停止: `content-hub/rt-lab-gsc.OFF` を作る。
