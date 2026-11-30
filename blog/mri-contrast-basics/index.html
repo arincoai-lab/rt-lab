@@ -3,30 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>T1強調・T2強調・FLAIRの違いとは｜水が黒く・白く写る理由をTR・TE・TIから理解する | RT-Lab Blog</title>
-<meta name="description" content="MRIのT1強調・T2強調・プロトン密度強調・FLAIRの違いを、TR・TE・TIと信号の式から説明します。T1強調で水（脳脊髄液）が黒く、T2強調で白く写る理由、FLAIRで水だけが消えるしくみ（TI≈ln2×T1）、緩和時間の数値を丸暗記しなくてよい理由まで、一次情報をもとに現役放射線技師が解説します。">
+<title>T1強調・T2強調・FLAIRの違い｜覚える規則は「TRがT1、TEがT2」の1つだけ | RT-Lab Blog</title>
+<meta name="description" content="T1強調で水（脳脊髄液）が黒く、T2強調で白く写り、FLAIRでは脳脊髄液だけが消えます。この違いをTR・TE・TIと信号の式から説明します。覚える規則は「TRがT1の差を、TEがT2の差を画像に出す」の1つだけ。緩和時間の数値を丸暗記しなくてよい理由まで、一次情報をもとに現役放射線技師が解説します。">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:title" content="T1強調・T2強調・FLAIRの違いとは｜水が黒く・白く写る理由をTR・TE・TIから理解する">
+<meta property="og:title" content="T1強調・T2強調・FLAIRの違い｜覚える規則は「TRがT1、TEがT2」の1つだけ">
 <meta property="og:description" content="T1強調・T2強調・PD強調・FLAIRの違いをTR・TE・TIと信号の式から解説。水が黒く・白く写る理由とFLAIRで水だけが消えるしくみ。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rt-ai-lab.com/blog/mri-contrast-basics/">
 <meta property="og:image" content="https://rt-ai-lab.com/assets/og/mri-contrast-basics.png">
-<meta property="og:image:alt" content="T1強調・T2強調・FLAIRの違いとは｜水が黒く・白く写る理由をTR・TE・TIから理解する｜RT-Lab Blog">
+<meta property="og:image:alt" content="T1強調・T2強調・FLAIRの違い｜覚える規則は「TRがT1、TEがT2」の1つだけ｜RT-Lab Blog">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="RT-Lab">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="T1強調・T2強調・FLAIRの違いとは｜水が黒く・白く写る理由をTR・TE・TIから理解する">
+<meta name="twitter:title" content="T1強調・T2強調・FLAIRの違い｜覚える規則は「TRがT1、TEがT2」の1つだけ">
 <meta name="twitter:description" content="T1強調・T2強調・PD強調・FLAIRの違いをTR・TE・TIと信号の式から解説。水が黒く・白く写る理由とFLAIRで水だけが消えるしくみ。">
 <meta name="twitter:image" content="https://rt-ai-lab.com/assets/og/mri-contrast-basics.png">
-<meta name="twitter:image:alt" content="T1強調・T2強調・FLAIRの違いとは｜水が黒く・白く写る理由をTR・TE・TIから理解する｜RT-Lab Blog">
+<meta name="twitter:image:alt" content="T1強調・T2強調・FLAIRの違い｜覚える規則は「TRがT1、TEがT2」の1つだけ｜RT-Lab Blog">
 <link rel="canonical" href="https://rt-ai-lab.com/blog/mri-contrast-basics/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "T1強調・T2強調・FLAIRの違いとは｜水が黒く・白く写る理由をTR・TE・TIから理解する",
+  "headline": "T1強調・T2強調・FLAIRの違い｜覚える規則は「TRがT1、TEがT2」の1つだけ",
   "description": "MRIのT1強調・T2強調・プロトン密度強調・FLAIRの違いを、TR・TE・TIとスピンエコー・反転回復の信号の式から解説。T1強調で水が黒く、T2強調で白く写る理由、FLAIRで脳脊髄液だけが消えるしくみ（TI≈ln2×T1）、緩和時間の数値を丸暗記しなくてよい理由を整理。",
   "datePublished": "2026-10-08",
   "dateModified": "2026-10-08",
@@ -126,7 +126,7 @@
       <span>公開: 2026-10-08</span>
       <span>カテゴリ: MRI</span>
     </div>
-    <h1>T1強調・T2強調・FLAIRの違いとは｜水が黒く・白く写る理由をTR・TE・TIから理解する</h1>
+    <h1>T1強調・T2強調・FLAIRの違い｜覚える規則は「TRがT1、TEがT2」の1つだけ</h1>
     <p class="blog-lead">
       MRIを学び始めると、「T1強調では水が黒く、T2強調では白い」「FLAIRは水を消したT2強調」と覚えることになります。ただ、丸暗記のままだと、TRやTEを少し変えた画像や、施設ごとに違う撮像条件を前にしたときに応用が利きません。この記事では、<strong>信号の式ひとつ</strong>から、T1強調・T2強調・プロトン密度強調・FLAIRがどう作り分けられているのかを順に説明します。式の中身は、下のシミュレータでパラメータを動かしながら確かめられます。
     </p>
@@ -319,7 +319,7 @@
       <div class="blog-related-title">関連記事</div>
       <ul>
         <li>
-          <span class="blog-related-tag">統計・シミュレーション</span><a href="/blog/rousui-simulation-explained/">老衰で亡くなる確率は男性9%・女性22%｜生命表と死因統計から一生をシミュレーションするしくみ</a>
+          <span class="blog-related-tag">統計・シミュレーション</span><a href="/blog/rousui-simulation-explained/">老衰で亡くなる確率は男性9%・女性22%｜生命表でわかる死因別の確率と寿命</a>
           <p class="blog-related-desc">RT-Labの人生シミュレーション「1.2億分の1.2億」のしくみ。生命表の死因別死亡確率から一生を1年ずつ進め、統計と合うまで検証する方法。</p>
         </li>
         <li>
