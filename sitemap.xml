@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://rt-ai-lab.com/blog/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -73,8 +73,14 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://rt-ai-lab.com/blog/contrast-timing-methods/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://rt-ai-lab.com/blog/coronary-ct-reconstruction-phase/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -98,7 +104,7 @@
   </url>
   <url>
     <loc>https://rt-ai-lab.com/blog/contrast-dose-guide/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -152,7 +158,7 @@
   </url>
   <url>
     <loc>https://rt-ai-lab.com/contrast-simulator/</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
