@@ -602,8 +602,8 @@
   // kind: contrast(造影剤原液) | dilute(希釈造影剤) | saline(生食) | pause(待機)
   // contrast: {dose, sec} / dilute: {dose, sec, mixPct(造影剤%)} / saline: {vol(mL), rate?(mL/s, 空欄=直前と同じ)} / pause: {sec}
   // dose の単位は現在の method × doseMode に従う（mgI/kg, mgI/kg/s, mgI/m², mgI/m²/s）
-  // contrast / dilute は src: {dose, method} を持つことがある。換算前のヨード量と、その単位の方法。
-  // src がある間、dose は src から求めた値（身長か体重が空で換算できなければ NaN）
+  // contrast / dilute は src: {dose, method, doseMode} を持つことがある。換算前のヨード量と、その単位。
+  // src がある間、dose は src から求めた値（換算に要る身長・体重・注入時間が空なら NaN）
   let phases = [];
 
   // プリセットは「体重比例法 × 総量モード（mgI/kg）」基準で定義し、適用時に現在の単位へ換算
@@ -650,15 +650,35 @@
     if (!isFinite(x)) return x;
     return doseMode === "rate" ? Math.round(x * 10) / 10 : Math.round(x);
   }
-  // src を現在の方法の単位に換算して dose に入れる。身長・体重の入力中（typing）を除き、換算できたら src を捨てる
+  // src を現在の単位に換算して dose に入れる。欄の入力中（typing）を除き、換算できたら src を捨てる
   function convertDoses(typing) {
     phases.forEach((p) => {
       if (!p.src) return;
-      p.dose = roundDose(p.src.method === method
-        ? p.src.dose
-        : p.src.dose * methodFactor(method) / methodFactor(p.src.method));
+      // 2つの換算は、要る値がそろったものから確定する（切り替えた順番で結果が変わらない）
+      const step = (ratio, key, unit) => {
+        if (p.src[key] === unit) return 1;
+        if (!typing && isFinite(ratio)) { p.src.dose *= ratio; p.src[key] = unit; return 1; }
+        return ratio;
+      };
+      const time = !(p.sec > 0) ? NaN : doseMode === "rate" ? 1 / p.sec : p.sec;
+      const pending = step(time, "doseMode", doseMode) *
+        step(methodFactor(method) / methodFactor(p.src.method), "method", method);
+      const d = p.src.dose * pending;
+      p.dose = roundDose(d);
       if (!typing && isFinite(p.dose)) delete p.src;
     });
+  }
+  // 今の dose を単位つきで src に移す。単位を変える前に呼び、変えた後に convertDoses を呼ぶ
+  function keepDoses() {
+    phases.forEach((p) => {
+      if ((p.kind === "contrast" || p.kind === "dilute") && isFinite(p.dose) && !p.src) {
+        p.src = { dose: p.dose, method, doseMode };
+      }
+    });
+  }
+  function doseHint(p) {
+    if (!p.src) return "";
+    return p.src.doseMode !== doseMode && !(p.sec > 0) ? "要注入時間" : "要身長・体重";
   }
 
   function updateModeUI() {
@@ -675,12 +695,8 @@
       if (btn.dataset.method === method) return;
       document.querySelectorAll("#methodGroup .radio-pill").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      // 今の dose を単位つきで src に移し、convertDoses で kg基準 ⇔ m²基準 に換算（総ヨード量を保存）
-      phases.forEach((p) => {
-        if ((p.kind === "contrast" || p.kind === "dilute") && isFinite(p.dose) && !p.src) {
-          p.src = { dose: p.dose, method };
-        }
-      });
+      // 各相の dose を kg基準 ⇔ m²基準 に換算（総ヨード量を保存）
+      keepDoses();
       method = btn.dataset.method;
       convertDoses();
       updateModeUI();
@@ -695,15 +711,9 @@
       if (btn.dataset.dosemode === doseMode) return;
       document.querySelectorAll("#doseModeGroup .radio-pill").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      doseMode = btn.dataset.dosemode;
       // 各相の dose を 総量 ⇔ 速度 に換算（注入時間を使用）
-      phases.forEach((p) => {
-        if ((p.kind === "contrast" || p.kind === "dilute") && p.sec > 0) {
-          const convert = (d) => doseMode === "rate" ? d / p.sec : d * p.sec;
-          if (p.src) p.src.dose = convert(p.src.dose);
-          else p.dose = roundDose(convert(p.dose));
-        }
-      });
+      keepDoses();
+      doseMode = btn.dataset.dosemode;
       convertDoses();
       updateModeUI();
       renderEditor();
@@ -733,7 +743,7 @@
       phases = PRESETS[btn.dataset.preset].map((preset) => {
         const p = Object.assign({}, preset);
         if (p.kind === "contrast" || p.kind === "dilute") {
-          p.src = { dose: doseMode === "rate" ? p.dose / p.sec : p.dose, method: "weight" };
+          p.src = { dose: p.dose, method: "weight", doseMode: "total" };
         }
         return p;
       });
@@ -774,13 +784,12 @@
 
   function peRow(p, idx) {
     let fields = "";
-    const doseHint = p.src ? "要身長・体重" : "";
     const doseStep = doseMode === "rate" ? 0.5 : 10;
     if (p.kind === "contrast") {
-      fields = numField(idx, "dose", doseFieldLabel(), p.dose, doseStep, 0, 99999, doseHint) +
+      fields = numField(idx, "dose", doseFieldLabel(), p.dose, doseStep, 0, 99999, doseHint(p)) +
                numField(idx, "sec", "注入時間 (秒)", p.sec, 1, 1, 300);
     } else if (p.kind === "dilute") {
-      fields = numField(idx, "dose", doseFieldLabel(), p.dose, doseStep, 0, 99999, doseHint) +
+      fields = numField(idx, "dose", doseFieldLabel(), p.dose, doseStep, 0, 99999, doseHint(p)) +
                numField(idx, "sec", "注入時間 (秒)", p.sec, 1, 1, 300) +
                numField(idx, "mixPct", "混合比：造影剤 (%)", p.mixPct, 5, 5, 95);
     } else if (p.kind === "saline") {
@@ -809,7 +818,7 @@
       // 最初の造影剤相は標準量、追加の相は少なめの既定値
       const baseDose = hasContrast ? 100 : 500;
       const baseSec = hasContrast ? 10 : 30;
-      const src = { dose: doseMode === "rate" ? baseDose / baseSec : baseDose, method: "weight" };
+      const src = { dose: baseDose, method: "weight", doseMode: "total" };
       return kind === "contrast"
         ? { kind: "contrast", src, sec: baseSec }
         : { kind: "dilute", src, sec: baseSec, mixPct: 50 };
@@ -826,8 +835,17 @@
     if (f === "dose") {
       delete p.src;
       e.target.placeholder = "";
+    } else if (f === "sec" && p.src) {
+      convertDoses(true);
+      // 描き直すと入力中の欄がフォーカスを失うので、ヨード量の欄だけ書き換える
+      const el = $("phaseEditor").querySelector('[data-idx="' + e.target.dataset.idx + '"][data-field="dose"]');
+      el.value = isFinite(p.dose) ? p.dose : "";
+      el.placeholder = doseHint(p);
     }
     calc();
+  });
+  $("phaseEditor").addEventListener("focusout", (e) => {
+    if (e.target.dataset.field === "sec" && document.activeElement !== e.target) convertDoses();
   });
   $("phaseEditor").addEventListener("change", (e) => {
     if (e.target.dataset.kindsel === undefined) return;
