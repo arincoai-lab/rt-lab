@@ -36,6 +36,10 @@ jobs:
       - name: Contrast simulator model checks
         run: node scripts/test-contrast-simulator.js
 
+      # 造影剤クイック計算の画面操作（混合比とヨード注入速度・身長が空のままの切り替え）
+      - name: Contrast quick calculator checks
+        run: node scripts/test-contrast-quick.js
+
       # 散乱線シミュレータの計算（照合表との一致・NCRP 147 の計算例・物理的にありえない値・実効線量への換算）
       - name: Scatter simulator model checks
         run: node scripts/test-scatter-simulator.js
