@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // contrast-quick（造影剤クイック計算）の計算と表示の回帰テスト。依存なし。
 // ページのスクリプトをそのまま、最小限の DOM の代用品の上で動かし、利用者の操作（入力・ボタン）を再現する。
-// 2026-12-23 まで次の2つの誤りがあった:
+// 2026-12-24 まで次の3つの誤りがあった:
 //   1. 「ヨード注入速度（最大）」が、希釈相の混合比を 50% と決め打ちして計算されていた
 //   2. 身長が空のまま方法（体重比例法／体表面積法）を切り替えると、数値を換算せずに単位だけ変えていた
+//   3. 注入時間が空のまま指定モード（総量／注入速度）を切り替えたときも、同じく単位だけ変えていた
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -42,18 +43,31 @@ function openPage() {
     '#concPresets .preset-btn': buttons('conc'),
     '[data-preset]': buttons('preset'),
   };
-  vm.runInNewContext(script, {
-    document: {
+  const doc = {
+      activeElement: null,
       getElementById: (id) => { if (!byId[id]) throw new Error('id が無い: ' + id); return byId[id]; },
       querySelectorAll: (s) => { if (!groups[s]) throw new Error('未対応のセレクタ: ' + s); return groups[s]; },
-    },
-  });
+  };
+  vm.runInNewContext(script, { document: doc });
+
+  // 相の欄は innerHTML の文字列で持つので、value の書き換えも文字列に反映する
+  byId.phaseEditor.querySelector = (sel) => {
+    const [, idx, field] = /^\[data-idx="(\d+)"\]\[data-field="(\w+)"\]$/.exec(sel);
+    return { set value(v) {
+      const re = new RegExp(`(data-idx="${idx}" data-field="${field}" value=")[^"]*`);
+      if (!re.test(byId.phaseEditor.innerHTML)) throw new Error('欄が無い: ' + sel);
+      editorHTML = editorHTML.replace(re, (_, head) => head + v);
+    } };
+  };
 
   const press = (selector, key, v) => {
     const b = groups[selector].find((x) => x.dataset[key] === v);
     if (!b) throw new Error('ボタンが無い: ' + v);
     b.fire('click');
   };
+  // 相の欄の描き直しを数える（入力中に描き直すとフォーカスが失われる）
+  let renders = 0, editorHTML = byId.phaseEditor.innerHTML;
+  Object.defineProperty(byId.phaseEditor, 'innerHTML', { get: () => editorHTML, set: (v) => { renders++; editorHTML = v; } });
   const num = (s) => (s === undefined ? NaN : parseFloat(s.replace(/,/g, '')));
   const page = {
     // 1文字ずつ打つ（input は打鍵ごと。change と blur は欄を離れたとき）
@@ -72,6 +86,20 @@ function openPage() {
     mode: (v) => press('#doseModeGroup .radio-pill', 'dosemode', v),
     preset: (v) => press('[data-preset]', 'preset', v),
     field: (idx, field, v) => byId.phaseEditor.fire('input', { dataset: { idx: String(idx), field }, value: String(v) }),
+    // 相の欄に1文字ずつ打って離れる
+    enterField(idx, field, text) {
+      if (text === '') page.field(idx, field, '');
+      for (let i = 1; i <= text.length; i++) page.field(idx, field, text.slice(0, i));
+      page.leaveField(idx, field);
+    },
+    // 別のタブに移る: blur / focusout は出るが、欄は activeElement のまま
+    switchTab(id) { doc.activeElement = byId[id]; byId[id].fire('blur'); doc.activeElement = null; },
+    switchTabInField(idx, field) {
+      const t = { dataset: { idx: String(idx), field } };
+      doc.activeElement = t; byId.phaseEditor.fire('focusout', t); doc.activeElement = null;
+    },
+    leaveField: (idx, field) => byId.phaseEditor.fire('focusout', { dataset: { idx: String(idx), field } }),
+    renders: () => renders,
     kind: (idx, v) => byId.phaseEditor.fire('change', { dataset: { idx: String(idx), kindsel: '' }, value: v }),
     addPhase: () => byId.addPhaseBtn.fire('click'),
     iodine: () => num((/^([\d,.]+)/.exec(byId.totIodine.innerHTML) || [])[1]),
@@ -223,6 +251,120 @@ for (const method of ['weight', 'bsa']) {
     q.enter('height', '180');
     near(q.iodine(), 36000 * BSA(60, 180) / BSA(60, 165), 100, '薬剤の変更の後に身長を変更');
   }
+}
+
+// ── 6. 注入時間が空のまま指定モード（総量⇔注入速度）を切り替える ──
+for (const method of ['weight', 'bsa']) {
+  const perKg = method === 'bsa' ? 60 / BSA(60, 165) : 1;
+  {
+    const p = openPage();           // 総量 → 速度（500 mgI/kg が 500 mgI/kg/s になり、900,000 mgI と出ていた）
+    p.method(method); p.enterField(0, 'sec', ''); p.mode('rate');
+    ok(isNaN(p.dose(0)), `${method}: 注入時間が空の間は、総量の数値を速度の欄に出さない`);
+    ok(isNaN(p.iodine()), `${method}: 注入時間が空の間は投与量を出さない`);
+    p.enterField(0, 'sec', '30');   // 「3」の時点で確定しない
+    near(p.dose(0), 500 / 30 * perKg, 0.06, `${method}: 注入時間を後から入れた速度`);
+    near(p.iodine(), 30000, 100, `${method}: 総量→速度の後に注入時間を入れた総ヨード量`);
+    p.enterField(0, 'sec', '15');   // 確定後は速度が固定で、総量は時間に比例
+    near(p.dose(0), 500 / 30 * perKg, 0.06, `${method}: 確定後は注入時間を変えても速度は変わらない`);
+    near(p.iodine(), 15000, 60, `${method}: 確定後の総ヨード量は注入時間に比例`);
+  }
+  {
+    const p = openPage();           // 速度 → 総量
+    p.method(method); p.mode('rate'); p.enterField(0, 'sec', ''); p.mode('total');
+    ok(isNaN(p.dose(0)), `${method}: 注入時間が空の間は、速度の数値を総量の欄に出さない`);
+    p.enterField(0, 'sec', '30');
+    near(p.iodine(), 30000, 100, `${method}: 速度→総量の後に注入時間を入れた総ヨード量`);
+    p.enterField(0, 'sec', '15');   // 確定後は総量が固定
+    near(p.iodine(), 30000, 100, `${method}: 総量は注入時間を変えても変わらない`);
+  }
+  {
+    const p = openPage();           // 空のまま往復
+    p.method(method); const d = p.dose(0);
+    p.enterField(0, 'sec', ''); p.mode('rate'); p.mode('total');
+    near(p.dose(0), d, 0, `${method}: 注入時間が空のまま往復しても値は同じ`);
+  }
+}
+{
+  const p = openPage();             // 矢印キー・スピナー: 1段ずつ上げても途中で確定しない・描き直さない
+  p.enterField(0, 'sec', ''); p.mode('rate');
+  const before = p.renders();
+  for (let v = 1; v <= 30; v++) p.field(0, 'sec', v);
+  ok(p.renders() === before, '注入時間の入力中に相の欄を描き直さない');
+  p.leaveField(0, 'sec');
+  near(p.iodine(), 30000, 100, '注入時間を矢印キーで 30 まで上げた総ヨード量');
+}
+{
+  const p = openPage();             // 空の相だけ換算待ち。ほかの相は今までどおり換算する
+  p.preset('biphasic'); p.enterField(1, 'sec', ''); p.mode('rate');
+  near(p.dose(0), 20, 0, '注入時間のある相は換算される');
+  ok(isNaN(p.dose(1)), '注入時間が空の相だけ換算待ち');
+  p.enterField(1, 'sec', '20');
+  near(p.iodine(), 30000, 100, '二段階注入で片方の注入時間が空');
+}
+{
+  const p = openPage();             // 換算待ちの間に自分で入れた速度は上書きしない
+  p.enterField(0, 'sec', ''); p.mode('rate'); p.field(0, 'dose', 20); p.enterField(0, 'sec', '30');
+  near(p.iodine(), 20 * 30 * 60, 1, '換算待ちの間に入力した速度');
+}
+for (const order of ['height', 'sec']) {
+  const p = openPage();             // 身長と注入時間の両方が空。どちらを先に入れても同じ
+  p.enter('height', ''); p.enterField(0, 'sec', ''); p.method('bsa'); p.mode('rate');
+  if (order === 'height') { p.enter('height', '165'); p.enterField(0, 'sec', '30'); }
+  else { p.enterField(0, 'sec', '30'); p.enter('height', '165'); }
+  near(p.dose(0), 500 / 30 * 60 / BSA(60, 165), 0.06, `両方空・${order} を先に入れた mgI/m²/s`);
+  near(p.iodine(), 30000, 100, `両方空・${order} を先に入れた総ヨード量`);
+}
+{
+  const p = openPage();             // 身長待ちの間に注入時間を変える: 確定済みの速度のほうを保つ
+  p.enter('height', ''); p.method('bsa'); p.mode('rate'); p.enterField(0, 'sec', '15'); p.enter('height', '165');
+  near(p.iodine(), 15000, 60, '速度モードで身長待ちの間に注入時間を 15 秒に変更');
+}
+
+// ── 7. 入力の途中で別のタブに移っても、途中の値で確定しない ──
+{
+  const p = openPage();
+  p.enterField(0, 'sec', ''); p.mode('rate');
+  p.field(0, 'sec', '3'); p.switchTabInField(0, 'sec'); p.enterField(0, 'sec', '30');
+  near(p.iodine(), 30000, 100, '注入時間「3」でタブを切り替え、戻って 30');
+}
+{
+  const p = openPage();
+  p.enter('weight', ''); p.method('bsa');
+  p.type('weight', '6'); p.switchTab('weight'); p.enter('weight', '60');
+  near(p.iodine(), 30000, 10, '体重「6」でタブを切り替え、戻って 60');
+}
+
+// ── 8. ありえない値では確定しない・確定の順序 ──
+for (const typo of ['3000', '0.3']) {
+  const p = openPage();
+  p.enterField(0, 'sec', ''); p.mode('rate'); p.enterField(0, 'sec', typo); p.enterField(0, 'sec', '30');
+  near(p.iodine(), 30000, 100, `注入時間を ${typo} と打ち間違えて 30 に直した総ヨード量`);
+}
+for (const typo of ['0.6', '600']) {
+  const p = openPage();
+  p.enter('weight', ''); p.method('bsa'); p.enter('weight', typo); p.enter('weight', '60');
+  near(p.iodine(), 30000, 10, `体重を ${typo} と打ち間違えて 60 に直した総ヨード量`);
+}
+{
+  const p = openPage();             // 換算待ちのまま続けて切り替えても、元の値を失わない
+  p.enter('height', '16'); p.method('bsa'); p.mode('rate'); p.enter('height', '165');
+  near(p.iodine(), 30000, 100, '身長 16 のまま体表面積法・速度モードへ、後から 165');
+}
+{
+  const p = openPage();             // 注入時間待ちの間も、体格の換算は切り替え時に確定している
+  p.enterField(0, 'sec', ''); p.mode('rate'); p.method('bsa');
+  p.enter('weight', '80'); p.enterField(0, 'sec', '30');
+  near(p.iodine(), 30000 * BSA(80, 165) / BSA(60, 165), 100, '注入時間待ちの間に体重を変えると BSA に比例');
+}
+{
+  const p = openPage();             // 追加した相は、その場で確定する
+  p.method('bsa'); p.remove(0); p.field(0, 'rate', 3); p.addPhase(); p.enter('height', '180');
+  near(p.iodine(), 30000 * BSA(60, 180) / BSA(60, 165), 10, '相を追加した後に身長を変更');
+}
+{
+  const p = openPage();
+  p.method('bsa');
+  near(p.maxRate(), 16.7, 0.05, '体表面積法でも最大ヨード注入速度は体重あたり');
 }
 
 console.log(`\ncontrast-quick: ${pass} pass, ${fail} fail`);
