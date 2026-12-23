@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MRIの脂肪抑制法の使い分け｜STIR・CHESS・Dixonの違いと、造影後にSTIRを使わない理由 | RT-Lab Blog</title>
+<meta name="description" content="STIRは脂肪のT1、CHESSは共鳴周波数、Dixonは位相の差で脂肪の信号を抑えます。磁場の不均一への強さ、SNR、造影後に使えるかの違いを原理から説明し、頸椎・肘・金属の近くなど場面ごとの選び方を画像診断ガイドライン2021と論文をもとに現役放射線技師が整理します。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:title" content="MRIの脂肪抑制法の使い分け｜STIR・CHESS・Dixonの違いと、造影後にSTIRを使わない理由">
+<meta property="og:description" content="STIR・CHESS（周波数選択的脂肪抑制）・Dixon法の違いを原理から整理。造影後にSTIRを使わない理由と、場面ごとの選び方。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rt-ai-lab.com/blog/mri-fat-suppression/">
+<meta property="og:image" content="https://rt-ai-lab.com/assets/og/mri-fat-suppression.png">
+<meta property="og:image:alt" content="MRIの脂肪抑制法の使い分け｜STIR・CHESS・Dixonの違いと、造影後にSTIRを使わない理由｜RT-Lab Blog">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="RT-Lab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MRIの脂肪抑制法の使い分け｜STIR・CHESS・Dixonの違いと、造影後にSTIRを使わない理由">
+<meta name="twitter:description" content="STIR・CHESS（周波数選択的脂肪抑制）・Dixon法の違いを原理から整理。造影後にSTIRを使わない理由と、場面ごとの選び方。">
+<meta name="twitter:image" content="https://rt-ai-lab.com/assets/og/mri-fat-suppression.png">
+<meta name="twitter:image:alt" content="MRIの脂肪抑制法の使い分け｜STIR・CHESS・Dixonの違いと、造影後にSTIRを使わない理由｜RT-Lab Blog">
+<link rel="canonical" href="https://rt-ai-lab.com/blog/mri-fat-suppression/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "MRIの脂肪抑制法の使い分け｜STIR・CHESS・Dixonの違いと、造影後にSTIRを使わない理由",
+  "description": "STIRは脂肪のT1、CHESSは共鳴周波数、Dixonは位相の差で脂肪の信号を抑えます。磁場の不均一への強さ、SNR、造影後に使えるかの違いを原理から説明し、頸椎・肘・金属の近くなど場面ごとの選び方を画像診断ガイドライン2021と論文をもとに現役放射線技師が整理します。",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "author": {
+    "@type": "Person",
+    "name": "RT-Lab運営者",
+    "jobTitle": "診療放射線技師",
+    "url": "https://rt-ai-lab.com/about/",
+    "sameAs": [
+      "https://note.com/ri_ai_lab"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "RT-Lab",
+    "url": "https://rt-ai-lab.com/"
+  },
+  "mainEntityOfPage": "https://rt-ai-lab.com/blog/mri-fat-suppression/",
+  "image": "https://rt-ai-lab.com/assets/og/mri-fat-suppression.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "RT-Lab",
+      "item": "https://rt-ai-lab.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://rt-ai-lab.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "MRIの脂肪抑制法の使い分け",
+      "item": "https://rt-ai-lab.com/blog/mri-fat-suppression/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "STIRとCHESS（周波数選択的脂肪抑制）は何が違うのですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "脂肪を見分ける手がかりが違います。STIRは脂肪のT1が短いことを利用し、CHESSは水と脂肪の共鳴周波数の差を利用します。STIRは静磁場の不均一に強い一方でSNRが低く、T1が脂肪に近い組織の信号も下げます。CHESSは脂肪を選んで抑えられ水の信号を保ちやすい一方で、磁場が不均一な場所では抑制のムラが出やすくなります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "造影後にSTIRを使ってはいけないのはなぜですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "造影剤で増強された組織はT1が短くなって脂肪のT1に近づき、STIRではその信号まで抑えられることがあるからです。画像診断ガイドライン2021年版（骨軟部）も、非選択的脂肪抑制法（STIR）は造影MRIには併用できないとしています。造影後の脂肪抑制T1強調像には、周波数選択的な方法やDixon法を使います。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "金属が入っている部位では、どの脂肪抑制法を選べばよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "周波数選択的な方法は広い範囲で抑制不良を起こしやすいため、T2強調系ではSTIR（造影前に撮る）、造影後のT1強調像ではDixon法が候補になります。ただし、最適な組み合わせは金属の種類や位置、金属アーチファクト低減技術の有無で変わります。金属のある患者さんを検査できるかどうかの安全確認は、画質とは別の問題として、必ず先に行ってください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dixon法は撮像時間が長くなりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "位相の異なるエコーを2つ以上集める必要があるため、同じ条件なら長くなるのが原則です。ただし、エコーの集め方や比較する相手のシーケンスで結果は変わります。頭頸部の比較研究では、T2強調系の撮像時間はDixon法が2分、STIRが4分56秒でした。自施設のプロトコルの実時間で比べてください。"
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/site.css">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="blog-header">
+  <div class="blog-header-inner">
+    <a class="blog-brand" href="/">RT-Lab</a>
+    <nav class="blog-subnav">
+      <a href="/#tools">ツール一覧</a>
+      <a href="/blog/">ブログ</a>
+      <a href="/about/">サイトについて</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="blog-main">
+  <article class="blog-article">
+    <div class="blog-article-meta">
+      <span>公開: 2026-12-24</span>
+      <span>カテゴリ: MRI</span>
+    </div>
+    <h1>MRIの脂肪抑制法の使い分け｜STIR・CHESS・Dixonの違いと、造影後にSTIRを使わない理由</h1>
+    <p class="blog-lead">
+      脂肪抑制には、STIR、CHESS（周波数選択的脂肪抑制）、Dixon法など複数の方法があります。どれも「脂肪を消す」方法ですが、<strong>何を手がかりに脂肪を見分けているか</strong>が違います。その違いが、磁場の不均一に強いか、SNRが下がるか、造影後に使えるか、という得手不得手になって表れます。この記事では原理から順に説明し、部位や目的ごとの選び方までつなげます。
+    </p>
+
+    <nav class="blog-toc">
+      <div class="blog-toc-title">目次</div>
+      <ol>
+        <li><a href="#basics">3つの方法の違い（早見表）</a></li>
+        <li><a href="#stir">STIR：T1の差で消す</a></li>
+        <li><a href="#contrast">造影後にSTIRを使わない理由</a></li>
+        <li><a href="#chess">CHESS：共鳴周波数の差で消す</a></li>
+        <li><a href="#hybrid">SPIR・SPAIR：周波数で選んで反転させる</a></li>
+        <li><a href="#dixon">Dixon法：位相の差で水と脂肪を分ける</a></li>
+        <li><a href="#choice">場面ごとの選び方</a></li>
+        <li><a href="#studies">比較研究の結果は一致していない</a></li>
+        <li><a href="#summary">まとめ</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="basics">3つの方法の違い（早見表）</h2>
+    <div class="blog-table-wrap">
+      <table>
+        <thead>
+          <tr><th>方法</th><th>脂肪を見分ける手がかり</th><th>静磁場（B0）の不均一</th><th>注意点</th><th>造影後のT1強調</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>STIR</td><td>T1の差</td><td>強い</td><td>SNRが低い。T1が脂肪に近い組織も消える</td><td>使わない</td></tr>
+          <tr><td>CHESS</td><td>共鳴周波数の差</td><td>弱い</td><td>抑制のムラが出やすい。低磁場装置では使いにくい</td><td>使える</td></tr>
+          <tr><td>Dixon法</td><td>周波数差から生じる位相の差</td><td>強い（位相補正を行う方式）</td><td>複数のエコーが必要。水と脂肪の取り違えが起こりうる</td><td>使える</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      脂肪抑制を使う目的は、脂肪組織の検出、浮腫や炎症の描出能の向上、ガドリニウム造影剤による増強効果の強調などです（画像診断ガイドライン2021年版 骨軟部 p.468）。目的が違えば、選ぶ方法も変わります。
+    </p>
+
+    <h2 id="stir">STIR：T1の差で消す</h2>
+    <p>
+      STIR（short TI inversion recovery）は、最初に反転パルスで水と脂肪の縦磁化をまとめて反転させ、<strong>脂肪の縦磁化がちょうどゼロになった時点</strong>で励起して信号を集めます。このTIは、1.5Tで約180 ms、3.0Tで約230 msが使われます（榎 2021）。TIが脂肪のT1から決まるしくみは、<a href="/blog/mri-contrast-basics/">T1強調・T2強調・FLAIRの違い</a>の記事で説明しています。
+    </p>
+    <h3>静磁場の不均一に強い理由</h3>
+    <p>
+      STIRの反転パルスは周波数を選びません。静磁場が場所によってずれ、脂肪の共鳴周波数が少し動いても、脂肪はほかの組織と一緒に反転します。その後どの時点でゼロになるかは脂肪のT1で決まるので、磁場の不均一に左右されにくく、均一な抑制が得られます（榎 2021）。
+    </p>
+    <p>
+      ただし、不均一のすべてに強いわけではありません。<strong>送信磁場（B1）が不均一</strong>だと反転が不完全な場所ができ、そこでは脂肪が消え残ります（Lins ら 2021）。
+    </p>
+    <h3>SNRが下がる理由</h3>
+    <p>
+      反転させるのは脂肪だけではありません。脂肪がゼロになる瞬間、水を含む組織の縦磁化もまだ回復の途中で、元の大きさには戻っていません。MRIシミュレータに入っている教育用の緩和値（1.5T）で計算すると、次のようになります。
+    </p>
+    <div class="blog-table-wrap">
+      <table>
+        <thead>
+          <tr><th>組織</th><th>T1（教育用の値）</th><th>TI 180 msでの縦磁化の大きさ（反転なしを1とする）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>脂肪</td><td>260 ms</td><td>0</td></tr>
+          <tr><td>白質</td><td>600 ms</td><td>0.48</td></tr>
+          <tr><td>灰白質</td><td>950 ms</td><td>0.65</td></tr>
+          <tr><td>脳脊髄液</td><td>3500 ms</td><td>0.90</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="blog-note">
+      ※ TRがT1より十分長いと仮定し、|1 − 2e<sup>−TI/T1</sup>| で計算した値です。シミュレータの画面の信号値にはTR・TE・プロトン密度の影響も入るため、この表とは一致しません。
+    </p>
+    <p>
+      T1が脂肪に近い組織ほど、使える縦磁化が減ります。画像診断ガイドライン2021年版（頭頸部 p.72・73）も、歯の補綴物などのアーチファクトを避けるために脂肪抑制T2強調像をSTIRで代用するときは、<strong>SNRの低下に注意する</strong>よう書いています。
+    </p>
+
+    <a class="blog-cta" href="/mri-simulator/">
+      <span class="blog-cta-label">関連ツール</span>
+      <div class="blog-cta-title">MRIシミュレータ（TE・TR・TIで画像が変わる）</div>
+      <div class="blog-cta-desc">STIRのプリセットを選んでTIを前後に動かすと、脂肪の信号がゼロになる点と、そこから外れて脂肪が浮き上がる様子を確かめられます。ツールが扱う脂肪抑制はSTIRで、CHESSとDixon法、磁場の不均一は再現していません。ブラウザ完結・無料。</div>
+    </a>
+
+    <h2 id="contrast">造影後にSTIRを使わない理由</h2>
+    <p>
+      STIRが消しているのは、正確には「脂肪」ではなく「<strong>脂肪に近いT1をもつもの</strong>」です。ガドリニウム造影剤で増強された組織はT1が短くなります。その値が脂肪のT1に近づくと、見たいはずの増強部分の信号まで抑えられます。
+    </p>
+    <p>
+      先ほどの式で試すと、T1が600 msの組織が造影で300 msまで短くなったと仮定した場合、TI 180 msでの縦磁化は0.48から0.10へ下がります。T1強調像なら明るくなるはずの変化が、STIRでは逆に信号を失う向きに働くわけです。
+    </p>
+    <p>
+      しかも、下がり方は一定ではありません。同じ式では、T1が脂肪より短くなると縦磁化の大きさは再び増えます（T1が150 msなら0.40）。造影後のSTIRでは、信号の高い低いだけから増強の有無を読み取れません。STIRが必要な検査では、造影前に撮っておきます。
+    </p>
+    <p>
+      画像診断ガイドライン2021年版（骨軟部 p.468）は、STIRについて、脂肪に近いT1値をもつ組織（血腫、造影剤で増強された組織など）の信号も抑制されるため、<strong>造影MRIには併用できない</strong>としています。日本放射線技術学会誌の教育講座（榎 2021）も、造影後のSTIRは推奨されないとしています。
+    </p>
+    <p>
+      同じ理由で、STIRで信号が消えたことは「その病変が脂肪である」証拠になりません。脂肪かどうかを確かめたいときは、周波数を手がかりにする方法を使います。
+    </p>
+
+    <h2 id="chess">CHESS：共鳴周波数の差で消す</h2>
+    <p>
+      水と脂肪のプロトンは、共鳴周波数が約3.4〜3.5 ppmずれています（文献によって表記が少し違います）。3.4 ppmとすると、1.5Tで約218 Hz、3.0Tで約435 Hzの差です（Lins ら 2021）。
+    </p>
+    <p>
+      CHESS（chemical shift selective）法は、<strong>脂肪の周波数に合わせた帯域の狭い90°パルス</strong>で脂肪だけを倒し、続くスポイラー傾斜磁場でその横磁化をばらばらにします。残った水の縦磁化を使って撮像するので、水のSNRが落ちにくく、脂肪の検出にも向いています（榎 2021）。脂肪飽和法（fat saturation）とも呼ばれます。
+    </p>
+    <p>
+      弱点は、手がかりが周波数であることの裏返しです。静磁場が不均一な場所では脂肪の周波数がパルスの帯域から外れ、脂肪が消え残ります。ずれ方によっては、<strong>水の信号のほうが抑制される</strong>こともあります。低磁場装置で使いにくいことも短所です（榎 2021）。水と脂肪の周波数差は磁場強度に比例するので、低磁場では差が小さく、脂肪だけを狙いにくいためです。
+    </p>
+    <p>
+      ほかに、水と脂肪の周波数差を使って<strong>水だけを励起する方法</strong>（二項パルスによる水選択励起）もあります（榎 2021）。
+    </p>
+
+    <h2 id="hybrid">SPIR・SPAIR：周波数で選んで反転させる</h2>
+    <p>
+      SPIRとSPAIRは、STIRとCHESSを組み合わせた方法です。反転パルスを脂肪の周波数だけに当て、脂肪の縦磁化がゼロになる時点で信号を集めます。
+    </p>
+    <ul>
+      <li><strong>SPIR</strong>：100〜110°の周波数選択パルスを使います。</li>
+      <li><strong>SPAIR</strong>：180°の断熱パルス（周波数と振幅を時間とともに変えるパルス）を使います。B1の不均一による励起のムラを抑えられるので、B1の不均一が起こりやすい3.0Tで特に有効とされています。</li>
+    </ul>
+    <p>
+      どちらも脂肪の縦磁化がゼロになるのを待つぶん、撮像時間は延びます（榎 2021）。また、SPAIRがB1の不均一に強くても、<strong>脂肪を周波数で選ぶ点はCHESSと同じ</strong>です。静磁場が大きく乱れる場所では、やはり抑制不良に注意が要ります。
+    </p>
+
+    <h2 id="dixon">Dixon法：位相の差で水と脂肪を分ける</h2>
+    <p>
+      Dixon法は、撮像中に脂肪を消すのではなく、<strong>撮像後の計算で水と脂肪を分けます</strong>。水と脂肪は周波数が違うので、励起のあと時間がたつと向きがそろったり（in phase）、逆になったり（opposed phase）します。グラディエントエコーで最初に逆向きになるのは、1.5Tで約2.3 ms、3.0Tで約1.15 msです（Lins ら 2021）。
+    </p>
+    <p>
+      水の信号をW、脂肪の信号をFとすると、2種類の画像は次のように表せます。
+    </p>
+    <p class="blog-formula">in phase = W + F　　opposed phase = W − F</p>
+    <p>
+      足して2で割れば水だけの画像、引いて2で割れば脂肪だけの画像になります。1回の撮像から、水画像・脂肪画像・in phase・opposed phaseの4種類が得られます。
+    </p>
+    <p>
+      この計算は、静磁場が均一であることを前提にしています。単純な2点法では、静磁場の不均一による位相のずれが混ざると分離が不完全になり、極端な場合は<strong>水と脂肪が局所的に入れ替わります</strong>（Lins ら 2021）。そこで、エコーを3つ以上に増やす方法や、磁場の分布を推定して位相を補正する方法が使われるようになりました。「Dixon法は磁場の不均一に強い」という説明は、こうした補正があってのことです。
+    </p>
+    <p>
+      時間の面では、位相の異なるエコーを2つ以上集めるため撮像時間が延び、体動に弱いという短所があります。最近は、1回のエコートレインで2つのエコーを続けて集め、時間の延長を抑える技術も出ていますが、分解能には制限があります（榎 2021）。
+    </p>
+
+    <h2 id="choice">場面ごとの選び方</h2>
+    <p>
+      ガイドラインと総説の記述を、場面ごとに並べました。
+    </p>
+    <div class="blog-table-wrap">
+      <table>
+        <thead>
+          <tr><th>場面</th><th>候補になる方法</th><th>理由・根拠</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>造影後のT1強調像</td><td>CHESSなどの周波数選択法、Dixon法</td><td>STIRは増強された組織の信号も抑えるため併用できない（ガイドライン 骨軟部 p.468）</td></tr>
+          <tr><td>頸椎・胸椎（造影しない撮像）</td><td>STIR、脂肪抑制T2強調</td><td>ガイドラインの矢状断の撮像例は両者を「または」で併記。STIRは磁場の不均一な部位でも安定した脂肪抑制が得られる（同 p.453）</td></tr>
+          <tr><td>肘関節（造影しない撮像）</td><td>STIR、脂肪抑制T2強調</td><td>撮像部位が磁場の辺縁になるため、STIRのほうが十分な抑制を得られることが多い（同 p.458）</td></tr>
+          <tr><td>手・足など形が複雑な部位</td><td>STIR、Dixon法</td><td>磁場の不均一に強く、安定した抑制が得られる（同 p.468）</td></tr>
+          <tr><td>体内金属の近く</td><td>T2強調系はSTIR（造影前に撮る）、造影後のT1強調はDixon法</td><td>周波数選択法は広い範囲で抑制不良が起こる（榎 2021）</td></tr>
+          <tr><td>脂肪を含む病変かどうかの確認</td><td>CHESSなどの周波数選択法。少量の脂肪の混在は、グラディエントエコーのin phaseとopposed phaseの比較</td><td>STIRは脂肪に近いT1の信号をすべて抑えるため、脂肪の同定に向かない。水と脂肪が混在すると、opposed phaseで信号が下がる（榎 2021）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      迷ったときは、次の順に考えると整理しやすくなります。
+    </p>
+    <ol>
+      <li><strong>造影後か、脂肪の確認が目的か</strong>。どちらかに当てはまれば、STIRは候補から外れます。</li>
+      <li><strong>静磁場が乱れやすい場所か</strong>。空気や骨との境界、磁場の辺縁、金属の近くなら、CHESSだけに頼らず、STIRやDixon法を検討します。</li>
+      <li><strong>SNRと撮像時間に余裕があるか</strong>。STIRはSNR、Dixon法は時間と体動が制約になります。</li>
+    </ol>
+    <p>
+      抑制不良が出たときは、方法を変える前にシミング（静磁場を均一に整える調整）の範囲も見直してください。脂肪抑制の効果は、シミングの精度に大きく左右されます（榎 2021）。
+    </p>
+    <p class="blog-note">
+      ※ 金属のある患者さんをMRIで検査できるかどうかは、画質とは別の問題です。体内金属の条件（MR適合性）の確認を必ず先に行ってください。
+    </p>
+
+    <h2 id="studies">比較研究の結果は一致していない</h2>
+    <p>
+      「Dixon法がいちばん良い」と言い切れるほど、研究の結果はそろっていません。部位と条件の違う3つの研究を並べます。
+    </p>
+    <ul>
+      <li><strong>頭頸部（Gaddikeri ら 2018、解析対象64例）</strong>：多点Dixon法は、T2強調系でSTIRより、造影T1強調でSPIRより、画質と脂肪抑制の評価が高いという結果でした。撮像時間も、T2強調系でDixon法2分、STIR 4分56秒と短くなっています。ただし、別々の患者群を後ろ向きに比べた研究です。</li>
+      <li><strong>胸部・3T（Kishida ら 2018、19例）</strong>：T2強調のターボスピンエコーで、読影者の視覚評価（画質と脂肪抑制能）はDixon法とSTIRがSPAIRより高く、筋肉と脂肪のコントラスト雑音比（計測値）は逆にSPAIRがもっとも高いという結果でした。著者らは、脂肪抑制と病変の見え方について、Dixon法はSTIRの代わりにはならないと結論しています。</li>
+      <li><strong>人工股関節（Molière ら 2017）</strong>：ファントムと患者の両方で調べた研究です。金属アーチファクト低減技術を使わない条件では、Dixon法の脂肪抑制がもっとも良好でした。低減技術（VATやSEMAC）をSTIRに加えると、Dixon法単独より良い結果になっています。著者らは、金属インプラントのある患者で水を強調する撮像にはSTIRが望ましいと結論しています。</li>
+    </ul>
+    <p>
+      3つの研究は部位も評価方法も違い、直接は比べられません。<strong>いつでも一番良いと言える方法は、この3つからは決められません。</strong>人工股関節の研究では、組み合わせる技術によって順位が入れ替わっています。自施設の装置で、同じ部位を複数の方法で撮り比べ、担当の医師と一緒に決めるのが確実です。
+    </p>
+
+    <h2 id="summary">まとめ</h2>
+    <ul>
+      <li>STIRは<strong>T1</strong>、CHESSは<strong>共鳴周波数</strong>、Dixon法は<strong>位相</strong>の差で水と脂肪を分ける</li>
+      <li>STIRは静磁場の不均一に強い。その代わり、水の縦磁化も回復の途中で撮るためSNRが下がる</li>
+      <li>STIRは脂肪に近いT1の組織も消すので、<strong>造影後には使わず、脂肪の同定にも向かない</strong></li>
+      <li>CHESSは脂肪を選んで抑えられるが、磁場が乱れる場所ではムラが出る。水が消えることもある</li>
+      <li>Dixon法は位相補正と組み合わせることで不均一に強くなる。時間と体動、水と脂肪の入れ替わりに注意する</li>
+    </ul>
+
+    <a class="blog-cta" href="/mri-simulator/">
+      <span class="blog-cta-label">関連ツール</span>
+      <div class="blog-cta-title">MRIシミュレータ（TE・TR・TIで画像が変わる）</div>
+      <div class="blog-cta-desc">STIR・FLAIR・T1強調・T2強調のプリセットから、TR・TE・TIを動かしてコントラストの変化を確認できます。組織別の信号バーとA/B並列比較つき。</div>
+    </a>
+
+    <h2 id="faq">よくある質問</h2>
+    <h3>Q. STIRとCHESS（周波数選択的脂肪抑制）は何が違うのですか？</h3>
+    <p>
+      脂肪を見分ける手がかりが違います。STIRは脂肪のT1が短いことを利用し、CHESSは水と脂肪の共鳴周波数の差を利用します。STIRは静磁場の不均一に強い一方でSNRが低く、T1が脂肪に近い組織の信号も下げます。CHESSは脂肪を選んで抑えられ水の信号を保ちやすい一方で、磁場が不均一な場所では抑制のムラが出やすくなります。
+    </p>
+    <h3>Q. 造影後にSTIRを使ってはいけないのはなぜですか？</h3>
+    <p>
+      造影剤で増強された組織はT1が短くなって脂肪のT1に近づき、STIRではその信号まで抑えられることがあるからです。画像診断ガイドライン2021年版（骨軟部）も、非選択的脂肪抑制法（STIR）は造影MRIには併用できないとしています。造影後の脂肪抑制T1強調像には、周波数選択的な方法やDixon法を使います。
+    </p>
+    <h3>Q. 金属が入っている部位では、どの脂肪抑制法を選べばよいですか？</h3>
+    <p>
+      周波数選択的な方法は広い範囲で抑制不良を起こしやすいため、T2強調系ではSTIR（造影前に撮る）、造影後のT1強調像ではDixon法が候補になります。ただし、最適な組み合わせは金属の種類や位置、金属アーチファクト低減技術の有無で変わります。金属のある患者さんを検査できるかどうかの安全確認は、画質とは別の問題として、必ず先に行ってください。
+    </p>
+    <h3>Q. Dixon法は撮像時間が長くなりますか？</h3>
+    <p>
+      位相の異なるエコーを2つ以上集める必要があるため、同じ条件なら長くなるのが原則です。ただし、エコーの集め方や比較する相手のシーケンスで結果は変わります。頭頸部の比較研究では、T2強調系の撮像時間はDixon法が2分、STIRが4分56秒でした。自施設のプロトコルの実時間で比べてください。
+    </p>
+
+    <aside class="blog-related" aria-label="関連記事">
+      <div class="blog-related-title">関連記事</div>
+      <ul>
+        <li>
+          <span class="blog-related-tag">MRI</span><a href="/blog/mri-contrast-basics/">T1強調・T2強調・FLAIRの違い｜覚える規則は「TRがT1、TEがT2」の1つだけ</a>
+          <p class="blog-related-desc">T1強調・T2強調・FLAIRの違いを、TR・TE・TIと信号の式から整理。水が黒く・白く写る理由。</p>
+        </li>
+        <li>
+          <span class="blog-related-tag">造影検査</span><a href="/blog/egfr-contrast-guide/">造影剤と腎機能の基準値はなぜ検査ごとに違うのか｜CT 45・CAG 60・Gd 30の根拠</a>
+          <p class="blog-related-desc">造影MRIで使うガドリニウム造影剤の腎機能の目安（eGFR 30）とNSFの経緯を一次情報で整理。</p>
+        </li>
+      </ul>
+    </aside>
+
+    <div class="blog-author">
+      <div class="blog-author-icon" aria-hidden="true">👨‍⚕️</div>
+      <div>
+        <div class="blog-author-name">この記事を書いた人</div>
+        <p>現役16年目の診療放射線技師。CT・MRIを中心に臨床業務のかたわら、放射線技師向けの無料Webツール集 <a href="/about/">RT-Lab</a> を個人で企画・開発・運営しています。医療AI・画像診断まわりの記事は <a href="https://note.com/ri_ai_lab" target="_blank" rel="noopener">note</a> でも書いています。</p>
+      </div>
+    </div>
+
+    <div class="blog-disclaimer">
+      本記事は放射線技師・医療従事者向けの教育目的の解説です。記事中の計算例と緩和値は、しくみを説明するための近似であり、実際の画像は装置・シーケンスの実装・磁場強度・被検者により異なります。撮像条件と脂肪抑制法の選択は各装置の仕様と施設のプロトコルに従い、検査の適応、造影の要否、画像の解釈は医師の判断に基づいて行ってください。本記事の内容は個々の検査・診療上の判断に代わるものではありません。
+    </div>
+
+    <div class="blog-refs">
+      <div class="blog-refs-title">出典・参考文献</div>
+      <ol>
+        <li>日本医学放射線学会 編. 画像診断ガイドライン 2021年版「9 骨軟部」骨軟部領域の標準的撮像法（p.453・458・468）. <a href="https://www.radiology.jp/content/files/gl2021/gl_2021_09.pdf" target="_blank" rel="noopener">PDF</a></li>
+        <li>日本医学放射線学会 編. 画像診断ガイドライン 2021年版「2 頭頸部」頭頸部領域の標準的撮像法（p.72・73）. <a href="https://www.radiology.jp/content/files/gl2021/gl_2021_02.pdf" target="_blank" rel="noopener">PDF</a></li>
+        <li>榎卓也. MRIの基礎と応用技術 4．脂肪抑制の基礎から応用. 日本放射線技術学会雑誌. 2021;77(12):1469-1478. <a href="https://www.jstage.jst.go.jp/article/jjrt/77/12/77_2021_JSRT_77.12.1469/_article/-char/ja" target="_blank" rel="noopener">J-STAGE</a></li>
+        <li>Lins CF, Salmon CEG, Nogueira-Barbosa MH. Applications of the Dixon technique in the evaluation of the musculoskeletal system. Radiol Bras. 2021;54(1):33-42. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7869722/" target="_blank" rel="noopener">PMC</a></li>
+        <li>Gaddikeri S, Mossa-Basha M, Andre JB, et al. Optimal Fat Suppression in Head and Neck MRI: Comparison of Multipoint Dixon with 2 Different Fat-Suppression Techniques, Spectral Presaturation and Inversion Recovery, and STIR. AJNR Am J Neuroradiol. 2018;39(2):362-368. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7410601/" target="_blank" rel="noopener">PMC</a></li>
+        <li>Kishida Y, Koyama H, Seki S, et al. Comparison of fat suppression capability for chest MR imaging with Dixon, SPAIR and STIR techniques at 3 Tesla MR system. Magn Reson Imaging. 2018;47:89-96. <a href="https://pubmed.ncbi.nlm.nih.gov/29180099/" target="_blank" rel="noopener">PubMed</a></li>
+        <li>Molière S, Dillenseger JP, Ehlinger M, et al. Comparative study of fat-suppression techniques for hip arthroplasty MR imaging. Skeletal Radiol. 2017;46(9):1209-1217. <a href="https://pubmed.ncbi.nlm.nih.gov/28540521/" target="_blank" rel="noopener">PubMed</a></li>
+      </ol>
+    </div>
+  </article>
+</main>
+
+<footer class="blog-footer">
+  <div class="blog-footer-links">
+    <a href="/">トップ</a>
+    <a href="/blog/">ブログ一覧</a>
+    <a href="/privacy/">プライバシーポリシー</a>
+    <a href="/contact/">お問い合わせ</a>
+  </div>
+  <div>&copy; 2025 RT-Lab</div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

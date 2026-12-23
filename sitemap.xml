@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://rt-ai-lab.com/blog/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -73,6 +73,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://rt-ai-lab.com/blog/mri-fat-suppression/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://rt-ai-lab.com/blog/contrast-timing-methods/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -92,13 +98,13 @@
   </url>
   <url>
     <loc>https://rt-ai-lab.com/blog/mri-contrast-basics/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://rt-ai-lab.com/blog/egfr-contrast-guide/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -128,7 +134,7 @@
   </url>
   <url>
     <loc>https://rt-ai-lab.com/mri-simulator/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
