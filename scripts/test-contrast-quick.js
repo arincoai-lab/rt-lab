@@ -9,6 +9,8 @@
  *  - 「ヨード注入速度（最大）」が希釈相の混合比を常に 50% として計算していた
  *  - 身長が空のまま投与量設計の方法を切り替えると、ヨード量が換算されず単位だけが変わった
  *    （体表面積法へ: 86 mL のはずが 2 mL。体重比例法へ: 86 mL のはずが 3,101 mL）
+ *  - 注入時間が空のまま総量／注入速度の指定を切り替えたときも、同じように単位だけが変わった
+ *    （注入速度へ: 86 mL のはずが 2,571 mL）
  */
 'use strict';
 const fs = require('fs');
@@ -74,6 +76,18 @@ function openPage() {
   };
   vm.runInNewContext(script, { document: doc });
 
+  // 相エディタは innerHTML の文字列で持つ。入力欄を探して値を書き換えると、文字列にも反映する
+  byId.phaseEditor.querySelector = (sel) => {
+    const m = sel.match(/^\[data-idx="(\d+)"\]\[data-field="(\w+)"\]$/);
+    if (!m) throw new Error('テストの DOM が知らないセレクタ: ' + sel);
+    const re = new RegExp(`(data-idx="${m[1]}" data-field="${m[2]}" value=")([^"]*)`);
+    if (!re.test(byId.phaseEditor.innerHTML)) return null;
+    return {
+      get value() { return byId.phaseEditor.innerHTML.match(re)[2]; },
+      set value(v) { byId.phaseEditor.innerHTML = byId.phaseEditor.innerHTML.replace(re, (all, head) => head + v); },
+    };
+  };
+
   const click = (key, value) => having(key).find((b) => b.dataset[key] === value).fire('click');
   const number = (text) => parseFloat(text.replace(/,/g, ''));
   return {
@@ -96,6 +110,23 @@ function openPage() {
     phase(idx, field, value) {
       byId.phaseEditor.fire('input', { dataset: { idx: String(idx), field }, value: String(value) });
     },
+    // 相の欄に1文字ずつ打つ。leavePhase で欄を離れる
+    typePhase(idx, field, text, eachKey) {
+      const target = { dataset: { idx: String(idx), field }, value: '' };
+      doc.activeElement = target;
+      for (let i = text ? 1 : 0; i <= text.length; i++) {
+        target.value = text.slice(0, i);
+        byId.phaseEditor.fire('input', target);
+        if (eachKey) eachKey(target.value);
+      }
+      return target;
+    },
+    leavePhase(target) {
+      doc.activeElement = null;
+      ['change', 'focusout'].forEach((t) => byId.phaseEditor.fire(t, target));
+    },
+    switchWindowInPhase(target) { byId.phaseEditor.fire('focusout', target); },
+    fillPhase(idx, field, text) { this.leavePhase(this.typePhase(idx, field, text)); },
     kind(idx, kind) {
       byId.phaseEditor.fire('change', { dataset: { idx: String(idx), kindsel: '' }, value: kind });
     },
@@ -234,6 +265,96 @@ for (const mode of ['total', 'rate']) {
   p.phase(0, 'dose', 18000);
   p.fill('height', '165');
   ok(near(p.iodine(), 18000 * Math.sqrt(60 * 165 / 3600), 0.001), `自分で打った mgI/m² の値は換算しない（${shown(p)}）`);
+}
+
+// ── 6. 注入時間が空のまま総量／注入速度の指定を切り替えて、後から入れる ──
+{
+  const p = openPage();
+  p.fillPhase(0, 'sec', '');
+  p.doseMode('rate');
+  ok(Number.isNaN(p.iodine()) && p.doses()[0] === '', `総量 → 速度: 注入時間が空の間は投与量を出さない（${shown(p)}）`);
+  const sec = p.typePhase(0, 'sec', '30', (t) => ok(near(p.iodine(), IODINE, 0.005), `総量 → 速度: 注入時間を「${t}」まで打った時点でも同じ投与量（${shown(p)}）`));
+  p.leavePhase(sec);
+  ok(p.volume() === VOLUME && p.doses()[0] === '16.7', `総量 → 速度: 500/30 = 16.7 mgI/kg/s になる（${shown(p)}）`);
+  p.fillPhase(0, 'sec', '20');
+  ok(p.doses()[0] === '16.7' && near(p.iodine(), 60 * 16.7 * 20, 0.001), `総量 → 速度: 換算が済んだ後は注入時間を変えても速度を保つ（${shown(p)}）`);
+}
+{
+  const p = openPage();
+  p.doseMode('rate');
+  p.fillPhase(0, 'sec', '');
+  p.doseMode('total');
+  ok(Number.isNaN(p.iodine()), `速度 → 総量: 注入時間が空の間は投与量を出さない（${shown(p)}）`);
+  p.fillPhase(0, 'sec', '30');
+  ok(p.volume() === VOLUME && p.doses()[0] === '501', `速度 → 総量: 16.7 × 30 = 501 mgI/kg になる（${shown(p)}）`);
+}
+{
+  const p = openPage();
+  p.fillPhase(0, 'sec', '');
+  p.doseMode('rate');
+  p.doseMode('total');
+  ok(p.doses()[0] === '500', `注入時間が空のまま往復しても 500 mgI/kg のまま（${shown(p)}）`);
+  p.fillPhase(0, 'sec', '30');
+  ok(sameDose(p), `往復した後に注入時間を入れる（${shown(p)}）`);
+}
+{
+  const p = openPage();
+  p.fillPhase(0, 'sec', '');
+  p.doseMode('rate');
+  p.fillPhase(0, 'dose', '20');
+  p.fillPhase(0, 'sec', '30');
+  ok(p.doses()[0] !== '16.7' && near(p.iodine(), 60 * 20 * 30, 0.001), `自分で打った mgI/kg/s の値は換算しない（${shown(p)}）`);
+}
+for (const first of ['height', 'sec']) {
+  const p = openPage();
+  p.fill('height', '');
+  p.fillPhase(0, 'sec', '');
+  p.method('bsa');
+  p.doseMode('rate');
+  const enter = { height: () => p.fill('height', '165'), sec: () => p.fillPhase(0, 'sec', '30') };
+  enter[first]();
+  ok(Number.isNaN(p.iodine()), `身長と注入時間が空: ${first} だけ入れた間は投与量を出さない（${shown(p)}）`);
+  enter[first === 'height' ? 'sec' : 'height']();
+  ok(near(p.iodine(), IODINE, 0.005) && p.doses()[0] === '603', `身長と注入時間が空: ${first} から順に両方入れる（${shown(p)}）`);
+}
+
+// 切り替えの順番で結果が変わらない。どちらも mgI/m²/s（603）に決まり、体重を変えるとその値を保つ
+for (const order of [['doseMode', 'method'], ['method', 'doseMode']]) {
+  const p = openPage();
+  p.fillPhase(0, 'sec', '');
+  order.forEach((op) => p[op](op === 'method' ? 'bsa' : 'rate'));
+  p.fill('weight', '80');
+  p.fillPhase(0, 'sec', '30');
+  ok(p.doses()[0] === '603' && p.volume() === 99, `注入時間が空のまま ${order.join(' → ')} と切り替え、体重を変える（${shown(p)}）`);
+}
+{
+  const p = openPage();
+  p.fill('height', '');
+  p.method('bsa');
+  p.doseMode('rate');
+  p.fillPhase(0, 'sec', '20');
+  p.fill('height', '165');
+  ok(p.doses()[0] === '603' && near(p.iodine(), 20000, 0.005), `身長が空の間に注入時間を変えても、切り替えた時点の速度を保つ（${shown(p)}）`);
+}
+{
+  const p = openPage();
+  p.fillPhase(0, 'sec', '');
+  p.doseMode('rate');
+  const sec = p.typePhase(0, 'sec', '3');
+  p.switchWindowInPhase(sec);
+  p.fillPhase(0, 'sec', '30');
+  ok(p.volume() === VOLUME && p.doses()[0] === '16.7', `注入時間を打つ途中で別のウィンドウに移っても、途中の値で確定しない（${shown(p)}）`);
+}
+
+// ── 7. 速度指定のときに入る既定値 ──
+{
+  const p = openPage();
+  p.doseMode('rate');
+  p.preset('single');
+  ok(p.volume() === VOLUME && p.doses()[0] === '16.7', `速度指定でプリセットを選ぶ（${shown(p)}）`);
+  p.kind(0, 'saline');
+  p.kind(0, 'contrast');
+  ok(p.volume() === VOLUME && p.doses()[0] === '16.7', `速度指定で薬剤を選び直す（${shown(p)}）`);
 }
 
 console.log(`\ncontrast-quick: ${pass} pass, ${fail} fail`);
