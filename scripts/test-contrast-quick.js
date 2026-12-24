@@ -11,6 +11,9 @@
  *    （体表面積法へ: 86 mL のはずが 2 mL。体重比例法へ: 86 mL のはずが 3,101 mL）
  *  - 注入時間が空のまま総量／注入速度の指定を切り替えたときも、同じように単位だけが変わった
  *    （注入速度へ: 86 mL のはずが 2,571 mL）
+ * 2026-12-24 に、入力欄の範囲の外の値で計算していた誤りを追加。
+ *  - 身長を 16 などと打ち間違えて欄を離れると換算が確定し、165 に直しても 275 mL になった
+ *  - 混合比が 100% を超えてもそのまま計算した
  */
 'use strict';
 const fs = require('fs');
@@ -132,6 +135,8 @@ function openPage() {
     },
     addPhase: () => byId.addPhaseBtn.fire('click'),
     doses: () => [...byId.phaseEditor.innerHTML.matchAll(/data-field="dose" value="([^"]*)"/g)].map((m) => m[1]),
+    chips: () => byId.condChips.innerHTML,
+    message: () => byId.phaseList.innerHTML,
     iodine: () => number(byId.totIodine.innerHTML),
     volume: () => number(byId.totVol.innerHTML),
     maxRate: () => (byId.detailRow.innerHTML.match(/最大）:<\/strong> ([\d.]+) mgI\/kg\/s/) || [])[1],
@@ -143,6 +148,9 @@ function openPage() {
 const IODINE = 30000, VOLUME = 86, BSA_DOSE = '18091';
 const sameDose = (p) => near(p.iodine(), IODINE, 0.001) && p.volume() === VOLUME;
 const shown = (p) => `${p.iodine()} mgI / ${p.volume()} mL / 入力欄 ${p.doses()}`;
+
+// 投与量も、前の計算の残りも画面に出ていない
+const noDose = (p) => Number.isNaN(p.iodine()) && Number.isNaN(p.volume()) && p.maxRate() === undefined && !p.chips();
 
 // ── 1. ヨード注入速度（最大）は混合比で変わらない（ヨード量と時間だけで決まる）──
 for (const mix of [5, 20, 40, 50, 80, 95]) {
@@ -187,8 +195,8 @@ for (const mode of ['total', 'rate']) {
   p.doseMode(mode);
   p.fill('height', '');
   p.method('bsa');
-  ok(Number.isNaN(p.iodine()), `${mode}: 身長が空の間は投与量を出さない（${shown(p)}）`);
-  p.type('height', '165', (h) => ok(near(p.iodine(), IODINE, 0.005), `${mode}: 身長を「${h}」まで打った時点でも同じ投与量（${shown(p)}）`));
+  ok(noDose(p), `${mode}: 身長が空の間は投与量を出さない（${shown(p)}）`);
+  p.type('height', '165', (h) => ok(h === '165' ? near(p.iodine(), IODINE, 0.005) : noDose(p), `${mode}: 身長を「${h}」まで打った時点で、誤った投与量を出さない（${shown(p)}）`));
   p.leave('height');
   ok(near(p.iodine(), IODINE, 0.005) && p.volume() === VOLUME, `${mode}: 後から身長を入れても同じ投与量（${shown(p)}）`);
   ok(p.doses()[0] === (mode === 'total' ? BSA_DOSE : '604.2'), `${mode}: 入力欄が m² あたりの値になる（${shown(p)}）`);
@@ -220,7 +228,7 @@ for (const mode of ['total', 'rate']) {
   p.method('bsa');
   p.fill('height', '');
   p.method('weight');
-  ok(Number.isNaN(p.iodine()), `mgI/m² の値を mgI/kg として計算しない（${shown(p)}）`);
+  ok(noDose(p), `mgI/m² の値を mgI/kg として計算しない（${shown(p)}）`);
   p.fill('height', '165');
   ok(sameDose(p) && p.doses()[0] === '500', `身長を入れると 500 mgI/kg に戻る（${shown(p)}）`);
 }
@@ -272,7 +280,7 @@ for (const mode of ['total', 'rate']) {
   const p = openPage();
   p.fillPhase(0, 'sec', '');
   p.doseMode('rate');
-  ok(Number.isNaN(p.iodine()) && p.doses()[0] === '', `総量 → 速度: 注入時間が空の間は投与量を出さない（${shown(p)}）`);
+  ok(noDose(p) && p.doses()[0] === '', `総量 → 速度: 注入時間が空の間は投与量を出さない（${shown(p)}）`);
   const sec = p.typePhase(0, 'sec', '30', (t) => ok(near(p.iodine(), IODINE, 0.005), `総量 → 速度: 注入時間を「${t}」まで打った時点でも同じ投与量（${shown(p)}）`));
   p.leavePhase(sec);
   ok(p.volume() === VOLUME && p.doses()[0] === '16.7', `総量 → 速度: 500/30 = 16.7 mgI/kg/s になる（${shown(p)}）`);
@@ -284,7 +292,7 @@ for (const mode of ['total', 'rate']) {
   p.doseMode('rate');
   p.fillPhase(0, 'sec', '');
   p.doseMode('total');
-  ok(Number.isNaN(p.iodine()), `速度 → 総量: 注入時間が空の間は投与量を出さない（${shown(p)}）`);
+  ok(noDose(p), `速度 → 総量: 注入時間が空の間は投与量を出さない（${shown(p)}）`);
   p.fillPhase(0, 'sec', '30');
   ok(p.volume() === VOLUME && p.doses()[0] === '501', `速度 → 総量: 16.7 × 30 = 501 mgI/kg になる（${shown(p)}）`);
 }
@@ -313,7 +321,7 @@ for (const first of ['height', 'sec']) {
   p.doseMode('rate');
   const enter = { height: () => p.fill('height', '165'), sec: () => p.fillPhase(0, 'sec', '30') };
   enter[first]();
-  ok(Number.isNaN(p.iodine()), `身長と注入時間が空: ${first} だけ入れた間は投与量を出さない（${shown(p)}）`);
+  ok(noDose(p), `身長と注入時間が空: ${first} だけ入れた間は投与量を出さない（${shown(p)}）`);
   enter[first === 'height' ? 'sec' : 'height']();
   ok(near(p.iodine(), IODINE, 0.005) && p.doses()[0] === '603', `身長と注入時間が空: ${first} から順に両方入れる（${shown(p)}）`);
 }
@@ -355,6 +363,59 @@ for (const order of [['doseMode', 'method'], ['method', 'doseMode']]) {
   p.kind(0, 'saline');
   p.kind(0, 'contrast');
   ok(p.volume() === VOLUME && p.doses()[0] === '16.7', `速度指定で薬剤を選び直す（${shown(p)}）`);
+}
+
+// ── 8. 身長を打ち間違えたまま欄を離れて、後から直す ──
+// 16 cm のまま換算が確定すると、165 に直したとき 86 mL のはずが 275 mL になった
+for (const wrong of ['1', '16', '29', '251', '1650']) {
+  {
+    const p = openPage();
+    p.fill('height', '');
+    p.method('bsa');
+    p.fill('height', wrong);
+    ok(noDose(p) && p.message().includes('身長'), `身長 ${wrong} cm では投与量を出さず、身長の確認を促す（${shown(p)}）`);
+    p.fill('height', '165');
+    ok(sameDose(p) && p.doses()[0] === BSA_DOSE, `体表面積法で ${wrong} → 165 に直す（${shown(p)}）`);
+  }
+  {
+    const p = openPage();
+    p.fill('height', wrong);
+    ok(sameDose(p), `体重比例法は身長 ${wrong} cm でも計算できる（${shown(p)}）`);
+    p.method('bsa');
+    ok(noDose(p), `身長 ${wrong} cm のまま体表面積法にしても投与量を出さない（${shown(p)}）`);
+    p.fill('height', '165');
+    ok(sameDose(p) && p.doses()[0] === BSA_DOSE, `切り替えた後に ${wrong} → 165 に直す（${shown(p)}）`);
+  }
+  {
+    const p = openPage();
+    p.method('bsa');
+    p.fill('height', wrong);
+    p.method('weight');
+    ok(noDose(p) && p.message().includes('身長'), `身長 ${wrong} cm のまま体重比例法に戻すと、身長の確認を促す（${shown(p)}）`);
+    p.fill('height', '165');
+    ok(sameDose(p) && p.doses()[0] === '500', `体重比例法に戻した後に ${wrong} → 165 に直す（${shown(p)}）`);
+  }
+}
+// 乳幼児の身長は計算できる（100 cm 未満を弾かない）。範囲の両端も含む
+for (const h of [30, 50, 85, 250]) {
+  const p = openPage();
+  p.fill('weight', '10');
+  p.fill('height', String(h));
+  p.method('bsa');
+  ok(near(p.iodine(), 5000, 0.001), `体重 10 kg・身長 ${h} cm: 500 mgI/kg = 5,000 mgI（${shown(p)}）`);
+}
+
+// 空欄で ↑ を押すと欄の min が入る。乳幼児の下限（30）にすると、誤って確定したときのずれが大きくなる
+ok(/id="height"[^>]* min="100"/.test(html), '身長の欄の min は 100');
+
+// ── 9. 混合比が範囲（5〜95%）の外 ──
+for (const mix of ['0', '0.5', '4', '4.9', '95.1', '96', '120', '200', '']) {
+  const p = openPage();
+  p.preset('cross');
+  p.phase(1, 'mixPct', mix);
+  ok(noDose(p) && p.message().includes('混合比'), `混合比「${mix}」% では投与量を出さず、混合比の確認を促す（${shown(p)}）`);
+  p.phase(1, 'mixPct', 50);
+  ok(sameDose(p), `混合比を「${mix}」から 50% に直す（${shown(p)}）`);
 }
 
 console.log(`\ncontrast-quick: ${pass} pass, ${fail} fail`);
