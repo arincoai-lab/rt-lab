@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // contrast-quick（造影剤クイック計算）の計算と表示の回帰テスト。依存なし。
 // ページのスクリプトをそのまま、最小限の DOM の代用品の上で動かし、利用者の操作（入力・ボタン）を再現する。
-// 2026-12-24 まで次の3つの誤りがあった:
+// 2026-12-24 まで次の4つの誤りがあった:
 //   1. 「ヨード注入速度（最大）」が、希釈相の混合比を 50% と決め打ちして計算されていた
 //   2. 身長が空のまま方法（体重比例法／体表面積法）を切り替えると、数値を換算せずに単位だけ変えていた
 //   3. 注入時間が空のまま指定モード（総量／注入速度）を切り替えたときも、同じく単位だけ変えていた
+//   4. ブラウザの「戻る」で開き直すと、復元された入力欄の値が計算に反映されていなかった
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -23,10 +24,13 @@ function near(actual, expected, tol, msg) {
 // ── 最小限の DOM とページの操作 ──
 function openPage() {
   function el(dataset, value) {
-    const handlers = {};
+    const handlers = {}, classes = new Set();
     return {
       dataset: dataset || {}, value: value === undefined ? '' : value, innerHTML: '', textContent: '', min: '', max: '',
-      classList: { add() {}, remove() {}, toggle() {} },
+      classList: {
+        add: (c) => classes.add(c), remove: (c) => classes.delete(c), contains: (c) => classes.has(c),
+        toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)),
+      },
       addEventListener(type, fn) { (handlers[type] = handlers[type] || []).push(fn); },
       fire(type, target) { (handlers[type] || []).forEach((fn) => fn({ target: target || this })); },
     };
@@ -48,7 +52,8 @@ function openPage() {
       getElementById: (id) => { if (!byId[id]) throw new Error('id が無い: ' + id); return byId[id]; },
       querySelectorAll: (s) => { if (!groups[s]) throw new Error('未対応のセレクタ: ' + s); return groups[s]; },
   };
-  vm.runInNewContext(script, { document: doc });
+  const win = el();
+  vm.runInNewContext(script, { document: doc, window: win });
 
   // 相の欄は innerHTML の文字列で持つので、value の書き換えも文字列に反映する
   byId.phaseEditor.querySelector = (sel) => {
@@ -92,6 +97,14 @@ function openPage() {
       for (let i = 1; i <= text.length; i++) page.field(idx, field, text.slice(0, i));
       page.leaveField(idx, field);
     },
+    // ブラウザの「戻る」: スクリプトが最初から動いた後、input を出さずに欄の値だけが復元される
+    restore(values) {
+      Object.keys(values).forEach((id) => { byId[id].value = values[id]; });
+      win.fire('pageshow');
+    },
+    editor: () => editorHTML,
+    concActive: () => groups['#concPresets .preset-btn'].filter((b) => b.classList.contains('active')).map((b) => b.dataset.conc).join(),
+    volume: () => num((/^([\d,.]+)/.exec(byId.totVol.innerHTML) || [])[1]),
     // 別のタブに移る: blur / focusout は出るが、欄は activeElement のまま
     switchTab(id) { doc.activeElement = byId[id]; byId[id].fire('blur'); doc.activeElement = null; },
     switchTabInField(idx, field) {
@@ -335,10 +348,17 @@ for (const order of ['height', 'sec']) {
 }
 
 // ── 8. ありえない値では確定しない・確定の順序 ──
-for (const typo of ['3000', '0.3']) {
+for (const typo of ['3000', '301', '0.9', '0.3']) {
   const p = openPage();
   p.enterField(0, 'sec', ''); p.mode('rate'); p.enterField(0, 'sec', typo); p.enterField(0, 'sec', '30');
   near(p.iodine(), 30000, 100, `注入時間を ${typo} と打ち間違えて 30 に直した総ヨード量`);
+}
+for (const [sec, next] of [['1', '2'], ['300', '150']]) {
+  const p = openPage();             // 範囲の両端では確定し、以後は速度が固定
+  p.enterField(0, 'sec', ''); p.mode('rate'); p.enterField(0, 'sec', sec);
+  const total = p.iodine();
+  p.enterField(0, 'sec', next);
+  near(p.iodine(), total * next / sec, 1, `注入時間 ${sec} 秒では換算が確定する`);
 }
 for (const typo of ['0.6', '600']) {
   const p = openPage();
@@ -365,6 +385,41 @@ for (const typo of ['0.6', '600']) {
   const p = openPage();
   p.method('bsa');
   near(p.maxRate(), 16.7, 0.05, '体表面積法でも最大ヨード注入速度は体重あたり');
+}
+
+// ── 9. ブラウザの「戻る」で復元された値が、計算と表示に反映される ──
+{
+  const p = openPage();
+  p.restore({ weight: '80' });
+  near(p.iodine(), 40000, 0, '戻る: 復元された体重 80 kg の総ヨード量');
+}
+{
+  const p = openPage();
+  p.restore({ height: '180', conc: '300' });
+  near(p.volume(), 100, 0, '戻る: 復元された濃度 300 の造影剤量');
+  ok(p.concActive() === '300', '戻る: 濃度のボタンも 300 が選ばれている');
+}
+{
+  const p = openPage();             // 復元そのものを止める（相の欄は並び順で復元され、別の相の値が入るため）
+  p.preset('cross');
+  const fields = [...html.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<(?:input|select)\b[^>]*>/g), ...p.editor().matchAll(/<(?:input|select)\b[^>]*>/g)].map((m) => m[0]);
+  ok(fields.length >= 3 + 10, `入力欄を数えられている（${fields.length}）`);
+  for (const f of fields) ok(f.includes('autocomplete="off"'), '入力欄に autocomplete="off" がある: ' + f);
+}
+{
+  const p = openPage();             // 入力中に pageshow が来ても、相の欄を描き直さない（欄が消えて途中の値で確定する）
+  p.enterField(0, 'sec', ''); p.mode('rate'); p.field(0, 'sec', '3');
+  const before = p.renders();
+  p.restore({});
+  ok(p.renders() === before, 'pageshow で相の欄を描き直さない');
+  p.enterField(0, 'sec', '30');
+  near(p.iodine(), 30000, 100, '注入時間「3」で pageshow が来て、続けて 30');
+}
+{
+  const p = openPage();             // 濃度の入力欄とボタンの連動（もともと正しい動き）
+  p.enter('conc', '370'); ok(p.concActive() === '370', '濃度 370 を入力すると 370 のボタンが選ばれる');
+  p.enter('conc', '300'); near(p.volume(), 100, 0, '濃度 300 を入力すると造影剤量が変わる');
+  p.enter('conc', '320'); ok(p.concActive() === '', '濃度 320 ではどのボタンも選ばれない');
 }
 
 console.log(`\ncontrast-quick: ${pass} pass, ${fail} fail`);

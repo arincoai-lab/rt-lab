@@ -412,11 +412,11 @@
     <div class="form-row" style="margin-top:12px;">
       <div class="form-group">
         <label for="weight">体重 (kg)</label>
-        <input type="number" id="weight" value="60" min="1" max="250" step="0.5">
+        <input type="number" id="weight" autocomplete="off" value="60" min="1" max="250" step="0.5">
       </div>
       <div class="form-group">
         <label for="height">身長 (cm)</label>
-        <input type="number" id="height" value="165" min="100" max="220" step="1">
+        <input type="number" id="height" autocomplete="off" value="165" min="100" max="220" step="1">
         <span class="form-hint">体表面積法・両法の比較に使用（Mosteller法）</span>
       </div>
     </div>
@@ -432,7 +432,7 @@
     <div class="form-row" style="margin-top:10px;">
       <div class="form-group">
         <label for="conc">濃度 (mgI/mL) 自由入力</label>
-        <input type="number" id="conc" value="350" min="100" max="500" step="1">
+        <input type="number" id="conc" autocomplete="off" value="350" min="100" max="500" step="1">
       </div>
     </div>
   </div>
@@ -672,7 +672,7 @@
       const s = p.src;
       if (!s) return;
       if (bodyOk) { s.dose = convertDose(s.dose, s.method, method); s.method = method; }
-      if (p.sec >= 1 && p.sec <= 900) { s.dose = convertMode(s.dose, s.mode, doseMode, p.sec); s.mode = doseMode; }
+      if (p.sec >= 1 && p.sec <= 300) { s.dose = convertMode(s.dose, s.mode, doseMode, p.sec); s.mode = doseMode; }
       if (s.method === method && s.mode === doseMode) delete p.src;
     });
   }
@@ -739,10 +739,13 @@
       calc();
     });
   });
-  $("conc").addEventListener("input", () => {
+  function syncConcPresets() {
     document.querySelectorAll("#concPresets .preset-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.conc === $("conc").value);
     });
+  }
+  $("conc").addEventListener("input", () => {
+    syncConcPresets();
     calc();
   });
 
@@ -778,7 +781,7 @@
   function numField(idx, field, label, value, step, min, max, placeholder) {
     const v = isFinite(value) ? value : "";
     return '<div class="form-group"><label>' + label + '</label>' +
-      '<input type="number" data-idx="' + idx + '" data-field="' + field + '" value="' + v + '" step="' + step + '" min="' + min + '" max="' + max + '"' +
+      '<input type="number" autocomplete="off" data-idx="' + idx + '" data-field="' + field + '" value="' + v + '" step="' + step + '" min="' + min + '" max="' + max + '"' +
       (placeholder ? ' placeholder="' + placeholder + '"' : "") + '></div>';
   }
 
@@ -806,7 +809,7 @@
       '<option value="' + k + '"' + (p.kind === k ? " selected" : "") + ">" + KIND_LABEL[k] + "</option>").join("");
     return '<div class="pe-row pe-' + p.kind + '">' +
       '<div class="pe-num">' + (idx + 1) + '</div>' +
-      '<div class="form-group"><label>薬剤</label><select data-idx="' + idx + '" data-kindsel>' + opts + '</select></div>' +
+      '<div class="form-group"><label>薬剤</label><select autocomplete="off" data-idx="' + idx + '" data-kindsel>' + opts + '</select></div>' +
       fields +
       (phases.length > 1 ? '<button class="pe-del" data-del="' + idx + '" title="この相を削除">✕</button>' : "") +
     '</div>';
@@ -1009,6 +1012,14 @@
   updateModeUI();
   renderEditor();
   calc();
+
+  // 「戻る」で開き直すと、ブラウザが input を出さずに入力欄の値だけを復元し、計算結果と食い違う（相の欄には別の相の値も入る）。
+  // そのため全入力欄を autocomplete="off" にして復元を止めている。それでも復元された場合に備え、ここで計算し直す。
+  // ここで renderEditor() は呼ばない（入力中の相の欄が消えて focusout が出て、途中の値で換算が確定する）
+  window.addEventListener("pageshow", () => {
+    syncConcPresets();
+    calc();
+  });
 })();
 </script>
 <script src="/assets/site.js" defer></script>
