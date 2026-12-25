@@ -34,6 +34,9 @@ const SKIP_DIRS = new Set(['node_modules', 'scripts', 'samples', 'test-data', 'a
 // ツール一覧を TOOLS から作ると登録漏れを検出できなくなる（循環する）ため、sitemap から独立に導く。
 // /rousui/ は一般向けの人生シミュレーション（別リポジトリで生成する1ファイル）、/chest-xray-master/ と /flight-dose/ は一般向けのゲーム・シミュレーション。業務ツールの関連リンク網には入れない
 const NON_TOOL = new Set(['/', '/about/', '/contact/', '/privacy/', '/support/', '/blog/', '/rousui/', '/chest-xray-master/', '/flight-dose/', '/rad-dept-sim/']);
+// 外部（動画の説明欄など）からの訪問だけを受ける限定ページ。訪問数をそのまま「外部から来た数」と読むため、
+// 検索（noindex・sitemap に載せない）とサイト内リンク（被リンク0本）のどちらからも入れないことを検査する。
+const UNLISTED = new Set(['/quest/']);
 const MIN_INBOUND = 3;
 // 研究公開デモは関連づけられる相手が限られるため、緩めの閾値にしている
 const MIN_INBOUND_OVERRIDE = { 'subtraction-demo': 2 };
@@ -70,7 +73,7 @@ function stripNonContent(html) {
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim().replace(ORIGIN, ''));
 for (const u of sitemapUrls) check(byUrl.has(u), 'sitemap のURL ' + u + ' に対応する index.html が無い');
-for (const p of pages) check(sitemapUrls.includes(p.url), p.url + ' が sitemap に載っていない');
+for (const p of pages) if (!UNLISTED.has(p.url)) check(sitemapUrls.includes(p.url), p.url + ' が sitemap に載っていない');
 check(new Set(sitemapUrls).size === sitemapUrls.length, 'sitemap に重複URLがある');
 
 // 2. 全ページの基本タグ
@@ -119,8 +122,16 @@ for (const p of pages) {
   }
 }
 for (const p of pages) {
-  if (p.url === '/') continue;
+  if (p.url === '/' || UNLISTED.has(p.url)) continue;
   check(inbound.get(p.url).size >= 1, p.url + ': 孤立ページ（どのページからもリンクされていない）');
+}
+for (const u of UNLISTED) {
+  const p = byUrl.get(u);
+  check(!!p, u + ': UNLISTED にあるがページが無い');
+  if (!p) continue;
+  check(/<meta\s+name="robots"\s+content="[^"]*\bnoindex\b[^"]*"/.test(stripNonContent(p.html)), u + ': 限定ページなのに noindex が無い');
+  check(!sitemapUrls.includes(u), u + ': 限定ページなのに sitemap に載っている');
+  check(inbound.get(u).size === 0, u + ': 限定ページなのにサイト内からリンクされている。from=' + [...inbound.get(u)].join(','));
 }
 for (const slug of toolSlugs) {
   const url = '/' + slug + '/';
