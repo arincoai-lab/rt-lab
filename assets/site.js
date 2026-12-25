@@ -2,6 +2,7 @@
    RT-Lab 共有スクリプト
    - Cookieレス アクセス解析の注入（トークン未設定なら無効）
    - 全ページ共通の「応援フッター帯」を注入
+   - ツールページに「相談コミュニティ」の事前登録バナーを注入（URL未設定なら無効）
    - ツールページに「ツール要望フォーム」への1行を注入
    既存ページのインライン<script>とは独立。グローバルを汚さないIIFE。
    ==================================================================== */
@@ -13,7 +14,10 @@
     // Cloudflare Web Analytics のトークン（Cookieなし・IP非保存）。空文字 = 解析オフ
     cfAnalyticsToken: "f020587134574ebab5e0ca5f8068a12b",
     // ツール要望フォーム（Google フォーム）の回答用URL。空文字 = 要望の1行を出さない
-    toolRequestFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe8YNkJZz-g1M8rzKPFgclE0DpwxTRcYGk2LL2lfu3BVtXNdg/viewform"
+    toolRequestFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe8YNkJZz-g1M8rzKPFgclE0DpwxTRcYGk2LL2lfu3BVtXNdg/viewform",
+    // 技師の相談コミュニティの事前登録フォーム（Google フォーム）の回答用URL。空文字 = バナーを出さない
+    // フォームは scripts/create-community-form.gs で作る。設定する前に /privacy/ の「相談コミュニティの事前登録」を確認する
+    communityFormUrl: ""
   };
 
   // ---- Cookieレス アクセス解析 ----
@@ -62,8 +66,27 @@
     anchor.parentNode.insertBefore(box, anchor.nextSibling);
   }
 
+  // ---- ツールページ：相談コミュニティの事前登録バナー ----
+  // 要望の1行と同じく .rt-related があるページだけに出す（ゲーム・記事・/quest/ には出ない）
+  function injectCommunityBanner() {
+    if (!CONFIG.communityFormUrl) return;
+    var anchor = document.querySelector(".rt-related");
+    if (!anchor || document.querySelector(".rt-community")) return;
+    var box = document.createElement("aside");
+    box.className = "rt-community";
+    box.setAttribute("aria-labelledby", "rt-community-title");
+    box.innerHTML =
+      '<div><p class="rt-community-title" id="rt-community-title">一人職場の技師向け 相談コミュニティ 事前登録受付中</p>' +
+      "<p>「ほかの施設ではどうしてる？」を技師どうしで相談できる場を準備しています。始めるときにメールでお知らせします。</p>" +
+      '<p class="rt-community-note">登録にはメールアドレスが必要です（<a href="/privacy/#community">取扱いについて</a>）。</p></div>' +
+      '<a class="rt-community-cta" href="' + CONFIG.communityFormUrl + '" target="_blank" rel="noopener">事前登録する</a>';
+    anchor.parentNode.insertBefore(box, anchor.nextSibling);
+  }
+
   function init() {
+    // どちらも .rt-related の直後に入れるので、後に呼ぶバナーが上に来る
     injectToolRequest();
+    injectCommunityBanner();
     injectSupportRow();
   }
 
