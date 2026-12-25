@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MRI日常点検ツール｜SNR・均一性・ゴーストを画像から計算 | RT-Lab</title>
-  <meta name="description" content="ファントムを撮ったMRI画像（DICOM）から、SNR・画像均一性・ゴースト比をブラウザだけで計算する日常点検ツール。NEMA MS 1・MS 3 と ACR の手引きの計算手順に基づき、ROIを自動で配置。画像は外部に送信しません。">
+  <meta name="description" content="ファントムを撮ったMRI画像（DICOM）から、SNR・画像均一性・ゴースト比をブラウザだけで計算する日常点検ツール。NEMA MS 1・MS 3 と ACR の手引きの計算手順に基づき、ROIを自動で配置し、日ごとの推移もグラフにします。画像は外部に送信しません。">
   <meta property="og:title" content="MRI日常点検ツール｜SNR・均一性・ゴーストを画像から計算 | RT-Lab">
-  <meta property="og:description" content="同じ条件で2回撮ったファントムのDICOMから、SNR・均一性・ゴースト比を計算。ROIは自動配置、結果はCSVで保存。画像は外部に送信しません。">
+  <meta property="og:description" content="同じ条件で2回撮ったファントムのDICOMから、SNR・均一性・ゴースト比を計算。ROIは自動配置、日ごとの推移をグラフで確認。画像も記録も外部に送信しません。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rt-ai-lab.com/mri-qa/">
   <meta property="og:image" content="https://rt-ai-lab.com/assets/og/og-default.png">
@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="RT-Lab">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MRI日常点検ツール｜SNR・均一性・ゴーストを画像から計算 | RT-Lab">
-  <meta name="twitter:description" content="同じ条件で2回撮ったファントムのDICOMから、SNR・均一性・ゴースト比を計算。ROIは自動配置、結果はCSVで保存。画像は外部に送信しません。">
+  <meta name="twitter:description" content="同じ条件で2回撮ったファントムのDICOMから、SNR・均一性・ゴースト比を計算。ROIは自動配置、日ごとの推移をグラフで確認。画像も記録も外部に送信しません。">
   <meta name="twitter:image" content="https://rt-ai-lab.com/assets/og/og-default.png">
   <meta name="twitter:image:alt" content="RT-Lab｜放射線技師のためのWebツール集">
   <link rel="canonical" href="https://rt-ai-lab.com/mri-qa/">
@@ -28,7 +28,7 @@
     "@type": "WebApplication",
     "name": "MRI日常点検ツール",
     "url": "https://rt-ai-lab.com/mri-qa/",
-    "description": "同じ条件で2回撮ったファントムのDICOMから、SNR・均一性・ゴースト比を計算。ROIは自動配置、結果はCSVで保存。画像は外部に送信しません。",
+    "description": "同じ条件で2回撮ったファントムのDICOMから、SNR・均一性・ゴースト比を計算。ROIは自動配置、日ごとの推移をグラフで確認。画像も記録も外部に送信しません。",
     "applicationCategory": "HealthApplication",
     "operatingSystem": "Any",
     "offers": {
@@ -97,10 +97,18 @@
       },
       {
         "@type": "Question",
+        "name": "毎日の値の推移を残せますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "残せます。結果の「記録に追加」を押すと、その日の値がお使いのブラウザに保存され、SNR・均一性・ゴースト比の推移をグラフと表で見られます。基準の日を選ぶと、そこからの変化も出ます。記録はその端末のそのブラウザだけに残り、閲覧データを消すと一緒に消えるので、CSV に書き出して控えを取ってください。書き出した CSV は、別の端末で読み込めます。"
+        }
+      },
+      {
+        "@type": "Question",
         "name": "画像や患者情報が外部に送られることはありますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ありません。画像の読み込みと計算はすべてブラウザの中で行い、画像も結果も保存・送信しません。DICOM の患者氏名・ID・施設名は読み取らない作りです。結果を残すときは、CSVで保存するか、1行をコピーして表計算ソフトに貼り付けてください。"
+          "text": "ありません。画像の読み込みと計算はすべてブラウザの中で行い、どこにも送信しません。画像は保存もしません。DICOM の患者氏名・ID・施設名は読み取らない作りです。「記録に追加」を押したときだけ、計算した値と撮像条件をお使いのブラウザの中（localStorage）に保存します。"
         }
       }
     ]
@@ -175,6 +183,38 @@
     .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
     .actions [role=status] { font-size: 0.76rem; color: #2f855a; }
     .empty { color: #5b6b7d; font-size: 0.86rem; padding: 32px 8px; text-align: center; }
+    .rec { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: end; margin-top: 14px; background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; }
+    .rec label { display: grid; gap: 2px; font-size: 0.74rem; font-weight: 700; color: #4a5568; min-width: 0; }
+    .rec input, .log-head select { padding: 5px 8px; border: 1px solid #cbd5e0; border-radius: 6px; font: inherit; font-size: 0.82rem; font-weight: 400; background: #fff; color: #2d3748; max-width: 100%; }
+    .btn.main { background: #1a56db; color: #fff; }
+    .btn.main:hover { background: #1e429f; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .rec .hint, .rec .msg { flex-basis: 100%; margin: 0; }
+    .msg { font-size: 0.78rem; color: #276749; overflow-wrap: anywhere; }
+    .msg.bad { color: #9b2c2c; }
+    #log { margin-top: 16px; }
+    .log-head { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-bottom: 8px; }
+    .log-head label { font-size: 0.8rem; font-weight: 700; color: #4a5568; }
+    .log-head .sp { flex: 1; }
+    .charts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 10px 0; }
+    @media (max-width: 860px) { .charts { grid-template-columns: minmax(0, 1fr); } }
+    .chart { position: relative; min-width: 0; }
+    .chart h3 { border: 0; margin: 0 0 2px; padding: 0; color: #2d3748; }
+    .chart svg { display: block; width: 100%; height: 190px; overflow: visible; touch-action: pan-y; }
+    .chart svg:focus-visible { outline: 2px solid #3182ce; outline-offset: 2px; }
+    .chart text { font-size: 11px; fill: #5b6b7d; font-family: inherit; font-variant-numeric: tabular-nums; }
+    .chart .tip { position: absolute; top: 24px; pointer-events: none; background: #fff; border: 1px solid #cbd5e0; border-radius: 8px; box-shadow: 0 3px 10px rgba(0,0,0,0.14); padding: 6px 9px; font-size: 0.74rem; color: #4a5568; width: max-content; max-width: 190px; z-index: 3; }
+    .chart .tip b { display: block; font-size: 0.95rem; color: #1a365d; }
+    .legend i.key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #1a56db; background: #1a56db; vertical-align: -1px; margin-right: 5px; }
+    .legend i.key.open { background: #fff; }
+    .legend i.key.dash { width: 18px; height: 0; border: 0; border-top: 2px dashed #5b6b7d; border-radius: 0; background: none; vertical-align: middle; }
+    #log-table th:nth-child(n+2):nth-child(-n+4) { text-align: right; }
+    #log-table td, #log-table th { white-space: nowrap; }
+    #log-table td.wrap { white-space: normal; min-width: 160px; }
+    #log-table .d { color: #5b6b7d; }
+    .mini { font: inherit; font-size: 0.74rem; padding: 3px 10px; border: 1px solid #cbd5e0; border-radius: 999px; background: #fff; color: #2d3748; cursor: pointer; }
+    .mini:hover { border-color: #1a56db; color: #1a56db; }
+    .mini:focus-visible { outline: 2px solid #3182ce; outline-offset: 1px; }
     .explain { margin: 24px 0 20px; display: grid; gap: 16px; }
     .explain p, .explain li { font-size: 0.86rem; color: #4a5568; }
     .explain p + p { margin-top: 8px; }
@@ -197,7 +237,7 @@
   <main>
     <h1>MRI日常点検ツール — SNR・均一性・ゴースト</h1>
     <p class="lead">均一なファントムを同じ条件で続けて2回撮り、その DICOM を入れると、SNR・均一性・ゴースト比を計算します。ROI は自動で置きます。毎回同じ条件で撮り、自施設の過去の値からの変化を見るためのツールです。</p>
-    <p class="notice"><b>合否の判定はしません。</b>計算は NEMA MS 1・MS 3 と ACR の手引きの手順によりますが、規格に沿った測定になるかは撮り方とコイルで決まります。画像はこの端末の中だけで処理し、保存も送信もしません。</p>
+    <p class="notice"><b>合否の判定はしません。</b>計算は NEMA MS 1・MS 3 と ACR の手引きの手順によりますが、規格に沿った測定になるかは撮り方とコイルで決まります。画像はこの端末の中だけで処理し、保存も送信もしません。「記録に追加」を押したときだけ、計算した値と撮像条件をこのブラウザに保存します。</p>
 
     <div class="app">
       <div class="panel" id="controls">
@@ -254,6 +294,13 @@
           <canvas id="view" role="img" aria-label="ファントムの画像と ROI の位置"></canvas>
           <div class="legend"><span><i style="border-color:#f6e05e"></i>見つけたファントム</span><span><i style="border-color:#4fd1c5"></i>測る範囲</span><span><i style="border-color:#fc8181"></i>平均が最大・最小の小 ROI</span><span><i style="border-color:#b794f4"></i>背景 ROI</span></div>
           <div class="actions"><button type="button" class="btn" id="csv">CSV で保存</button><button type="button" class="btn" id="copy">1行をコピー</button><span id="copy-msg" role="status"></span></div>
+          <div class="rec" id="rec">
+            <label>記録の名前（装置とファントム）<input type="text" id="rec-name" list="rec-names" maxlength="40" size="24" placeholder="例: 1号機 頭部コイル"></label><datalist id="rec-names"></datalist>
+            <label>撮像日<input type="date" id="rec-date"></label>
+            <button type="button" class="btn main" id="rec-add">記録に追加</button>
+            <p class="hint">値と撮像条件だけを、このブラウザに保存します。名前に患者さんの情報は入れないでください。</p>
+            <p class="msg hidden" id="rec-msg" role="status"></p>
+          </div>
           <h3>内訳</h3>
           <div class="table-scroll"><table><tbody id="detail"></tbody></table></div>
           <h3>撮り方の点検（規格の条件と照らす）</h3>
@@ -261,6 +308,27 @@
         </div>
       </div><!-- /result -->
     </div>
+
+    <section class="panel" id="log" aria-labelledby="log-title">
+      <h2 id="log-title">値の推移</h2>
+      <p class="msg hidden" id="log-msg" role="status"></p>
+      <p class="empty" id="log-empty">まだ記録がありません。結果の「記録に追加」を押すと、ここに推移が出ます。</p>
+      <div class="log-head">
+        <label for="log-name" id="log-name-label">記録の名前</label><select id="log-name"></select>
+        <span class="sp"></span>
+        <button type="button" class="btn" id="log-demo">推移のサンプルを見る</button>
+        <button type="button" class="btn" id="log-import">CSV を読み込む</button><input type="file" id="log-file" class="hidden" accept=".csv,text/csv" aria-label="記録の CSV ファイル">
+        <button type="button" class="btn" id="log-export">すべて CSV に書き出す</button>
+      </div>
+      <div id="log-body" class="hidden">
+        <p class="hint" id="log-base"></p>
+        <div class="charts" id="charts"></div>
+        <div class="legend"><span><i class="key"></i>条件が基準と同じ記録</span><span><i class="key open"></i>条件が基準と違う記録（線でつながない。三角はグラフの範囲の外）</span><span><i class="key dash"></i>基準の値</span></div>
+        <div class="table-scroll" style="margin-top:12px"><table id="log-table"><thead><tr><th>撮像日時</th><th>SNR</th><th>均一性</th><th>ゴースト比</th><th>条件の違い・注意</th><th></th></tr></thead><tbody></tbody></table></div>
+        <p class="hint">カッコの中は基準との差です。SNR は基準に対する割合、均一性とゴースト比は値の引き算（ポイント）です。</p>
+      </div>
+      <p class="hint">記録はこのブラウザの中だけにあります。閲覧データの削除で消え、Safari ではしばらく使わないと自動で消えることがあります。定期的に CSV へ書き出してください。共用の端末では、ほかの利用者にも見えます。</p>
+    </section>
 
     <section class="explain" aria-labelledby="explain-title">
       <h2 id="explain-title" class="hidden">解説</h2>
@@ -293,6 +361,7 @@
           <li><b>背景を消す処理がかかった画像では、ゴーストを測れません。</b>背景が一定の値なら結果を出さず、0 が多いときは注意を出します。</li>
           <li><b>雑音が多い画像では、弱いゴーストは値に出にくくなります。</b>強度画像の背景には雑音の底上げがあり、弱い信号が埋もれるためです。「背景を強調」の表示でも目で確かめてください。</li>
           <li><b>規格に無い部分</b>: ファントムの自動検出、ROI の自動配置、注意を出す目安（2枚の信号の差 2%、式1と式2の差 10%）は、このツールの決めごとです。</li>
+          <li><b>推移のグラフも合否を示しません。</b>基準と撮像条件が違う記録は白抜きの点で示し、線から外します。条件が同じかどうかは、DICOM から読めた項目と選んだ項目だけで見ています。</li>
           <li>対応するのは、1ファイル1枚の非圧縮 DICOM です。Enhanced MR（1ファイルに複数枚）と圧縮 DICOM は読めません。</li>
         </ul>
       </div>
@@ -319,8 +388,10 @@
     <p class="rt-faq-a">計算はできますが、NEMA MS 1 と MS 3 は単一チャンネルのボリュームコイルを対象にした規格なので、規格どおりの測定にはなりません。パラレルイメージングや感度補正を使うと雑音の大きさが場所で変わり、SNRの意味も変わります。毎回同じコイル・同じ条件で撮り、自施設の過去の値と比べる使い方に限ってください。</p>
     <h3 class="rt-faq-q">合格・不合格は判定できますか？</h3>
     <p class="rt-faq-a">判定はしません。ACR の合否基準は、ACR のファントムを決められた条件で撮ったときだけのもので、ほかのファントムの値とは比べられないためです。装置を調整した直後などに基準の値を取り、そこからの変化を施設で決めた幅で見てください。</p>
+    <h3 class="rt-faq-q">毎日の値の推移を残せますか？</h3>
+    <p class="rt-faq-a">残せます。結果の「記録に追加」を押すと、その日の値がお使いのブラウザに保存され、SNR・均一性・ゴースト比の推移をグラフと表で見られます。基準の日を選ぶと、そこからの変化も出ます。記録はその端末のそのブラウザだけに残り、閲覧データを消すと一緒に消えるので、CSV に書き出して控えを取ってください。書き出した CSV は、別の端末で読み込めます。</p>
     <h3 class="rt-faq-q">画像や患者情報が外部に送られることはありますか？</h3>
-    <p class="rt-faq-a">ありません。画像の読み込みと計算はすべてブラウザの中で行い、画像も結果も保存・送信しません。DICOM の患者氏名・ID・施設名は読み取らない作りです。結果を残すときは、CSVで保存するか、1行をコピーして表計算ソフトに貼り付けてください。</p>
+    <p class="rt-faq-a">ありません。画像の読み込みと計算はすべてブラウザの中で行い、どこにも送信しません。画像は保存もしません。DICOM の患者氏名・ID・施設名は読み取らない作りです。「記録に追加」を押したときだけ、計算した値と撮像条件をお使いのブラウザの中（localStorage）に保存します。</p>
   </section>
   <!-- FAQ:END -->
 
@@ -339,10 +410,11 @@
 
   <script src="mri-dicom.js"></script>
   <script src="mri-qa-core.js"></script>
+  <script src="mri-qa-log.js"></script>
   <script>
   (function () {
     'use strict';
-    const C = window.MriQaCore, D = window.MriDicom, $ = id => document.getElementById(id);
+    const C = window.MriQaCore, D = window.MriDicom, L = window.MriQaLog, $ = id => document.getElementById(id);
     const MAX_FILES = 200;
     let images = [], result = null, view = 'image', isSample = false, loadSeq = 0;
 
@@ -438,6 +510,7 @@
       if (!$('manual').checked) { const q = r.geom; $('g-shape').value = q.shape; $('g-cx').value = q.cx; $('g-cy').value = q.cy; $('g-w').value = 2 * q.rx; $('g-h').value = 2 * q.ry; }
       document.querySelector('#view-seg [data-v="diff"]').disabled = !s;
       if (!s && view === 'diff') setView('image');
+      $('rec-date').value = r.a.date ? L.normDate(r.a.date) || '' : ''; $('rec-add').disabled = isSample; recMsg(isSample ? 'サンプルは記録できません' : '');
       show('out', true); draw();
     }
 
@@ -474,33 +547,153 @@
     }
 
     // ---------- 書き出し（この端末の中だけ）
-    function record() {
-      const r = result, s = r.snr, u = r.uniformity, g = r.ghost, a = r.a, n = (v, d) => (v === null || v === undefined || !Number.isFinite(v) ? '' : v.toFixed(d));
-      return [
-        ['撮像日', a.date ? a.date.replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3') : ''], ['メーカー', a.manufacturer], ['機種', a.model], ['磁場(T)', a.fieldStrength],
-        ['コイル名', a.receiveCoil], ['コイルの種類', $('coil').value], ['感度補正', $('norm').value],
-        ['SNR(式1)', s ? n(s.snr1, 2) : ''], ['SNR(式2)', s ? n(s.snr2, 2) : ''], ['均一性ACR方式(%)', n(u.piu, 2)], ['均一性ピーク偏差(%)', n(u.peak, 2)], ['ゴースト比(%)', g.ratio === null ? '' : n(g.ratio * 100, 3)],
-        ['信号の平均', n(r.mroiMean, 2)], ['雑音(式1)', s ? n(s.noise1, 3) : ''], ['2枚の信号差(%)', s ? n(s.meanShift * 100, 2) : ''],
-        ['測る範囲(%)', n(r.enclosed * 100, 1)], ['ピーク偏差の9点フィルタ', u.filtered ? 'あり' : 'なし'], ['枠', r.auto ? '自動' : '手動'],
-        ['TR(ms)', a.tr], ['TE(ms)', a.te], ['加算回数', a.averages], ['帯域(Hz/px)', a.pixelBandwidth], ['スライス厚(mm)', a.sliceThickness], ['行列', a.cols + 'x' + a.rows],
-        ['注意', (isSample ? ['サンプル画像'] : []).concat(r.warnings.map(w => w.text), r.snrError || [], g.error || []).join(' / ')],
-      ];
+    function entry(name, date) {
+      return L.makeEntry(result.a, result, { name: name, date: date, coilType: $('coil').value, norm: $('norm').value, fraction: Number($('fraction').value) });
     }
-    // 表計算ソフトで式として実行されないよう、画像由来の文字列が = + - @ で始まるときは ' を付ける
-    const safe = v => { const t = String(v === null || v === undefined ? '' : v).replace(/[\t\r\n]+/g, ' '); return /^[=+\-@]/.test(t) && !/^[+-]?[\d.]+$/.test(t) ? "'" + t : t; };
-    const q = v => '"' + safe(v).replace(/"/g, '""') + '"';
-    $('csv').addEventListener('click', () => {
-      if (!result) return;
-      const rec = record(), text = '\ufeff' + rec.map(x => q(x[0])).join(',') + '\r\n' + rec.map(x => q(x[1])).join(',') + '\r\n';
+    /** 書き出し用。日付が無い画像は、撮像日の欄に入れてもらう */
+    function current() {
+      if (!result) return null;
+      if (!$('rec-date').value) { recMsg('撮像日を入れてください（画像から読めませんでした）', true); $('rec-date').focus(); return null; }
+      const e = entry(isSample ? 'サンプル' : $('rec-name').value, $('rec-date').value);
+      if (isSample) e.warn = ['サンプル画像', e.warn].filter(Boolean).join(' / ');
+      return e;
+    }
+    function download(text, name) {
       const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })), a = document.createElement('a');
-      a.href = url; a.download = 'mri-qa_' + (isSample ? 'sample' : result.a.date || 'result') + '.csv'; a.click();
+      a.href = url; a.download = name; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-    });
+    }
+    $('csv').addEventListener('click', () => { const e = current(); if (e) download(L.toCsv([e]), 'mri-qa_' + (isSample ? 'sample' : e.date) + '.csv'); });
     $('copy').addEventListener('click', async () => {
-      if (!result) return;
-      try { await navigator.clipboard.writeText(record().map(x => safe(x[1])).join('\t')); $('copy-msg').textContent = 'コピーしました。CSV と同じ列の順です'; }
-      catch (e) { $('copy-msg').textContent = 'コピーできませんでした。CSV で保存してください'; }
+      const e = current(); if (!e) return;
+      try { await navigator.clipboard.writeText(L.row(e).join('\t')); $('copy-msg').textContent = 'コピーしました。CSV と同じ列の順です'; }
+      catch (x) { $('copy-msg').textContent = 'コピーできませんでした。CSV で保存してください'; }
     });
+
+    // ---------- 記録（計算した値と撮像条件だけを、このブラウザに保存する）
+    const KEY = 'rtlab-mri-qa-log-v1';
+    let log = [], logOk = false, demo = false;
+    const msg = (id, t, bad) => { $(id).textContent = t; $(id).classList.toggle('bad', !!bad); show(id, !!t); };
+    const recMsg = (t, bad) => msg('rec-msg', t, bad), logMsg = (t, bad) => msg('log-msg', t, bad);
+    /** 保存済みの記録を読む。読めないときは logOk を false にして、上書きで壊さないようにする */
+    function readLog() {
+      try { log = L.deserialize(localStorage.getItem(KEY)); logOk = true; } catch (e) {
+        log = []; logOk = false;
+        logMsg('このブラウザに保存した記録を読めません（' + e.message + '）。壊さないよう、追加と読み込みを止めています', true);
+      }
+      return logOk;
+    }
+    /** 保存してから画面に反映する。ほかのタブでの変更を消さないよう、直前に読み直した記録に fn を当てる */
+    function changeLog(fn, say) {
+      if (!readLog()) { say('保存できません。記録を読めない状態です', true); return false; }
+      try { const next = fn(log); localStorage.setItem(KEY, L.serialize(next)); log = next; return true; } catch (e) {
+        say('保存できませんでした（' + (/quota/i.test(e.name + e.message) ? 'ブラウザの保存容量が足りません' : e.message) + '）。CSV で保存してください', true); return false;
+      }
+    }
+    const same = e => { const k = JSON.stringify(e); return o => JSON.stringify(o) === k; };
+
+    $('rec-add').addEventListener('click', () => {
+      if (!result || isSample) return;
+      if (!L.cleanName($('rec-name').value)) { recMsg('記録の名前を入れてください', true); $('rec-name').focus(); return; }
+      const e = current(); if (!e) return;
+      let m; if (!changeLog(list => (m = L.merge(list, [e])).list, recMsg)) return;
+      demo = false; renderLog(e.name);
+      recMsg(m.replaced ? '同じ日時の記録を、今の結果で置き換えました' : '記録に追加しました。推移は下にあります');
+    });
+
+    const CHARTS = [
+      { key: 'snr1', title: 'SNR', unit: '', d: 1, span: b => Math.max(1, (b || 100) * 0.1), floor: 0, ceil: Infinity },
+      { key: 'piu', title: '均一性（%）', unit: '%', d: 1, span: () => 4, floor: 0, ceil: 100 },
+      { key: 'ghost', title: 'ゴースト比（%）', unit: '%', d: 2, span: () => 1, floor: 0, ceil: Infinity },
+    ];
+    const signed = (v, d) => (v < 0 && +v.toFixed(d) !== 0 ? '−' : '+') + Math.abs(v).toFixed(d);
+    const changeText = (e, base, c) => { const v = L.change(e, base, c.key); return v === null ? '' : signed(v, c.d) + (c.key === 'snr1' ? '%' : ''); };
+    const stamp = e => e.date.replace(/-/g, '/') + (e.time ? ' ' + e.time.slice(0, 5) : '');
+
+    function renderLog(name) {
+      const list = demo ? L.sampleEntries() : log, all = L.names(list), sel = $('log-name');
+      const cur = all.includes(name) ? name : all.includes(sel.value) ? sel.value : list.length ? list[list.length - 1].name : '';
+      sel.innerHTML = all.map(n => '<option>' + esc(n) + '</option>').join(''); sel.value = cur;
+      $('rec-names').innerHTML = L.names(log).map(n => '<option value="' + esc(n) + '">').join('');
+      show('log-name', list.length > 0); show('log-name-label', list.length > 0); show('log-empty', !list.length); show('log-body', list.length > 0);
+      $('log-export').disabled = !log.length;
+      $('log-demo').textContent = demo ? 'サンプルを閉じる' : '推移のサンプルを見る'; show('log-demo', demo || !log.length);
+      if (!list.length) return;
+      const g = L.group(list, cur), base = g.base;
+      $('log-base').textContent = (demo ? '計算で作った例です（保存されません）。 ' : '') + '基準: ' + stamp(base) + (g.chosen ? '' : '（いちばん古い記録。表の「基準にする」で変えられます）');
+      const tb = document.querySelector('#log-table tbody'); tb.innerHTML = '';
+      g.items.slice().reverse().forEach(e => {
+        const tr = document.createElement('tr'), diff = L.differs(e, base);
+        tr.innerHTML = '<td>' + esc(stamp(e)) + '</td>' + CHARTS.map(c => '<td class="n">' + (e[c.key] === null ? '—' : fx(e[c.key], c.d) + c.unit) + (e === base ? '' : ' <span class="d">' + (changeText(e, base, c) ? '（' + changeText(e, base, c) + '）' : '') + '</span>') + '</td>').join('') +
+          '<td class="wrap">' + esc([diff.length ? '基準と違う: ' + diff.join('、') : '', e.warn].filter(Boolean).join(' / ')) + '</td><td></td>';
+        const td = tr.lastChild;
+        if (e === base) td.innerHTML = '<span class="st ok">基準</span> ';
+        if (!demo) {
+          const add = (label, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mini'; b.textContent = label; b.setAttribute('aria-label', stamp(e) + ' の記録を' + label); b.addEventListener('click', fn); td.append(b, ' '); };
+          if (!(e === base && g.chosen)) add('基準にする', () => { if (changeLog(l => { const t = l.find(same(e)); if (!t) throw new Error('ほかのタブで変更されています'); return L.setBase(l, t); }, logMsg)) { logMsg(''); renderLog(cur); } });
+          add('消す', () => {
+            if (!window.confirm(stamp(e) + ' の記録を消します。元に戻せません。')) return;
+            if (changeLog(l => { const k = l.findIndex(same(e)); return k < 0 ? l : l.filter((o, i) => i !== k); }, logMsg)) { logMsg('1件消しました'); renderLog(cur); }
+          });
+        }
+        tb.appendChild(tr);
+      });
+      drawCharts(g);
+    }
+
+    // ---------- 推移のグラフ（SVG。1枚に1つの値）
+    function drawCharts(g) {
+      const box = $('charts'); box.innerHTML = '';
+      CHARTS.forEach(c => {
+        const div = document.createElement('div'); div.className = 'chart'; div.innerHTML = '<h3>' + c.title + '</h3>'; box.appendChild(div);
+        const pts = g.items.filter(e => e[c.key] !== null).map(e => ({ e, t: Date.parse(L.when(e) + 'Z'), v: e[c.key], other: L.differs(e, g.base).length > 0 }));
+        if (!pts.length) { div.insertAdjacentHTML('beforeend', '<p class="hint">この値の記録はありません</p>'); return; }
+        const W = Math.max(220, div.clientWidth), H = 190, m = { l: 40, r: 14, t: 14, b: 24 }, b = g.base[c.key];
+        // 縦軸は条件が同じ記録だけで決める（条件の違う1件で、見たい変化がつぶれないように）。はみ出す点は端に三角で置く
+        const main = pts.filter(p => !p.other).map(p => p.v).concat(b === null ? [] : b);
+        const ax = L.axis(main.length ? main : pts.map(p => p.v), c.span(b), c.floor, c.ceil), t0 = pts[0].t, t1 = pts[pts.length - 1].t;
+        const x = t => (t1 === t0 ? (m.l + W - m.r) / 2 : m.l + 8 + (t - t0) / (t1 - t0) * (W - m.l - m.r - 16)), y = v => H - m.b - (v - ax.min) / (ax.max - ax.min) * (H - m.t - m.b);
+        pts.forEach(p => { p.x = x(p.t); p.out = p.v > ax.max ? 1 : p.v < ax.min ? -1 : 0; p.y = y(Math.min(ax.max, Math.max(ax.min, p.v))); });
+        const day = t => new Date(t).toISOString().slice(0, 10).replace(/-/g, '/');
+        let h = ax.ticks.map(v => '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#e2e8f0"/><text x="' + (m.l - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v.toFixed(ax.digits) + '</text>').join('');
+        h += t0 === t1 ? '<text x="' + x(t0) + '" y="' + (H - 6) + '" text-anchor="middle">' + day(t0) + '</text>'
+          : '<text x="' + m.l + '" y="' + (H - 6) + '">' + day(t0) + '</text><text x="' + (W - m.r) + '" y="' + (H - 6) + '" text-anchor="end">' + day(t1) + '</text>';
+        if (b !== null) h += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(b) + '" y2="' + y(b) + '" stroke="#5b6b7d" stroke-width="1.5" stroke-dasharray="6 4"/>';
+        h += '<path fill="none" stroke="#1a56db" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="' + pts.filter(p => !p.other).map((p, i) => (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join('') + '"/>';
+        const R = pts.length > 60 ? 2.5 : 4;
+        h += pts.map(p => (p.out ? '<path d="M' + (p.x - 5) + ' ' + (p.y + 4 * p.out) + 'h10l-5 ' + (-9 * p.out) + 'z" fill="#fff" stroke="#1a56db" stroke-width="2"/>' : p.other ? '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + R + '" fill="#fff" stroke="#1a56db" stroke-width="2"/>' : '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (R + 1) + '" fill="#1a56db" stroke="#fff" stroke-width="2"/>')).join('');
+        h += '<line class="cross" y1="' + m.t + '" y2="' + (H - m.b) + '" stroke="#718096" visibility="hidden"/>';
+        const last = pts[pts.length - 1];
+        div.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 ' + W + ' ' + H + '" tabindex="0" role="img" aria-label="' + esc(c.title + 'の推移。' + pts.length + '件。最新は ' + stamp(last.e) + ' の ' + fx(last.v, c.d) + c.unit + '。左右の矢印キーで1件ずつ見られます') + '">' + h + '</svg><div class="tip hidden" aria-live="polite"></div>');
+        const svg = div.querySelector('svg'), tip = div.querySelector('.tip'), cross = div.querySelector('.cross'); let at = -1;
+        const go = i => {
+          at = i; const p = pts[i]; tip.classList.toggle('hidden', !p); cross.setAttribute('visibility', p ? 'visible' : 'hidden'); if (!p) return;
+          const ch = p.e === g.base ? '基準' : changeText(p.e, g.base, c), k = div.clientWidth / W;
+          tip.innerHTML = '<b>' + fx(p.v, c.d) + c.unit + '</b>' + esc(stamp(p.e)) + (ch ? '<br>' + (p.e === g.base ? ch : '基準との差 ' + ch) : '') + (p.other ? '<br>条件が違う: ' + esc(L.differs(p.e, g.base).join('、')) : '');
+          cross.setAttribute('x1', p.x); cross.setAttribute('x2', p.x);
+          tip.style.left = (p.x > W / 2 ? Math.max(0, p.x * k - tip.offsetWidth - 10) : p.x * k + 10) + 'px';
+        };
+        svg.addEventListener('pointermove', e => { const q = svg.getBoundingClientRect(), px = (e.clientX - q.left) / q.width * W; let n = 0; pts.forEach((p, i) => { if (Math.abs(p.x - px) < Math.abs(pts[n].x - px)) n = i; }); go(n); });
+        svg.addEventListener('pointerdown', e => e.stopPropagation());
+        svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') go(-1); });
+        svg.addEventListener('focus', () => { if (at < 0) go(pts.length - 1); }); svg.addEventListener('blur', () => go(-1));
+        svg.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(Math.min(pts.length - 1, Math.max(0, (at < 0 ? pts.length - 1 : at) + d))); } else if (e.key === 'Escape') go(-1); });
+      });
+    }
+    $('log-name').addEventListener('change', () => renderLog($('log-name').value));
+    $('log-demo').addEventListener('click', () => { demo = !demo; renderLog(); });
+    $('log-export').addEventListener('click', () => { if (readLog() && log.length) download(L.toCsv(log), 'mri-qa_log_' + log[log.length - 1].date + '.csv'); });
+    $('log-import').addEventListener('click', () => $('log-file').click());
+    $('log-file').addEventListener('change', async e => {
+      const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      let r, m;
+      try { r = L.parseCsv(L.decode(await f.arrayBuffer())); } catch (x) { logMsg(x.message, true); return; }
+      if (r.items.length && !changeLog(l => (m = L.merge(l, r.items)).list, logMsg)) return;
+      demo = false; renderLog(r.items.length ? r.items[r.items.length - 1].name : undefined);
+      logMsg((m ? m.added + ' 件を追加' + (m.replaced ? '、同じ日時の ' + m.replaced + ' 件を置き換え' : '') + 'しました。' : '読める記録がありませんでした。') + (r.errors.length ? '読めなかった行: ' + r.errors.slice(0, 5).join('、') + (r.errors.length > 5 ? ' ほか ' + (r.errors.length - 5) + ' 行' : '') : ''), r.errors.length > 0 || !m);
+    });
+    window.addEventListener('storage', e => { if (e.key === KEY || e.key === null) { if (readLog() && !demo) renderLog(); } });
+    let rw = window.innerWidth; window.addEventListener('resize', () => { if (window.innerWidth !== rw) { rw = window.innerWidth; renderLog(); } });
 
     // ---------- 操作
     $('drop').addEventListener('click', () => $('files').click());
@@ -517,6 +710,8 @@
     $('manual').addEventListener('change', () => { show('manual-fields', $('manual').checked); run(); });
     ['coil', 'norm'].forEach(id => $(id).addEventListener('change', () => { if (result) render(); }));
     $('view-seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled && result) { setView(b.dataset.v); draw(); } });
+    readLog(); renderLog();
+    if (log.length) $('rec-name').value = log[log.length - 1].name;
   })();
   </script>
   <script src="/assets/site.js" defer></script>
