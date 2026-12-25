@@ -36,7 +36,7 @@ jobs:
       - name: Contrast simulator model checks
         run: node scripts/test-contrast-simulator.js
 
-      # 造影剤クイック計算（混合比と最大ヨード注入速度・身長が空のままの方法の切り替え）
+      # 造影剤クイック計算の画面操作（混合比とヨード注入速度・空欄や打ち間違いのままの切り替え・「戻る」）
       - name: Contrast quick calculator checks
         run: node scripts/test-contrast-quick.js
 

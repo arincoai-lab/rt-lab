@@ -416,7 +416,7 @@
       </div>
       <div class="form-group">
         <label for="height">身長 (cm)</label>
-        <input type="number" id="height" autocomplete="off" value="165" min="100" max="220" step="1">
+        <input type="number" id="height" autocomplete="off" value="165" min="100" max="250" step="1">
         <span class="form-hint">体表面積法・両法の比較に使用（Mosteller法）</span>
       </div>
     </div>
@@ -631,9 +631,22 @@
   };
   const KIND_LABEL = { contrast: "造影剤（原液）", dilute: "希釈造影剤（造影剤+生食）", saline: "生食", pause: "待機（ポーズ）" };
 
+  // この範囲の外は打ち間違いか入力の途中とみなし、計算に使わない
+  const HEIGHT_RANGE = [30, 250];  // cm。乳幼児も含む。欄の min は 100 のまま（空欄で ↑ を押すと min の値が入るため）
+  const MIX_RANGE = [5, 95];       // 造影剤 %
+  // この範囲の外では計算はするが、換算を確定しない（欄の min / max と同じ）
+  const WEIGHT_RANGE = [1, 250];   // kg
+  const SEC_RANGE = [1, 300];      // 秒
+  const inRange = (x, range) => x >= range[0] && x <= range[1];
+
+  // 範囲の中の身長だけを返す（空・範囲外は NaN）
+  function getHeight() {
+    const H = parseFloat($("height").value);
+    return inRange(H, HEIGHT_RANGE) ? H : NaN;
+  }
   function getBSA() {
     const W = parseFloat($("weight").value);
-    const H = parseFloat($("height").value);
+    const H = getHeight();
     return W > 0 && H > 0 ? Math.sqrt((W * H) / 3600) : NaN;
   }
   function hasDose(p) { return p.kind === "contrast" || p.kind === "dilute"; }
@@ -641,7 +654,7 @@
   // ── 体重比例法 ⇔ 体表面積法 の換算（同じ総ヨード量になるように）──
   function convertDose(dose, from, to) {
     if (from === to) return dose;
-    const kgPerM2 = parseFloat($("weight").value) / getBSA(); // 体重か身長が無ければ NaN
+    const kgPerM2 = parseFloat($("weight").value) / getBSA(); // 体重か身長が空・範囲外なら NaN
     return to === "bsa" ? dose * kgPerM2 : dose / kgPerM2;
   }
   // ── 総量 ⇔ 注入速度 の換算（相の注入時間を使う）──
@@ -662,19 +675,21 @@
       if (p.src) p.dose = roundDose(convertMode(convertDose(p.src.dose, p.src.method, method), p.src.mode, doseMode, p.sec));
     });
   }
-  // 換算できたものを確定し、済んだ相の src を捨てる。体重・身長・注入時間がありえない値（16 cm・3000 秒などの打ち間違い）の間は確定しない。
-  // 身長の下限は、入力欄の min（100 cm）ではなく乳幼児も含む 40 cm にする
+  // 換算できたものを確定し、済んだ相の src を捨てる。体重・身長・注入時間がありえない値（16 cm・3000 秒などの打ち間違い）の間は確定しない
   function settleDoses() {
-    const W = parseFloat($("weight").value);
-    const H = parseFloat($("height").value);
-    const bodyOk = W >= 1 && W <= 250 && H >= 40 && H <= 220;
+    const bodyOk = inRange(parseFloat($("weight").value), WEIGHT_RANGE) && isFinite(getHeight());
     phases.forEach((p) => {
       const s = p.src;
       if (!s) return;
       if (bodyOk) { s.dose = convertDose(s.dose, s.method, method); s.method = method; }
-      if (p.sec >= 1 && p.sec <= 300) { s.dose = convertMode(s.dose, s.mode, doseMode, p.sec); s.mode = doseMode; }
+      if (inRange(p.sec, SEC_RANGE)) { s.dose = convertMode(s.dose, s.mode, doseMode, p.sec); s.mode = doseMode; }
       if (s.method === method && s.mode === doseMode) delete p.src;
     });
+  }
+  // 換算待ちの間、ヨード量の欄に出す案内
+  function doseHint(p) {
+    if (!p.src) return "";
+    return p.src.mode !== doseMode && !(p.sec > 0) ? "要注入時間" : "要身長・体重";
   }
   // 欄を離れたときに確定する。別のタブやアプリに移っただけのとき（欄は activeElement のまま）は、入力の途中とみなす
   function settleOnLeave(e) {
@@ -793,12 +808,12 @@
     let fields = "";
     const doseStep = doseMode === "rate" ? 0.5 : 10;
     if (p.kind === "contrast") {
-      fields = numField(idx, "dose", doseFieldLabel(), p.dose, doseStep, 0, 99999, p.src ? "換算待ち" : "") +
+      fields = numField(idx, "dose", doseFieldLabel(), p.dose, doseStep, 0, 99999, doseHint(p)) +
                numField(idx, "sec", "注入時間 (秒)", p.sec, 1, 1, 300);
     } else if (p.kind === "dilute") {
-      fields = numField(idx, "dose", doseFieldLabel(), p.dose, doseStep, 0, 99999, p.src ? "換算待ち" : "") +
+      fields = numField(idx, "dose", doseFieldLabel(), p.dose, doseStep, 0, 99999, doseHint(p)) +
                numField(idx, "sec", "注入時間 (秒)", p.sec, 1, 1, 300) +
-               numField(idx, "mixPct", "混合比：造影剤 (%)", p.mixPct, 5, 5, 95);
+               numField(idx, "mixPct", "混合比：造影剤 (%)", p.mixPct, 5, MIX_RANGE[0], MIX_RANGE[1]);
     } else if (p.kind === "saline") {
       fields = numField(idx, "vol", "量 (mL)", p.vol, 5, 0, 200) +
                numField(idx, "rate", "速度 (mL/s)", p.rate, 0.1, 0.1, 10, "自動（直前と同じ）");
@@ -844,7 +859,9 @@
     if (f === "sec" && p.src) {
       // 欄を描き直すと入力中のフォーカスが失われるので、ヨード量の値だけ書き換える
       resolveDoses();
-      $("phaseEditor").querySelector('[data-idx="' + e.target.dataset.idx + '"][data-field="dose"]').value = isFinite(p.dose) ? p.dose : "";
+      const el = $("phaseEditor").querySelector('[data-idx="' + e.target.dataset.idx + '"][data-field="dose"]');
+      el.value = isFinite(p.dose) ? p.dose : "";
+      el.placeholder = doseHint(p);
     }
     calc();
   });
@@ -921,8 +938,8 @@
     const base = method === "bsa" ? BSA : W; // 体格指標（kg or m²）
 
     if (!(W > 0) || !(C > 0)) { showEmpty("体重と濃度を入力してください。"); return; }
-    if (method === "bsa" && !isFinite(BSA)) { showEmpty("体表面積法には身長の入力が必要です。"); return; }
-    if (!isFinite(BSA) && phases.some((p) => p.src && p.src.method !== method)) { showEmpty("身長を入力すると、体表面積法のヨード量（mgI/m²）を体重あたりに換算します。ヨード量を直接入力し直すこともできます。"); return; }
+    const heightMsg = "身長を " + HEIGHT_RANGE.join("〜") + " cm の範囲で入力してください。";
+    if (method === "bsa" && !isFinite(BSA)) { showEmpty("体表面積法には身長が必要です。" + heightMsg); return; }
 
     const unit = doseUnit();
 
@@ -934,8 +951,10 @@
     phases.forEach((p) => {
       if (err) return;
       if (p.kind === "contrast" || p.kind === "dilute") {
-        const mix = p.kind === "dilute" ? (p.mixPct || 0) / 100 : 1;
-        if (!(p.dose > 0) || !(p.sec > 0) || !(mix > 0)) { err = "造影剤の相にヨード量と注入時間を入力してください。"; return; }
+        if (p.kind === "dilute" && !inRange(p.mixPct, MIX_RANGE)) { err = "希釈造影剤の混合比を " + MIX_RANGE.join("〜") + "% の範囲で入力してください。"; return; }
+        const mix = p.kind === "dilute" ? p.mixPct / 100 : 1;
+        if (p.src && p.src.method !== method && !isFinite(BSA)) { err = "ヨード量の換算に身長が必要です。" + heightMsg; return; }
+        if (!(p.dose > 0) || !(p.sec > 0)) { err = "造影剤の相にヨード量と注入時間を入力してください。"; return; }
         // 総量モード: iodine = base×dose。速度モード: iodine = base×dose×sec
         const iodine = doseMode === "total" ? base * p.dose : base * p.dose * p.sec; // mgI
         const neat = iodine / C;          // 原液 mL
