@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRI日常点検ツール｜SNR・均一性・ゴーストを画像から計算 | RT-Lab</title>
+  <meta name="description" content="ファントムを撮ったMRI画像（DICOM）から、SNR・画像均一性・ゴースト比をブラウザだけで計算する日常点検ツール。NEMA MS 1・MS 3 と ACR の手引きの計算手順に基づき、ROIを自動で配置。画像は外部に送信しません。">
+  <meta property="og:title" content="MRI日常点検ツール｜SNR・均一性・ゴーストを画像から計算 | RT-Lab">
+  <meta property="og:description" content="同じ条件で2回撮ったファントムのDICOMから、SNR・均一性・ゴースト比を計算。ROIは自動配置、結果はCSVで保存。画像は外部に送信しません。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rt-ai-lab.com/mri-qa/">
+  <meta property="og:image" content="https://rt-ai-lab.com/assets/og/og-default.png">
+  <meta property="og:image:alt" content="RT-Lab｜放射線技師のためのWebツール集">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="RT-Lab">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MRI日常点検ツール｜SNR・均一性・ゴーストを画像から計算 | RT-Lab">
+  <meta name="twitter:description" content="同じ条件で2回撮ったファントムのDICOMから、SNR・均一性・ゴースト比を計算。ROIは自動配置、結果はCSVで保存。画像は外部に送信しません。">
+  <meta name="twitter:image" content="https://rt-ai-lab.com/assets/og/og-default.png">
+  <meta name="twitter:image:alt" content="RT-Lab｜放射線技師のためのWebツール集">
+  <link rel="canonical" href="https://rt-ai-lab.com/mri-qa/">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "MRI日常点検ツール",
+    "url": "https://rt-ai-lab.com/mri-qa/",
+    "description": "同じ条件で2回撮ったファントムのDICOMから、SNR・均一性・ゴースト比を計算。ROIは自動配置、結果はCSVで保存。画像は外部に送信しません。",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RT-Lab",
+        "item": "https://rt-ai-lab.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "MRI日常点検ツール",
+        "item": "https://rt-ai-lab.com/mri-qa/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "MRI日常点検ツールでは何が計算できますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "均一なファントムを撮ったMRIのDICOM画像から、SNR（信号雑音比）、画像の均一性、ゴースト比の3つを計算します。SNRには同じ条件で続けて撮った2枚が必要で、1枚だけのときは均一性とゴースト比だけを出します。ファントムの検出とROIの配置は自動で、ずれたときは手で直せます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "計算の根拠は何ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SNRは NEMA MS 1-2008 (R2014) の方法1（2枚の差分）、均一性は NEMA MS 3-2008 (R2014) のピーク偏差と ACR 方式、ゴースト比は ACR の手引き（2022年10月19日版）の計算手順です。式とROIの決まりは原文と照合しています。ファントムの自動検出とROIの自動配置は、規格に無いこのツール独自の部分です。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "多チャンネルコイルやパラレルイメージングの画像でも使えますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "計算はできますが、NEMA MS 1 と MS 3 は単一チャンネルのボリュームコイルを対象にした規格なので、規格どおりの測定にはなりません。パラレルイメージングや感度補正を使うと雑音の大きさが場所で変わり、SNRの意味も変わります。毎回同じコイル・同じ条件で撮り、自施設の過去の値と比べる使い方に限ってください。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "合格・不合格は判定できますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "判定はしません。ACR の合否基準は、ACR のファントムを決められた条件で撮ったときだけのもので、ほかのファントムの値とは比べられないためです。装置を調整した直後などに基準の値を取り、そこからの変化を施設で決めた幅で見てください。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "画像や患者情報が外部に送られることはありますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ありません。画像の読み込みと計算はすべてブラウザの中で行い、画像も結果も保存・送信しません。DICOM の患者氏名・ID・施設名は読み取らない作りです。結果を残すときは、CSVで保存するか、1行をコピーして表計算ソフトに貼り付けてください。"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif; background: #f0f4f8; color: #2d3748; line-height: 1.6; font-size: 14px; }
+    header { background: #1a56db; color: #fff; padding: 14px 24px; display: flex; align-items: center; gap: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 100; }
+    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.06em; }
+    .logo a { color: #fff; text-decoration: none; }
+    header .tagline { font-size: 0.82rem; opacity: 0.9; }
+    header .home-link { margin-left: auto; color: #fff; text-decoration: none; font-size: 0.85rem; opacity: 0.9; white-space: nowrap; }
+    header .home-link:hover { opacity: 1; text-decoration: underline; }
+    @media (max-width: 480px) { header { padding: 12px 16px; } header .tagline { display: none; } }
+    main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; }
+    h1 { font-size: 1.4rem; color: #1a365d; margin-bottom: 6px; }
+    .lead { color: #4a5568; font-size: 0.9rem; margin-bottom: 10px; }
+    .notice { font-size: 0.82rem; color: #744210; background: #fffaf0; border: 1px solid #f6e05e; border-radius: 8px; padding: 10px 12px; margin-bottom: 16px; }
+    .app { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 16px; align-items: start; }
+    @media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); } }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); min-width: 0; }
+    .panel h2 { font-size: 0.95rem; color: #1a365d; margin-bottom: 10px; }
+    .panel h3 { font-size: 0.82rem; color: #4a5568; margin: 16px 0 6px; font-weight: 700; border-top: 1px solid #edf2f7; padding-top: 12px; }
+    .drop { display: block; width: 100%; border: 2px dashed #90cdf4; background: #ebf8ff; border-radius: 10px; padding: 18px 12px; text-align: center; cursor: pointer; font: inherit; color: #2a4365; font-size: 0.84rem; }
+    .drop b { display: block; font-size: 0.92rem; }
+    .drop:hover, .drop.over { border-color: #1a56db; }
+    .btn { font: inherit; font-size: 0.8rem; padding: 6px 14px; border: 1px solid #1a56db; border-radius: 999px; background: #fff; color: #1a56db; cursor: pointer; }
+    .btn:hover { background: #ebf8ff; }
+    .drop:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid #3182ce; outline-offset: 1px; }
+    .field { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 8px; margin: 8px 0; font-size: 0.8rem; }
+    .field.wide { grid-template-columns: minmax(0, 1fr); }
+    .field label { color: #4a5568; font-weight: 700; }
+    .field select, .field input[type=number] { padding: 5px 6px; border: 1px solid #cbd5e0; border-radius: 6px; font: inherit; font-size: 0.8rem; background: #fff; color: #2d3748; min-width: 0; }
+    .field.wide select { width: 100%; }
+    .field input[type=number] { width: 6em; text-align: right; }
+    .hint { font-size: 0.74rem; color: #5b6b7d; margin-top: 4px; }
+    .check { display: flex; gap: 8px; align-items: center; font-size: 0.8rem; color: #4a5568; font-weight: 700; margin: 8px 0; }
+    details.adv { margin-top: 14px; border-top: 1px solid #edf2f7; padding-top: 10px; }
+    details.adv summary { cursor: pointer; font-size: 0.8rem; font-weight: 700; color: #2b6cb0; }
+    .hidden { display: none !important; }
+    .error { font-size: 0.8rem; color: #9b2c2c; background: #fff5f5; border: 1px solid #feb2b2; border-radius: 8px; padding: 8px 10px; margin-top: 10px; overflow-wrap: anywhere; }
+    .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 560px) { .nums { grid-template-columns: minmax(0, 1fr); } }
+    .num { background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; }
+    .num .k { font-size: 0.78rem; font-weight: 700; color: #4a5568; }
+    .num .v { font-size: 1.7rem; font-weight: 800; color: #1a365d; line-height: 1.3; font-variant-numeric: tabular-nums; }
+    .num .v small { font-size: 0.85rem; font-weight: 700; margin-left: 2px; }
+    .num .s { font-size: 0.74rem; color: #5b6b7d; }
+    .num .none { font-size: 0.8rem; color: #744210; margin-top: 4px; }
+    .warns { margin: 12px 0 0; padding: 10px 12px 10px 28px; background: #fffaf0; border: 1px solid #f6ad55; border-radius: 8px; font-size: 0.8rem; color: #744210; display: grid; gap: 4px; }
+    .scope { font-size: 0.78rem; color: #4a5568; background: #ebf8ff; border: 1px solid #bee3f8; border-radius: 8px; padding: 8px 10px; margin-top: 12px; }
+    .view-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0 8px; }
+    .seg { display: inline-flex; border: 1px solid #cbd5e0; border-radius: 8px; overflow: hidden; }
+    .seg button { font: inherit; font-size: 0.78rem; padding: 5px 10px; border: 0; border-left: 1px solid #cbd5e0; background: #fff; color: #2d3748; cursor: pointer; }
+    .seg button:first-child { border-left: 0; }
+    .seg button[aria-pressed="true"] { background: #1a56db; color: #fff; }
+    .seg button:disabled { color: #a0aec0; cursor: not-allowed; }
+    .seg button:focus-visible { outline: 2px solid #90cdf4; outline-offset: -3px; }
+    #view { display: block; width: 100%; max-width: 560px; height: auto; background: #000; border-radius: 8px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.74rem; color: #4a5568; margin-top: 6px; }
+    .legend i { display: inline-block; width: 16px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 5px; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    th, td { border-bottom: 1px solid #edf2f7; padding: 6px; text-align: left; vertical-align: top; }
+    th { color: #4a5568; font-size: 0.74rem; background: #f7fafc; }
+    td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .st { display: inline-block; white-space: nowrap; font-size: 0.7rem; font-weight: 700; border-radius: 999px; padding: 1px 8px; border: 1px solid; }
+    .st.ok { color: #22543d; background: #f0fff4; border-color: #9ae6b4; }
+    .st.off { color: #7b341e; background: #fffaf0; border-color: #f6ad55; }
+    .st.unknown, .st.info { color: #4a5568; background: #f7fafc; border-color: #cbd5e0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+    .actions [role=status] { font-size: 0.76rem; color: #2f855a; }
+    .empty { color: #5b6b7d; font-size: 0.86rem; padding: 32px 8px; text-align: center; }
+    .explain { margin: 24px 0 20px; display: grid; gap: 16px; }
+    .explain p, .explain li { font-size: 0.86rem; color: #4a5568; }
+    .explain p + p { margin-top: 8px; }
+    .explain ul, .explain ol { margin: 6px 0 0 1.4em; display: grid; gap: 5px; }
+    .eq { background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; margin: 8px 0; font-size: 0.82rem; }
+    .explain a { color: #1a56db; overflow-wrap: anywhere; }
+    .disclaimer { font-size: 0.8rem; color: #5b6b7d; background: #fffaf0; border: 1px solid #feebc8; border-radius: 8px; padding: 10px 12px; }
+  </style>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+  <header>
+    <div class="logo"><a href="/">RT-Lab</a></div>
+    <span class="tagline">MRI日常点検ツール</span>
+    <a class="home-link" href="/#tools">← ツール一覧</a>
+  </header>
+
+  <main>
+    <h1>MRI日常点検ツール — SNR・均一性・ゴースト</h1>
+    <p class="lead">均一なファントムを同じ条件で続けて2回撮り、その DICOM を入れると、SNR・均一性・ゴースト比を計算します。ROI は自動で置きます。毎回同じ条件で撮り、自施設の過去の値からの変化を見るためのツールです。</p>
+    <p class="notice"><b>合否の判定はしません。</b>計算は NEMA MS 1・MS 3 と ACR の手引きの手順によりますが、規格に沿った測定になるかは撮り方とコイルで決まります。画像はこの端末の中だけで処理し、保存も送信もしません。</p>
+
+    <div class="app">
+      <div class="panel" id="controls">
+        <h2>画像を選ぶ</h2>
+        <button type="button" class="drop" id="drop"><b>DICOM を選ぶ・ここに置く</b>2枚（SNR も計算）または1枚。非圧縮のみ</button>
+        <input type="file" id="files" class="hidden" multiple aria-label="DICOM ファイル">
+        <div style="margin-top:8px"><button type="button" class="btn" id="sample">サンプルで試す</button></div>
+        <div id="load-error" class="error hidden" role="alert"></div>
+
+        <div id="settings" class="hidden">
+          <div class="field wide"><label for="img1">画像1（信号・均一性・ゴースト）</label><select id="img1"></select></div>
+          <div class="field wide"><label for="img2">画像2（SNR の差分用）</label><select id="img2"></select></div>
+
+          <h3>記録用の情報</h3>
+          <div class="field"><label for="coil">コイル</label><select id="coil"><option value="不明">選んでください</option><option>単一チャンネル</option><option>多チャンネル</option></select></div>
+          <div class="field"><label for="norm">感度補正</label><select id="norm"><option value="不明">選んでください</option><option>なし</option><option>あり</option></select></div>
+          <p class="hint" id="norm-hint">感度補正（NORM・CLEAR・SCIC・PURE など）の有無で、均一性も SNR も大きく変わります。</p>
+
+          <details class="adv" id="adv">
+            <summary>測り方の設定・枠の手直し</summary>
+            <div class="field"><label for="fraction">測る範囲（面積の %）</label><input type="number" id="fraction" min="75" max="90" step="1" value="80"></div>
+            <p class="hint">規格は 75% 以上。比べる日どうしは同じ値にします。</p>
+            <label class="check"><input type="checkbox" id="filter" checked> ピーク偏差に9点フィルタを掛ける</label>
+            <p class="hint">規格では任意。雑音でピーク偏差の値が低く出るのを減らします。主の値（ACR 方式）は変わりません。</p>
+            <label class="check"><input type="checkbox" id="manual"> ファントムの枠を手で決める</label>
+            <div id="manual-fields" class="hidden">
+              <div class="field"><label for="g-shape">形</label><select id="g-shape"><option value="ellipse">円・楕円</option><option value="rect">長方形</option></select></div>
+              <div class="field"><label for="g-cx">中心 横（画素）</label><input type="number" id="g-cx" step="0.5"></div>
+              <div class="field"><label for="g-cy">中心 縦（画素）</label><input type="number" id="g-cy" step="0.5"></div>
+              <div class="field"><label for="g-w">幅（画素）</label><input type="number" id="g-w" step="1"></div>
+              <div class="field"><label for="g-h">高さ（画素）</label><input type="number" id="g-h" step="1"></div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="panel" id="result">
+        <h2>結果</h2>
+        <p class="empty" id="empty">画像を選ぶと、ここに結果が出ます。手元に画像が無いときは「サンプルで試す」を押してください。</p>
+        <div id="calc-error" class="error hidden" role="alert"></div>
+        <div id="out" class="hidden">
+          <div class="nums" aria-live="polite">
+            <div class="num"><div class="k">SNR</div><div id="r-snr"></div></div>
+            <div class="num"><div class="k">均一性</div><div id="r-uni"></div></div>
+            <div class="num"><div class="k">ゴースト比</div><div id="r-ghost"></div></div>
+          </div>
+          <ul class="warns hidden" id="warns"></ul>
+          <p class="scope" id="scope"></p>
+          <div class="view-head">
+            <div class="seg" id="view-seg" role="group" aria-label="表示する画像">
+              <button type="button" data-v="image" aria-pressed="true">画像1</button><button type="button" data-v="bg" aria-pressed="false">背景を強調</button><button type="button" data-v="diff" aria-pressed="false">差分</button>
+            </div>
+          </div>
+          <canvas id="view" role="img" aria-label="ファントムの画像と ROI の位置"></canvas>
+          <div class="legend"><span><i style="border-color:#f6e05e"></i>見つけたファントム</span><span><i style="border-color:#4fd1c5"></i>測る範囲</span><span><i style="border-color:#fc8181"></i>平均が最大・最小の小 ROI</span><span><i style="border-color:#b794f4"></i>背景 ROI</span></div>
+          <div class="actions"><button type="button" class="btn" id="csv">CSV で保存</button><button type="button" class="btn" id="copy">1行をコピー</button><span id="copy-msg" role="status"></span></div>
+          <h3>内訳</h3>
+          <div class="table-scroll"><table><tbody id="detail"></tbody></table></div>
+          <h3>撮り方の点検（規格の条件と照らす）</h3>
+          <div class="table-scroll"><table style="min-width:560px"><thead><tr><th>項目</th><th>状態</th><th>この画像</th><th>規格の条件・補足</th></tr></thead><tbody id="cond"></tbody></table></div>
+        </div>
+      </div><!-- /result -->
+    </div>
+
+    <section class="explain" aria-labelledby="explain-title">
+      <h2 id="explain-title" class="hidden">解説</h2>
+      <div class="panel">
+        <h2>撮り方</h2>
+        <ol>
+          <li>均一な円筒形か球形のファントムを、コイルの中心に置きます。液体は、動きが止まるまで待ちます。</li>
+          <li>スピンエコーで、アイソセンタの横断像を1枚撮ります。TR は、SNR にはファントムの T1 の3倍以上、均一性には5倍以上が規格の条件です。</li>
+          <li>何も変えず、再調整もせずに、もう一度同じ撮像をします（1枚目の終了から5分未満）。</li>
+          <li>画像フィルタと補間は切り、感度補正の有無は毎回そろえます。</li>
+          <li>FOV は、ファントムの外に背景 ROI（短い径 約 1.8 cm）が入る広さにします。</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h2>計算のしくみ</h2>
+        <p><b>SNR</b>（NEMA MS 1 の方法1）: 測る範囲（ファントムの面積の 75% 以上）の信号の平均を、2枚の差の画像から求めた雑音で割ります。差を取ると雑音が √2 倍になるので、その分を戻します。</p>
+        <div class="eq">SNR ＝ 画像1の平均 ÷（差分画像の標準偏差 ÷ √2）</div>
+        <p>「式2」は、差分画像で位相方向に隣り合う画素の差から雑音を出す別法です。2枚の間のゆっくりした変動が入りにくいため、式1と大きく違えば、撮像の間に何かが変わった可能性があります。</p>
+        <p><b>均一性</b>（NEMA MS 3）: 主の値は ACR 方式で、測る範囲の中で小さな円（画像の画素数の 0.15%）の平均がいちばん高い所と低い所を探します。ピーク偏差は、画素1つずつの最大と最小を使うため、雑音が多いほど低く出ます。</p>
+        <div class="eq">均一性 ＝ 100 ×（1 −（最大 − 最小）÷（最大 ＋ 最小））</div>
+        <p><b>ゴースト比</b>（ACR の手引き 2022）: ファントムの上下左右の背景に約 10 cm² の細長い ROI を置き、位相方向だけに出る信号の上がりを見ます。信号の平均は、ACR ファントム用の決まった面積の ROI ではなく、このツールの測る範囲で取ります。</p>
+        <div class="eq">ゴースト比 ＝ |（上 ＋ 下）−（左 ＋ 右）| ÷（2 × 測る範囲の平均）</div>
+      </div>
+      <div class="panel">
+        <h2>前提と限界</h2>
+        <ul>
+          <li><b>多チャンネルコイルは、どちらの NEMA 規格でも対象外です。</b>雑音が場所で変わるパラレルイメージングの画像では、SNR は「決まった範囲での目安」にとどまります。</li>
+          <li><b>SNR は条件が違えば比べられません。</b>画素の大きさ、スライス厚、加算回数、帯域、コイル、ファントム、温度をそろえた日どうしで比べてください。</li>
+          <li><b>ACR の合否基準は、この結果に当てはめられません。</b>たとえば 2022 年版のゴースト比 3.0% は ACR ファントムの T1 強調・スライス7での値、均一性の基準は ACR が決めた面積の ROI での値です。</li>
+          <li><b>背景を消す処理がかかった画像では、ゴーストを測れません。</b>背景が一定の値なら結果を出さず、0 が多いときは注意を出します。</li>
+          <li><b>雑音が多い画像では、弱いゴーストは値に出にくくなります。</b>強度画像の背景には雑音の底上げがあり、弱い信号が埋もれるためです。「背景を強調」の表示でも目で確かめてください。</li>
+          <li><b>規格に無い部分</b>: ファントムの自動検出、ROI の自動配置、注意を出す目安（2枚の信号の差 2%、式1と式2の差 10%）は、このツールの決めごとです。</li>
+          <li>対応するのは、1ファイル1枚の非圧縮 DICOM です。Enhanced MR（1ファイルに複数枚）と圧縮 DICOM は読めません。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>出典</h2>
+        <ul>
+          <li>NEMA MS 1-2008 (R2014): Determination of Signal-to-Noise Ratio (SNR) in Diagnostic Magnetic Resonance Imaging. <a href="https://www.nema.org/docs/default-source/standards-document-library/ms1-2008-r2014-watermarked.pdf" rel="noopener" target="_blank">NEMA（PDF）</a></li>
+          <li>NEMA MS 3-2008 (R2014): Determination of Image Uniformity in Diagnostic Magnetic Resonance Images.</li>
+          <li>ACR: Large and Medium Phantom Test Guidance for the ACR MRI Accreditation Program（2022年10月19日版）. <a href="https://accreditationsupport.acr.org/support/solutions/articles/11000061035" rel="noopener" target="_blank">ACR の支援ページ</a></li>
+        </ul>
+        <p>NEMA の2つの規格には 2020 年の再確認版がありますが、本文は未確認です。</p>
+      </div>
+      <div class="disclaimer">本ツールは品質管理の参考値を出すもので、診断や装置の使用可否の判断には使えません。異常が疑われるときは、装置のメーカーの点検手順と施設の規程に従ってください。</div>
+    </section>
+
+  <!-- FAQ:START 自動生成。手で編集しない。元は同ページの FAQPage 構造化データ（scripts/generate-faq.js） -->
+  <section class="rt-faq" aria-labelledby="rt-faq-title">
+    <h2 class="rt-faq-title" id="rt-faq-title">よくある質問</h2>
+    <h3 class="rt-faq-q">MRI日常点検ツールでは何が計算できますか？</h3>
+    <p class="rt-faq-a">均一なファントムを撮ったMRIのDICOM画像から、SNR（信号雑音比）、画像の均一性、ゴースト比の3つを計算します。SNRには同じ条件で続けて撮った2枚が必要で、1枚だけのときは均一性とゴースト比だけを出します。ファントムの検出とROIの配置は自動で、ずれたときは手で直せます。</p>
+    <h3 class="rt-faq-q">計算の根拠は何ですか？</h3>
+    <p class="rt-faq-a">SNRは NEMA MS 1-2008 (R2014) の方法1（2枚の差分）、均一性は NEMA MS 3-2008 (R2014) のピーク偏差と ACR 方式、ゴースト比は ACR の手引き（2022年10月19日版）の計算手順です。式とROIの決まりは原文と照合しています。ファントムの自動検出とROIの自動配置は、規格に無いこのツール独自の部分です。</p>
+    <h3 class="rt-faq-q">多チャンネルコイルやパラレルイメージングの画像でも使えますか？</h3>
+    <p class="rt-faq-a">計算はできますが、NEMA MS 1 と MS 3 は単一チャンネルのボリュームコイルを対象にした規格なので、規格どおりの測定にはなりません。パラレルイメージングや感度補正を使うと雑音の大きさが場所で変わり、SNRの意味も変わります。毎回同じコイル・同じ条件で撮り、自施設の過去の値と比べる使い方に限ってください。</p>
+    <h3 class="rt-faq-q">合格・不合格は判定できますか？</h3>
+    <p class="rt-faq-a">判定はしません。ACR の合否基準は、ACR のファントムを決められた条件で撮ったときだけのもので、ほかのファントムの値とは比べられないためです。装置を調整した直後などに基準の値を取り、そこからの変化を施設で決めた幅で見てください。</p>
+    <h3 class="rt-faq-q">画像や患者情報が外部に送られることはありますか？</h3>
+    <p class="rt-faq-a">ありません。画像の読み込みと計算はすべてブラウザの中で行い、画像も結果も保存・送信しません。DICOM の患者氏名・ID・施設名は読み取らない作りです。結果を残すときは、CSVで保存するか、1行をコピーして表計算ソフトに貼り付けてください。</p>
+  </section>
+  <!-- FAQ:END -->
+
+  <!-- RELATED:START 自動生成。手で編集しない（scripts/generate-related.js） -->
+  <nav class="rt-related" aria-labelledby="rt-related-title">
+    <h2 class="rt-related-title" id="rt-related-title">関連ツール</h2>
+    <ul class="rt-related-list">
+      <li><a href="/mri-simulator/">MRIシミュレータ</a><span class="rt-related-desc">TE・TR・TIを動かして画像コントラストの変化を学べる教育用シミュレータ</span></li>
+      <li><a href="/cnr-calculator/">CNR計測ツール</a><span class="rt-related-desc">ROIからCNR・d′・Visibilityを計測</span></li>
+      <li><a href="/nps-calculator/">NPS計算ツール</a><span class="rt-related-desc">2D-NPS・Radial Averageでノイズ特性を評価</span></li>
+    </ul>
+  </nav>
+  <!-- RELATED:END -->
+
+  </main>
+
+  <script src="mri-dicom.js"></script>
+  <script src="mri-qa-core.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    const C = window.MriQaCore, D = window.MriDicom, $ = id => document.getElementById(id);
+    const MAX_FILES = 200;
+    let images = [], result = null, view = 'image', isSample = false, loadSeq = 0;
+
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const show = (id, on) => $(id).classList.toggle('hidden', !on);
+    const fx = (v, d) => (v === null || v === undefined || !Number.isFinite(v) ? '—' : v.toFixed(d));
+
+    // ---------- 読み込み
+    async function load(files) {
+      const list = Array.from(files), seq = ++loadSeq;
+      if (!list.length) return;
+      const errs = [], got = [];
+      if (list.length > MAX_FILES) errs.push(MAX_FILES + ' 個を超えるファイルは読みません。点検に使う画像だけを選んでください');
+      else for (const f of list) {
+        try {
+          const im = D.parse(await f.arrayBuffer());
+          if (im.modality && im.modality !== 'MR') throw new Error('MRI の画像ではありません（' + im.modality + '）');
+          im.label = f.name; got.push(im);
+        } catch (e) { errs.push(f.name + ': ' + e.message); }
+      }
+      if (seq !== loadSeq) return; // 読んでいる間に別の画像が選ばれた
+      $('load-error').innerHTML = errs.slice(0, 5).map(esc).join('<br>') + (errs.length > 5 ? '<br>ほか ' + (errs.length - 5) + ' 件' : '');
+      show('load-error', errs.length > 0);
+      isSample = false;
+      setImages(got);
+    }
+
+    function setImages(list) {
+      const t = i => (i.timeSec === null ? Infinity : i.timeSec);
+      images = list.sort((a, b) => (t(a) === t(b) ? 0 : t(a) - t(b)) || (a.seriesNumber || 0) - (b.seriesNumber || 0) || (a.instanceNumber || 0) - (b.instanceNumber || 0));
+      const opt = images.map((im, i) => '<option value="' + i + '">' + esc((im.seriesNumber !== null ? 'S' + im.seriesNumber + ' ' : '') + (im.instanceNumber !== null ? '#' + im.instanceNumber + ' ' : '') + im.label) + '</option>').join('');
+      $('img1').innerHTML = opt;
+      $('img2').innerHTML = '<option value="">なし（SNR は計算しない）</option>' + opt;
+      // 画像1は最初に撮った画像。画像2は同じ位置・同じ行列の、次に撮った画像
+      const a = images[0];
+      const j = images.findIndex((b, i) => i > 0 && b.rows === a.rows && b.cols === a.cols && (!a.imagePosition || !b.imagePosition || a.imagePosition.every((v, k) => Math.abs(v - b.imagePosition[k]) < 0.1)));
+      $('img2').value = j > 0 ? String(j) : '';
+      $('manual').checked = false; show('manual-fields', false);
+      $('coil').value = '不明';
+      const norm = images.some(im => /(^|\\)NORM($|\\)/.test(im.imageType));
+      $('norm').value = norm ? 'あり' : '不明';
+      show('settings', images.length > 0);
+      run();
+    }
+
+    // ---------- 計算
+    function manualGeom() {
+      const v = id => ($(id).value === '' ? NaN : Number($(id).value));
+      return { shape: $('g-shape').value, cx: v('g-cx'), cy: v('g-cy'), rx: v('g-w') / 2, ry: v('g-h') / 2 };
+    }
+    function run() {
+      result = null; $('copy-msg').textContent = '';
+      const a = images[$('img1').value], b = $('img2').value === '' ? null : images[$('img2').value];
+      show('empty', !images.length); show('calc-error', false); show('out', false);
+      if (!a) return;
+      try {
+        result = C.analyze(a, b, { fraction: Number($('fraction').value) / 100, filter: $('filter').checked, geom: $('manual').checked ? manualGeom() : null });
+        result.a = a; result.b = b;
+      } catch (e) { $('calc-error').textContent = e.message; show('calc-error', true); return; }
+      render();
+    }
+
+    function big(v, unit, sub) { return '<div class="v">' + v + (unit ? '<small>' + unit + '</small>' : '') + '</div><div class="s">' + sub + '</div>'; }
+    const none = t => '<div class="none">' + esc(t) + '</div>';
+    function scopeText() {
+      const coil = $('coil').value, norm = $('norm').value;
+      let t = 'NEMA MS 1・MS 3 と ACR の手引きの<b>計算手順による値</b>です。規格への適合を示すものではありません。';
+      if (coil === '多チャンネル') t += '多チャンネルコイルは MS 1・MS 3 の対象外です。自施設の同じ条件の値とだけ比べてください。';
+      else if (coil === '不明') t += '多チャンネルコイルの場合は、MS 1・MS 3 の対象外です。';
+      if (norm === 'あり') t += '感度補正ありの画像では、雑音の大きさも場所で変わります。';
+      return t;
+    }
+    function render() {
+      const r = result, s = r.snr, u = r.uniformity, g = r.ghost;
+      $('r-snr').innerHTML = s ? big(fx(s.snr1, 1), '', '式1' + (s.snr2 !== null ? '（式2では ' + fx(s.snr2, 1) + '）' : '')) : none(r.snrError || '同じ条件の2枚目を選ぶと計算します');
+      $('r-uni').innerHTML = u.piu === null ? none('小さな ROI を置けないか、負の画素があるため計算できません') : big(fx(u.piu, 1), '%', 'ACR 方式（ピーク偏差では ' + fx(u.peak, 1) + '%）');
+      $('r-ghost').innerHTML = g.ratio === null ? none(g.error) : big(fx(g.ratio * 100, 2), '%', '小さいほど良い');
+      $('warns').innerHTML = r.warnings.map(w => '<li>' + esc(w.text) + '</li>').join(''); show('warns', r.warnings.length > 0);
+      $('scope').innerHTML = (isSample ? '<b>計算で作ったサンプル画像です。</b>' : '') + scopeText();
+      const px = r.a.pixelSpacing, rows = [
+        ['ファントムの大きさ', fx(2 * r.geom.rx, 0) + ' × ' + fx(2 * r.geom.ry, 0) + ' 画素' + (px ? '（' + fx(2 * r.geom.rx * px[1], 0) + ' × ' + fx(2 * r.geom.ry * px[0], 0) + ' mm）' : '')],
+        ['測る範囲', fx(r.enclosed * 100, 1) + '%（' + r.mroiPixels + ' 画素）'],
+        ['画像1の平均の信号', fx(r.mroiMean, 1)],
+      ];
+      if (s) rows.push(['画像2の平均の信号', fx(s.signal2, 1) + '（' + (s.meanShift >= 0 ? '+' : '') + fx(s.meanShift * 100, 2) + '%）'], ['雑音（式1）', fx(s.noise1, 2)],
+        ['雑音（式2）', s.sd2 === null ? '位相方向が不明のため計算しない' : fx(s.sd2 / Math.SQRT2, 2)]);
+      rows.push(['ピーク偏差の前処理', u.filtered ? '9点フィルタあり' : 'フィルタなし']);
+      if (u.hi) rows.push(['小 ROI の平均（最大・最小）', fx(u.hi.mean, 1) + '・' + fx(u.lo.mean, 1) + '（各 ' + u.sroiPixels + ' 画素）']);
+      if (g.means) rows.push(['背景の平均（上・下・左・右）', [g.means.top, g.means.bottom, g.means.left, g.means.right].map(v => fx(v, 2)).join('・')]);
+      $('detail').innerHTML = rows.map(q => '<tr><td>' + q[0] + '</td><td class="n">' + q[1] + '</td></tr>').join('');
+      const ST = { ok: '条件どおり', off: '条件と違う', unknown: '要確認', info: '参考' };
+      $('cond').innerHTML = C.checkConditions(r.a, r.b).map(c => '<tr><td>' + esc(c.name) + '</td><td><span class="st ' + c.status + '">' + ST[c.status] + '</span></td><td>' + esc(c.value) + '</td><td>' + esc(c.note) + '</td></tr>').join('');
+      if (!$('manual').checked) { const q = r.geom; $('g-shape').value = q.shape; $('g-cx').value = q.cx; $('g-cy').value = q.cy; $('g-w').value = 2 * q.rx; $('g-h').value = 2 * q.ry; }
+      document.querySelector('#view-seg [data-v="diff"]').disabled = !s;
+      if (!s && view === 'diff') setView('image');
+      show('out', true); draw();
+    }
+
+    // ---------- 画像
+    function setView(v) { view = v; document.querySelectorAll('#view-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v))); }
+    function draw() {
+      const r = result, im = r.a, { rows, cols } = im, ps = im.pixelSpacing || [1, 1];
+      let data = im.data, lo = 0, hi;
+      if (view === 'diff' && r.snr) { data = r.snr.diff; hi = 4 * r.snr.sd1; lo = r.snr.diffMean - hi; hi += r.snr.diffMean; }
+      else hi = view === 'bg' ? r.mroiMean * 0.08 : r.mroiMean * 1.3;
+      const small = document.createElement('canvas'); small.width = cols; small.height = rows;
+      const x0 = small.getContext('2d'), id = x0.createImageData(cols, rows);
+      for (let i = 0; i < data.length; i++) { const v = (data[i] - lo) / (hi - lo) * 255; id.data[4 * i] = id.data[4 * i + 1] = id.data[4 * i + 2] = v; id.data[4 * i + 3] = 255; }
+      x0.putImageData(id, 0, 0);
+      const cv = $('view'), W = cols * ps[1], H = rows * ps[0], k = 1120 / Math.max(W, H);
+      cv.width = Math.round(W * k); cv.height = Math.round(H * k);
+      const c = cv.getContext('2d'), sx = cv.width / cols, sy = cv.height / rows;
+      c.imageSmoothingEnabled = false; c.drawImage(small, 0, 0, cv.width, cv.height);
+      c.lineWidth = 4;
+      const line = (g, color, dash) => {
+        c.strokeStyle = color; c.setLineDash(dash || []); c.beginPath();
+        if (g.shape === 'rect') c.rect((g.cx - g.rx + 0.5) * sx, (g.cy - g.ry + 0.5) * sy, 2 * g.rx * sx, 2 * g.ry * sy);
+        else c.ellipse((g.cx + 0.5) * sx, (g.cy + 0.5) * sy, g.rx * sx, g.ry * sy, 0, 0, 2 * Math.PI);
+        c.stroke();
+      };
+      line(r.geom, '#f6e05e', [10, 8]); line(r.mroi, '#4fd1c5');
+      const u = r.uniformity;
+      if (u.hi) for (const [q, t] of [[u.hi, '最大'], [u.lo, '最小']]) {
+        line({ cx: q.x, cy: q.y, rx: u.sroiRadius, ry: u.sroiRadius }, '#fc8181');
+        c.font = 'bold 26px sans-serif'; c.setLineDash([]); c.lineWidth = 6; c.strokeStyle = '#000';
+        const tx = (q.x + u.sroiRadius + 2) * sx, ty = (q.y + 0.5) * sy + 9; c.strokeText(t, tx, ty); c.fillStyle = '#fff'; c.fillText(t, tx, ty); c.lineWidth = 4;
+      }
+      (r.ghost.rois || []).forEach(q => line(q, '#b794f4'));
+    }
+
+    // ---------- 書き出し（この端末の中だけ）
+    function record() {
+      const r = result, s = r.snr, u = r.uniformity, g = r.ghost, a = r.a, n = (v, d) => (v === null || v === undefined || !Number.isFinite(v) ? '' : v.toFixed(d));
+      return [
+        ['撮像日', a.date ? a.date.replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3') : ''], ['メーカー', a.manufacturer], ['機種', a.model], ['磁場(T)', a.fieldStrength],
+        ['コイル名', a.receiveCoil], ['コイルの種類', $('coil').value], ['感度補正', $('norm').value],
+        ['SNR(式1)', s ? n(s.snr1, 2) : ''], ['SNR(式2)', s ? n(s.snr2, 2) : ''], ['均一性ACR方式(%)', n(u.piu, 2)], ['均一性ピーク偏差(%)', n(u.peak, 2)], ['ゴースト比(%)', g.ratio === null ? '' : n(g.ratio * 100, 3)],
+        ['信号の平均', n(r.mroiMean, 2)], ['雑音(式1)', s ? n(s.noise1, 3) : ''], ['2枚の信号差(%)', s ? n(s.meanShift * 100, 2) : ''],
+        ['測る範囲(%)', n(r.enclosed * 100, 1)], ['ピーク偏差の9点フィルタ', u.filtered ? 'あり' : 'なし'], ['枠', r.auto ? '自動' : '手動'],
+        ['TR(ms)', a.tr], ['TE(ms)', a.te], ['加算回数', a.averages], ['帯域(Hz/px)', a.pixelBandwidth], ['スライス厚(mm)', a.sliceThickness], ['行列', a.cols + 'x' + a.rows],
+        ['注意', (isSample ? ['サンプル画像'] : []).concat(r.warnings.map(w => w.text), r.snrError || [], g.error || []).join(' / ')],
+      ];
+    }
+    // 表計算ソフトで式として実行されないよう、画像由来の文字列が = + - @ で始まるときは ' を付ける
+    const safe = v => { const t = String(v === null || v === undefined ? '' : v).replace(/[\t\r\n]+/g, ' '); return /^[=+\-@]/.test(t) && !/^[+-]?[\d.]+$/.test(t) ? "'" + t : t; };
+    const q = v => '"' + safe(v).replace(/"/g, '""') + '"';
+    $('csv').addEventListener('click', () => {
+      if (!result) return;
+      const rec = record(), text = '\ufeff' + rec.map(x => q(x[0])).join(',') + '\r\n' + rec.map(x => q(x[1])).join(',') + '\r\n';
+      const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })), a = document.createElement('a');
+      a.href = url; a.download = 'mri-qa_' + (isSample ? 'sample' : result.a.date || 'result') + '.csv'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    $('copy').addEventListener('click', async () => {
+      if (!result) return;
+      try { await navigator.clipboard.writeText(record().map(x => safe(x[1])).join('\t')); $('copy-msg').textContent = 'コピーしました。CSV と同じ列の順です'; }
+      catch (e) { $('copy-msg').textContent = 'コピーできませんでした。CSV で保存してください'; }
+    });
+
+    // ---------- 操作
+    $('drop').addEventListener('click', () => $('files').click());
+    $('files').addEventListener('change', e => { load(e.target.files); e.target.value = ''; });
+    ['dragover', 'dragleave', 'drop'].forEach(t => document.addEventListener(t, e => {
+      e.preventDefault(); $('drop').classList.toggle('over', t === 'dragover');
+      if (t === 'drop') load(e.dataTransfer.files);
+    }));
+    $('sample').addEventListener('click', () => {
+      loadSeq++; isSample = true; show('load-error', false);
+      setImages(C.makeSample().map((im, i) => Object.assign(im, { label: 'サンプル ' + (i + 1) })));
+    });
+    ['img1', 'img2', 'fraction', 'filter', 'g-shape', 'g-cx', 'g-cy', 'g-w', 'g-h'].forEach(id => $(id).addEventListener('change', run));
+    $('manual').addEventListener('change', () => { show('manual-fields', $('manual').checked); run(); });
+    ['coil', 'norm'].forEach(id => $(id).addEventListener('change', () => { if (result) render(); }));
+    $('view-seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled && result) { setView(b.dataset.v); draw(); } });
+  })();
+  </script>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
