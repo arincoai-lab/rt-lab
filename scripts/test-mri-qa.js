@@ -16,6 +16,7 @@ const path = require('path');
 const ROOT = path.dirname(__dirname);
 const C = require(path.join(ROOT, 'mri-qa/mri-qa-core.js'));
 const D = require(path.join(ROOT, 'mri-qa/mri-dicom.js'));
+const L = require(path.join(ROOT, 'mri-qa/mri-qa-log.js'));
 const prov = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/mri-qa-provenance.json'), 'utf8'));
 const claim = id => { const it = prov.items.find(i => i.id === id); if (!it) throw new Error('照合表に ' + id + ' が無い'); return it.claim; };
 
@@ -229,6 +230,46 @@ function dicom(o) {
   for (let n = 140; n < whole.byteLength; n += 7) { let ok = false; try { D.parse(whole.slice(0, n)); } catch (e) { ok = !(e instanceof RangeError || e instanceof TypeError); } check(ok, '途中で切れたファイル（' + n + ' バイト）は分かる言葉で断る'); }
 }
 
+// ---------------------------------------------------------------- 6b. 記録と推移
+{
+  const [a, b] = C.makeSample(); Object.assign(a, { manufacturer: '=cmd|X', model: 'M "1", 改行\n入り', receiveCoil: '-HEAD', date: '20261225', patientName: 'SECRET' });
+  const r = C.analyze(a, b), info = { name: '  1号機　頭部 ', date: '20261225', coilType: '多チャンネル', norm: 'なし', fraction: 80 };
+  const e = L.makeEntry(a, r, info);
+  check(e.name === '1号機　頭部' && e.date === '2026-12-25' && /^\d\d:\d\d:\d\d$/.test(e.time), '名前・日付・時刻');
+  near(e.snr1, r.snr.snr1, 0.005, '記録の SNR'); near(e.ghost, r.ghost.ratio * 100, 0.0005, '記録のゴースト比は %');
+  check(Object.keys(e).join() === L.COLUMNS.map(c => c[0]).join() && !/SECRET|sample-0/.test(JSON.stringify(e)), '決めた列だけを残す（画像・UID・患者情報を持たない）');
+  const mk = p => L.normalize(Object.assign({}, e, p));
+  // CSV の往復
+  const list = [mk({ base: true }), mk({ date: '2026-12-26', snr1: null, snr2: null, ghost: null, model: "'quoted" }), mk({ name: '=2+3', time: '' })];
+  let back = L.parseCsv(L.toCsv(list));
+  check(back.errors.length === 0 && back.items.length === 3, 'CSV を読み戻せる');
+  check(back.items.every((q, i) => L.COLUMNS.every(([k]) => q[k] === (typeof list[i][k] === 'string' ? list[i][k].replace(/[\t\r\n]+/g, ' ') : list[i][k]))), 'CSV の往復で値が変わらない');
+  check(!/(^|,)"[=+\-@][^0-9]/m.test(L.toCsv(list)), '式として実行される文字列を書き出さない');
+  // 表計算ソフトで保存し直したもの: 引用符なし・日付 2026/1/5・時刻 8:30・列の並べ替え
+  back = L.parseCsv('均一性ACR方式(%),SNR(式1),撮像日,撮像時刻,メモ\r\n96.5,100,2026/1/5,8:30,x\r\n\r\nabc,1,2026/1/6,,\n96,1,2026/2/30,,\n');
+  check(back.items.length === 1 && back.items[0].date === '2026-01-05' && back.items[0].time === '08:30:00' && back.items[0].piu === 96.5 && back.items[0].name === '名前なし', '保存し直した CSV');
+  check(back.errors.length === 2 && /数字/.test(back.errors[0]) && /撮像日/.test(back.errors[1]), '読めない行は知らせる');
+  throws(() => L.parseCsv('a,b\n1,2'), /このツールで書き出した CSV ではありません/, '別の CSV'); throws(() => L.parseCsv('"abc'), /引用符/, '切れた CSV');
+  check(L.decode(new Uint8Array([0x8E, 0x42, 0x91, 0x9C, 0x93, 0xFA]).buffer) === '撮像日', 'Shift_JIS'); check(L.decode(new TextEncoder().encode('撮像日').buffer) === '撮像日', 'UTF-8');
+  // まとめ・基準
+  let m = L.merge([list[0]], [mk({ snr1: 50 })]); check(m.replaced === 1 && m.list.length === 1 && m.list[0].snr1 === 50 && m.list[0].base, '同じ日時は置き換え、基準の印を引き継ぐ');
+  m = L.merge([mk({ time: '' })], [mk({ time: '', snr1: 50 }), mk({ time: '' })]); check(m.added === 1 && m.replaced === 1, '時刻が無ければ、値も同じときだけ同じ点検とみなす');
+  m = L.merge([list[0]], [mk({ date: '2026-12-20', base: true })]); check(m.list.filter(q => q.base).length === 1 && m.list[0].date === '2026-12-20', '基準は1つだけ・古い順');
+  let g = L.group(m.list, e.name); check(g.chosen && g.base.date === '2026-12-25', '選んだ基準');
+  g = L.group(L.setBase(m.list, m.list[0]), e.name); check(g.base.date === '2026-12-20', '基準を変える');
+  check(L.group([mk({}), mk({ date: '2026-12-01' })], e.name).base.date === '2026-12-01', '選んでいなければ最も古い記録');
+  near(L.change(mk({ snr1: 90 }), mk({ snr1: 100 }), 'snr1'), -10, 1e-9, 'SNR の変化は %'); near(L.change(mk({ piu: 95 }), mk({ piu: 97 }), 'piu'), -2, 1e-9, '均一性の変化はポイント');
+  check(L.change(mk({ snr1: null }), e, 'snr1') === null, '値が無ければ差を出さない');
+  check(L.differs(mk({ tr: 2000, norm: 'あり', coil: 'X' }), e).join() === 'コイル名,感度補正,TR', '条件の違い'); check(L.differs(mk({ norm: '不明', te: null }), e).length === 0 && L.differs(e, e).length === 0, '不明な項目は比べない');
+  // 保存の往復
+  check(JSON.stringify(L.deserialize(L.serialize(list))) === JSON.stringify(L.merge([], list).list), '保存の往復'); check(L.deserialize(null).length === 0, '記録が無い');
+  throws(() => L.deserialize('{"version":9,"entries":[]}'), /形式/, '違う版の記録は読まない'); throws(() => L.deserialize('{bad'), /./, '壊れた記録');
+  check(L.normDate('2026-02-30') === null && L.normDate('20260105') === '2026-01-05' && L.normTime('25:00') === '', '日付と時刻の点検');
+  for (const [v, s, f, c] of [[[97.1, 96.9], 9.7, 0, Infinity], [[99.9, 99.5], 4, 0, 100], [[0.1, 0.12], 1, 0, Infinity], [[5], 1, 0, Infinity], [[30, 200], 10, 0, Infinity]]) {
+    const ax = L.axis(v, s, f, c); check(ax.min >= f && ax.max <= c && ax.min <= Math.min(...v) && ax.max >= Math.max(...v) && ax.max - ax.min >= s * 0.99 && ax.ticks.length >= 3 && ax.ticks.length <= 7 && ax.ticks.every(t => Math.abs(+t.toFixed(ax.digits) - t) < 1e-9), '縦軸 ' + v + ' → ' + JSON.stringify(ax));
+  }
+}
+
 // ---------------------------------------------------------------- 7. ページの文面の約束
 {
   const file = path.join(ROOT, 'mri-qa/index.html'), html = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
@@ -239,7 +280,9 @@ function dicom(o) {
   check(/多チャンネル/.test(text), '多チャンネルコイルが規格の対象外であることを書く');
   const result = (html.match(/<div class="panel" id="result"[\s\S]*?<\/div><!-- \/result -->/) || [''])[0];
   check(!!result && !/87\.5|0\.030|3\.0%|2\.5%/.test(result), '結果の欄に ACR の許容値を並べない');
-  check(!/localStorage|sessionStorage|fetch\(|XMLHttpRequest/.test(html), '画像や結果を保存・送信する処理を持たない');
+  check(!/sessionStorage|indexedDB|fetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(html), '送信する処理・ほかの保存先を持たない');
+  check((html.match(/localStorage\.setItem/g) || []).length === 1 && html.includes('localStorage.setItem(KEY, L.serialize('), '保存するのは記録（mri-qa-log.js の列）だけ');
+  check(/このブラウザに保存します/.test(text) && /CSV/.test(text), '保存することを画面に書く');
 }
 
 console.log('\n  pass ' + pass + ' / fail ' + fail);
