@@ -188,6 +188,7 @@
     const { rows, cols } = img, s = (useFilter ? lowPass9(img) : img).data;
     let max = -Infinity, min = Infinity;
     for (const i of idx) { if (s[i] > max) max = s[i]; if (s[i] < min) min = s[i]; }
+    // SROI は前処理なしの画像で取る（2.3.4 はフィルタに触れていない。主の値がフィルタの設定で変わらないようにする）。
     // SROI: 画像の画素数の 0.15% の円。MROI に完全に収まる位置を1画素ずつ動かし、平均の最大・最小を探す
     const r = Math.sqrt(LIMITS.sroiPixelFraction * rows * cols / Math.PI), R = Math.floor(r), half = [];
     let count = 0;
@@ -195,7 +196,7 @@
     const m = new Uint8Array(rows * cols); for (const i of idx) m[i] = 1;
     const W = cols + 1, cs = new Float64Array(rows * W), cm = new Int32Array(rows * W);
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-      cs[y * W + x + 1] = cs[y * W + x] + s[y * cols + x]; cm[y * W + x + 1] = cm[y * W + x] + m[y * cols + x];
+      cs[y * W + x + 1] = cs[y * W + x] + img.data[y * cols + x]; cm[y * W + x + 1] = cm[y * W + x] + m[y * cols + x];
     }
     let hi = null, lo = null;
     for (const i of idx) {

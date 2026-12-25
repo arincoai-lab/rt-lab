@@ -99,7 +99,8 @@ const image = (rows, cols, f, extra) => {
   near(u.hi.mean, hi, 1e-6, 'SROI の最大（総当たりと一致）'); near(u.lo.mean, lo, 1e-6, 'SROI の最小（総当たりと一致）');
   near(C.uniformity(q, C.indices(r.mroi, 256, 256), false).sroiPixels, 98, 5, '256×256 の SROI は約 100 画素');
   // フィルタを掛けると雑音による低下が減る
-  check(C.analyze(n1, null, { filter: true }).uniformity.peak > u.peak, 'フィルタで雑音の影響が減る');
+  const uf = C.analyze(n1, null, { filter: true }).uniformity;
+  check(uf.peak > u.peak, 'フィルタで雑音の影響が減る'); check(uf.piu === u.piu, 'ACR 方式の値はフィルタの設定で変わらない');
 }
 
 // ---------------------------------------------------------------- 4. ゴースト

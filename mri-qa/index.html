@@ -220,8 +220,8 @@
             <summary>測り方の設定・枠の手直し</summary>
             <div class="field"><label for="fraction">測る範囲（面積の %）</label><input type="number" id="fraction" min="75" max="90" step="1" value="80"></div>
             <p class="hint">規格は 75% 以上。比べる日どうしは同じ値にします。</p>
-            <label class="check"><input type="checkbox" id="filter" checked> 均一性に9点フィルタを掛ける</label>
-            <p class="hint">規格では任意。雑音で均一性が低く出るのを減らします。</p>
+            <label class="check"><input type="checkbox" id="filter" checked> ピーク偏差に9点フィルタを掛ける</label>
+            <p class="hint">規格では任意。雑音でピーク偏差の値が低く出るのを減らします。主の値（ACR 方式）は変わりません。</p>
             <label class="check"><input type="checkbox" id="manual"> ファントムの枠を手で決める</label>
             <div id="manual-fields" class="hidden">
               <div class="field"><label for="g-shape">形</label><select id="g-shape"><option value="ellipse">円・楕円</option><option value="rect">長方形</option></select></div>
@@ -429,7 +429,7 @@
       ];
       if (s) rows.push(['画像2の平均の信号', fx(s.signal2, 1) + '（' + (s.meanShift >= 0 ? '+' : '') + fx(s.meanShift * 100, 2) + '%）'], ['雑音（式1）', fx(s.noise1, 2)],
         ['雑音（式2）', s.sd2 === null ? '位相方向が不明のため計算しない' : fx(s.sd2 / Math.SQRT2, 2)]);
-      rows.push(['均一性の前処理', u.filtered ? '9点フィルタあり' : 'フィルタなし']);
+      rows.push(['ピーク偏差の前処理', u.filtered ? '9点フィルタあり' : 'フィルタなし']);
       if (u.hi) rows.push(['小 ROI の平均（最大・最小）', fx(u.hi.mean, 1) + '・' + fx(u.lo.mean, 1) + '（各 ' + u.sroiPixels + ' 画素）']);
       if (g.means) rows.push(['背景の平均（上・下・左・右）', [g.means.top, g.means.bottom, g.means.left, g.means.right].map(v => fx(v, 2)).join('・')]);
       $('detail').innerHTML = rows.map(q => '<tr><td>' + q[0] + '</td><td class="n">' + q[1] + '</td></tr>').join('');
@@ -481,7 +481,7 @@
         ['コイル名', a.receiveCoil], ['コイルの種類', $('coil').value], ['感度補正', $('norm').value],
         ['SNR(式1)', s ? n(s.snr1, 2) : ''], ['SNR(式2)', s ? n(s.snr2, 2) : ''], ['均一性ACR方式(%)', n(u.piu, 2)], ['均一性ピーク偏差(%)', n(u.peak, 2)], ['ゴースト比(%)', g.ratio === null ? '' : n(g.ratio * 100, 3)],
         ['信号の平均', n(r.mroiMean, 2)], ['雑音(式1)', s ? n(s.noise1, 3) : ''], ['2枚の信号差(%)', s ? n(s.meanShift * 100, 2) : ''],
-        ['測る範囲(%)', n(r.enclosed * 100, 1)], ['9点フィルタ', u.filtered ? 'あり' : 'なし'], ['枠', r.auto ? '自動' : '手動'],
+        ['測る範囲(%)', n(r.enclosed * 100, 1)], ['ピーク偏差の9点フィルタ', u.filtered ? 'あり' : 'なし'], ['枠', r.auto ? '自動' : '手動'],
         ['TR(ms)', a.tr], ['TE(ms)', a.te], ['加算回数', a.averages], ['帯域(Hz/px)', a.pixelBandwidth], ['スライス厚(mm)', a.sliceThickness], ['行列', a.cols + 'x' + a.rows],
         ['注意', (isSample ? ['サンプル画像'] : []).concat(r.warnings.map(w => w.text), r.snrError || [], g.error || []).join(' / ')],
       ];
