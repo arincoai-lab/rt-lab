@@ -374,6 +374,24 @@ check((lastmods.get('/blog/') || '') >= newestCard,
   check(!/image\//.test(acc || ''), '/nps-calculator/: accept に画像形式（' + acc + '）がある。読み込みは DICOM のみ');
 }
 
+// 10. 相談コミュニティの事前登録: メールアドレスを集めるので、バナーを出すならプライバシーポリシーの記載が要る。
+// バナーは .rt-related のあるページだけに出る。ゲームと限定ページに .rt-related が無いことも確かめる。
+{
+  const js = fs.readFileSync(path.join(ROOT, 'assets/site.js'), 'utf8');
+  const m = js.match(/^\s*communityFormUrl: "([^"]*)"/m);
+  check(!!m, 'site.js: communityFormUrl の設定が見つからない');
+  const url = m ? m[1] : '';
+  check(url === '' || /^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/viewform$/.test(url),
+    'site.js: communityFormUrl が Google フォームの回答用URLではない（' + url + '）');
+  const privacy = byUrl.get('/privacy/');
+  check(!!privacy && /<section[^>]*\bid="community"/.test(stripNonContent(privacy.html)),
+    '/privacy/: 相談コミュニティの事前登録の記載（id="community"）が無い');
+  for (const u of [...NON_TOOL, ...UNLISTED]) {
+    const p = byUrl.get(u);
+    if (p) check(!/class="[^"]*\brt-related\b/.test(p.html), u + ': ツールではないページに .rt-related がある（事前登録バナーが出てしまう）');
+  }
+}
+
 console.log('\n  pass ' + pass + ' / fail ' + fail);
 if (fail) { bad.forEach(b => console.log('  FAIL ' + b)); process.exit(1); }
 console.log('  すべてのチェックを通過しました。');

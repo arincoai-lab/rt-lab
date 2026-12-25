@@ -91,3 +91,41 @@
 .rt-request a { color: #1a5f9e; font-weight: 600; text-decoration: none; }
 .rt-request a:hover { text-decoration: underline; }
 .rt-request .rt-request-note { margin-top: 4px; font-size: 0.8rem; color: #5b6b7d; }
+
+/* ---- 相談コミュニティの事前登録バナー（site.js が .rt-related の直後に差し込む） ---- */
+.rt-community {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  background: #fff;
+  border-left: 5px solid #ffcc00;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  padding: 18px 24px;
+  margin: 0 0 20px;
+  color: #2d3748;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+.rt-community p { margin: 0; }
+.rt-community .rt-community-title { margin-bottom: 4px; font-size: 1rem; font-weight: 700; }
+.rt-community .rt-community-note { margin-top: 4px; font-size: 0.8rem; color: #5b6b7d; }
+.rt-community .rt-community-note a { color: #0055ff; }
+.rt-community .rt-community-cta {
+  flex-shrink: 0;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: #0055ff;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.rt-community .rt-community-cta:hover { background: #0044cc; }
+.rt-community .rt-community-cta:focus-visible { outline: 3px solid #ffcc00; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .rt-community { flex-direction: column; align-items: stretch; }
+}
+@media print { .rt-community { display: none; } }
