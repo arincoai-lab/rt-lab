@@ -198,6 +198,15 @@ body {
   letter-spacing: 0.02em;
 }
 
+.hero-mission {
+  font-size: 1.15rem;
+  font-weight: 600;
+  max-width: 820px;
+  margin: 0 auto 1rem;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
 .hero-sub {
   font-size: 1.05rem;
   font-weight: 400;
@@ -616,6 +625,10 @@ body {
     font-size: 1.6rem;
   }
 
+  .hero-mission {
+    font-size: 1rem;
+  }
+
   .hero-sub {
     font-size: 0.95rem;
   }
@@ -641,6 +654,9 @@ body {
 }
 </style>
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 
@@ -662,6 +678,7 @@ body {
 <!-- ===== Hero ===== -->
 <section class="hero">
   <h1 class="hero-title">放射線技師の業務を、ブラウザひとつで。</h1>
+  <p class="hero-mission">どんな環境でも、どんな機種でも、世界水準の技術と知識を。自分に合った働き方のまま、最高のパフォーマンスを出せるように。</p>
   <p class="hero-sub">インストール不要・完全無料。CT線量評価、画質指標の計算など、現場で使えるツールを提供します。ツールの背後にある考え方は、現役16年目の診療放射線技師が一次情報にあたって書いた解説記事にまとめています。</p>
   <div class="hero-actions">
     <a href="#tools" class="hero-cta">ツールを使う ↓</a>
@@ -703,6 +720,16 @@ body {
       <div class="tool-footer">
         <span class="badge badge-live">✅ 公開中</span>
         <a href="/egfr-checker/" class="tool-link">使ってみる →</a>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">☢️</div>
+      <h3 class="tool-name">散乱線シミュレータ（教育用）</h3>
+      <p class="tool-desc">撮影室・CT室・血管撮影室の見取り図に患者・管球・壁を置くと、散乱線と漏れ線の届き方を線量の地図で表示。壁の材質・厚さや立ち位置で線量がどう変わるかを学べます。NCRP Report 147 の方法に基づく桁の目安。</p>
+      <div class="tool-footer">
+        <span class="badge badge-live">✅ 公開中</span>
+        <a href="/scatter-simulator/" class="tool-link">使ってみる →</a>
       </div>
     </div>
 
@@ -749,7 +776,7 @@ body {
     <div class="tool-card">
       <div class="tool-icon">💉</div>
       <h3 class="tool-name">造影CT薬物動態シミュレータ</h3>
-      <p class="tool-desc">Baeの薬物動態モデルに基づき、患者体格・心拍出量・注入プロトコルから各臓器のTime-Density Curveをリアルタイムにシミュレーション。スキャンタイミングの最適化に。</p>
+      <p class="tool-desc">Baeの薬物動態モデルに基づき、体格・心拍出量・注入プロトコルから各臓器のTime-Density Curveをリアルタイムにシミュレーション。学習用の計算モデルで、診療の判断には使えません。</p>
       <div class="tool-footer">
         <span class="badge badge-live">✅ 公開中</span>
         <a href="/contrast-simulator/" class="tool-link">使ってみる →</a>
@@ -836,6 +863,64 @@ body {
       </div>
     </div>
 
+    <div class="tool-card">
+      <div class="tool-icon">💡</div>
+      <h3 class="tool-name">ほしいツールを教えてください</h3>
+      <p class="tool-desc">「こんな計算・確認ツールがあったら」という要望を受け付けています。2分ほどで終わり、ログインもメールアドレスも要りません。患者さんの情報・院内の資料・施設名は書かないでください。</p>
+      <div class="tool-footer">
+        <span class="badge badge-dev">📝 要望フォーム</span>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe8YNkJZz-g1M8rzKPFgclE0DpwxTRcYGk2LL2lfu3BVtXNdg/viewform" class="tool-link" target="_blank" rel="noopener">要望を送る →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== Games ===== -->
+<section class="section" id="games">
+  <h2 class="section-title">おまけ：遊べるシミュレーション</h2>
+  <div class="tools">
+
+    <div class="tool-card">
+      <div class="tool-icon">⏳</div>
+      <h3 class="tool-name">1.2億分の1.2億 〜無事に老衰できるか〜</h3>
+      <p class="tool-desc">2025年の人口動態統計・全国がん登録にもとづいて一生を1年ずつ送り、死因が「老衰」ならクリア。家系、生活習慣、がん検診の選択でどこまで変わるかを体感するシミュレーション。架空の人生で、個人の予測ではありません。</p>
+      <div class="tool-footer">
+        <span class="badge badge-dev">🎲 おまけ</span>
+        <a href="/rousui/" class="tool-link">遊んでみる →</a>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🩻</div>
+      <h3 class="tool-name">息を吸って止めてください！胸部X線写真の匠</h3>
+      <p class="tool-desc">検診の胸部X線を撮るゲーム。患者さん5人の立ち位置・体のひねり・肘、パネルの高さを手で合わせ、「吸って、止めて」で曝射。欧州の画質基準（EUR 16260）に沿って100点満点で採点し、撮影までの時間も測ります。英語にも対応。</p>
+      <div class="tool-footer">
+        <span class="badge badge-dev">🎲 おまけ</span>
+        <a href="/chest-xray-master/" class="tool-link">遊んでみる →</a>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">✈️</div>
+      <h3 class="tool-name">その旅、何マイクロシーベルト？</h3>
+      <p class="tool-desc">海外旅行で機内に降ってくる宇宙線を、世界地図の上で測るシミュレーション。行き先を選ぶと飛行機が飛び、線量計が数字を刻みます。直行便と乗り継ぎ便の飛び比べ、胸部X線や自然放射線との比較つき。JAEA の計算モデル PARMA で計算し、QST の JISCARD と比べています。</p>
+      <div class="tool-footer">
+        <span class="badge badge-dev">🎲 おまけ</span>
+        <a href="/flight-dose/" class="tool-link">遊んでみる →</a>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🏥</div>
+      <h3 class="tool-name">放射線科の多忙な一日 〜放射線科運営シミュレータ〜</h3>
+      <p class="tool-desc">外来・入院・救急の患者さんを、一般撮影・CT・MRI の部屋へドラッグして振り分ける采配ゲーム。救急の電話に備えて部屋を空け、予約で段取りを組み、全体の待ち時間を短くして12時までに終わらせよう。おしゃべり好きのおばあちゃんなど、くせのある患者さんも登場します。</p>
+      <div class="tool-footer">
+        <span class="badge badge-dev">🎲 おまけ</span>
+        <a href="/rad-dept-sim/" class="tool-link">遊んでみる →</a>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -847,31 +932,31 @@ body {
     <article class="post-card">
       <div class="post-meta">
         <span class="post-tag">MRI</span>
-        <span>2026.10.08</span>
+        <span>2026.12.24</span>
       </div>
-      <h3 class="post-title"><a href="/blog/mri-contrast-basics/">T1強調・T2強調・FLAIRの違いとは｜水が黒く・白く写る理由をTR・TE・TIから理解する</a></h3>
-      <p class="post-desc">T1強調で水が黒く、T2強調で白いのはなぜか。信号の式ひとつから、T2強調・FLAIRの作り分けまでを整理します。</p>
-      <a href="/blog/mri-contrast-basics/" class="post-link">続きを読む →</a>
+      <h3 class="post-title"><a href="/blog/mri-fat-suppression/">MRIの脂肪抑制法の使い分け｜STIR・CHESS・Dixonの違いと、造影後にSTIRを使わない理由</a></h3>
+      <p class="post-desc">STIR・CHESS・Dixon法が何を手がかりに脂肪を消しているかを原理から説明し、場面ごとの選び方を整理します。</p>
+      <a href="/blog/mri-fat-suppression/" class="post-link">続きを読む →</a>
     </article>
 
     <article class="post-card">
       <div class="post-meta">
         <span class="post-tag">造影検査</span>
-        <span>2026.07.17</span>
+        <span>2026.12.08</span>
       </div>
-      <h3 class="post-title"><a href="/blog/egfr-contrast-guide/">造影剤と腎機能の基準値はなぜ検査ごとに違うのか｜CT 45・CAG 60・Gd 30の根拠</a></h3>
-      <p class="post-desc">造影CTは45、CAGは60、ガドリニウムは30。基準値がバラバラな理由を、日本のガイドラインと国際的な見直しの両方から整理します。</p>
-      <a href="/blog/egfr-contrast-guide/" class="post-link">続きを読む →</a>
+      <h3 class="post-title"><a href="/blog/contrast-timing-methods/">ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け</a></h3>
+      <p class="post-desc">造影剤が届く時間の個人差に撮影開始を合わせる2つの方式のしくみと、使い分けの考え方を整理します。</p>
+      <a href="/blog/contrast-timing-methods/" class="post-link">続きを読む →</a>
     </article>
 
     <article class="post-card">
       <div class="post-meta">
-        <span class="post-tag">造影検査</span>
-        <span>2026.07.15</span>
+        <span class="post-tag">働き方</span>
+        <span>2026.11.28</span>
       </div>
-      <h3 class="post-title"><a href="/blog/contrast-dose-guide/">CT造影剤量の決め方｜体重あたりヨード量（mgI/kg）の根拠と検査別の目安</a></h3>
-      <p class="post-desc">なぜ体重ベースで決めるのか、肝ダイナミックCTの520〜600mgI/kgはどこから来た数字か。検査別の目安まで一次情報で整理します。</p>
-      <a href="/blog/contrast-dose-guide/" class="post-link">続きを読む →</a>
+      <h3 class="post-title"><a href="/blog/rt-workplace-choice/">放射線技師の病院の選び方｜夜勤と当直の違い・年収の見方・人間関係まで現役技師が整理</a></h3>
+      <p class="post-desc">職場選びで残るのは業務内容・時間・お金・人間関係。夜勤と当直の違いと、見学で確かめることを整理します。</p>
+      <a href="/blog/rt-workplace-choice/" class="post-link">続きを読む →</a>
     </article>
 
   </div>
@@ -884,6 +969,66 @@ body {
 <section class="section">
   <h2 class="section-title">更新情報</h2>
   <ul class="news-list">
+    <li class="news-item">
+      <span class="news-date">2026.12.24</span>
+      <span><a href="/blog/">ブログ</a>「<a href="/blog/mri-fat-suppression/">MRIの脂肪抑制法の使い分け｜STIR・CHESS・Dixonの違いと、造影後にSTIRを使わない理由</a>」公開</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2026.12.08</span>
+      <span><a href="/blog/">ブログ</a>「<a href="/blog/contrast-timing-methods/">ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け</a>」公開</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2026.11.28</span>
+      <span><a href="/blog/">ブログ</a>「<a href="/blog/rt-workplace-choice/">放射線技師の病院の選び方｜夜勤と当直の違い・年収の見方・人間関係まで現役技師が整理</a>」公開</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2026.11.20</span>
+      <span>おまけのシミュレーション「<a href="/rad-dept-sim/">放射線科の多忙な一日</a>」を公開しました。外来・入院・救急の患者さんを一般撮影・CT・MRI へ振り分け、待ち時間を短くさばく采配ゲームです。</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2026.11.18</span>
+      <span>おまけのシミュレーション「<a href="/flight-dose/">その旅、何マイクロシーベルト？</a>」を公開しました。海外旅行の機内で受ける宇宙線の量を、世界地図の上で飛びながら測ります。直行便より乗り継ぎ便の方が少ない行き先も。</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2026.11.17</span>
+      <span>おまけのゲーム「<a href="/chest-xray-master/">息を吸って止めてください！胸部X線写真の匠</a>」を公開しました。検診の胸部X線のポジショニングと息止めを、欧州の画質基準に沿って100点満点で採点します。</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2026.11.16</span>
+      <span><a href="/scatter-simulator/">散乱線シミュレータ（教育用）</a>を公開しました。撮影室・CT室・血管撮影室で、散乱線と漏れ線がどこにどれだけ届くかを、NCRP Report 147 の方法で線量の地図にします。</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2026.11.12</span>
+      <span>ブログに「<a href="/blog/coronary-ct-reconstruction-phase/">冠動脈CTの再構成位相の決め方</a>」を公開しました。拡張中期と収縮期を心拍数で使い分ける理由を、静止時間と時間分解能の関係から解説しています（<a href="/cardiac-phase-optimizer/">心臓CT 最適位相決定ツール</a>と連動）。</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2026.11.01</span>
+      <span><a href="/contrast-simulator/#correction-notice">造影CTシミュレータ</a>の過去の版の計算の誤りと修正（2026年10月8日）について告知を掲載しました。あわせて、学習用の計算モデルで診療の判断には使えないことを明記しました。</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2026.11.01</span>
+      <span><a href="/blog/">ブログ</a>「<a href="/blog/drl-facility-comparison/">自施設の線量代表値の出し方｜DRLと比べるのは中央値、超えたときの見直し手順</a>」公開</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2026.10.29</span>
+      <span><a href="/blog/">ブログ</a>「<a href="/blog/rt-research-facility-size/">放射線技師の研究は施設の規模でどう違うか｜倫理審査・研究費・文献の壁と越え方</a>」公開</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2026.10.29</span>
+      <span><a href="/blog/">ブログ</a>「<a href="/blog/rt-learning-facility-size/">放射線技師の勉強法は職場の規模でどう変わるか｜新人教育・認定資格・院外の学び方</a>」公開</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2026.10.29</span>
+      <span><a href="/blog/">ブログ</a>「<a href="/blog/rt-work-style-facility-size/">放射線技師の働き方は施設の規模で何が変わるか｜小規模施設・クリニックでできること・できないこと</a>」公開</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2026.10.18</span>
+      <span><a href="/blog/">ブログ</a>「<a href="/blog/rousui-simulation-explained/">老衰で亡くなる確率は男性9%・女性22%｜生命表と死因統計から一生をシミュレーションするしくみ</a>」「<a href="/blog/cancer-screening-overdiagnosis/">がん検診の効果は5年生存率では測れない｜死亡率減少・過剰診断・低線量CTの被ばくを一次情報で整理</a>」公開</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2026.10.17</span>
+      <span>人生シミュレーション「<a href="/rousui/">1.2億分の1.2億 〜無事に老衰できるか〜</a>」公開</span>
+    </li>
     <li class="news-item">
       <span class="news-date">2026.10.08</span>
       <span><a href="/blog/">ブログ</a>第4回「<a href="/blog/mri-contrast-basics/">T1強調・T2強調・FLAIRの違いとは｜水が黒く・白く写る理由をTR・TE・TIから理解する</a>」公開</span>

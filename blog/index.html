@@ -40,24 +40,84 @@
       {
         "@type": "ListItem",
         "position": 1,
-        "url": "https://rt-ai-lab.com/blog/mri-contrast-basics/",
-        "name": "T1強調・T2強調・FLAIRの違いとは｜水が黒く・白く写る理由をTR・TE・TIから理解する"
+        "url": "https://rt-ai-lab.com/blog/mri-fat-suppression/",
+        "name": "MRIの脂肪抑制法の使い分け｜STIR・CHESS・Dixonの違いと、造影後にSTIRを使わない理由"
       },
       {
         "@type": "ListItem",
         "position": 2,
+        "url": "https://rt-ai-lab.com/blog/contrast-timing-methods/",
+        "name": "ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://rt-ai-lab.com/blog/rt-workplace-choice/",
+        "name": "放射線技師の病院の選び方｜夜勤と当直の違い・年収の見方・人間関係まで現役技師が整理"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://rt-ai-lab.com/blog/coronary-ct-reconstruction-phase/",
+        "name": "冠動脈CTの再構成位相の決め方｜拡張中期（R-R 70〜80%）と収縮期（40%前後）を心拍数で使い分ける理由"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://rt-ai-lab.com/blog/drl-facility-comparison/",
+        "name": "自施設の線量代表値の出し方｜DRLと比べるのは中央値、超えたときの見直し手順"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "url": "https://rt-ai-lab.com/blog/rt-research-facility-size/",
+        "name": "放射線技師の研究は施設の規模でどう違うか｜倫理審査・研究費・文献の壁と越え方"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "url": "https://rt-ai-lab.com/blog/rt-learning-facility-size/",
+        "name": "放射線技師の勉強法は職場の規模でどう変わるか｜新人教育・認定資格・院外の学び方"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "url": "https://rt-ai-lab.com/blog/rt-work-style-facility-size/",
+        "name": "放射線技師の働き方は施設の規模で何が変わるか｜小規模施設・クリニックでできること・できないこと"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "url": "https://rt-ai-lab.com/blog/rousui-simulation-explained/",
+        "name": "老衰で亡くなる確率は男性9%・女性22%｜生命表でわかる死因別の確率と寿命"
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "url": "https://rt-ai-lab.com/blog/cancer-screening-overdiagnosis/",
+        "name": "がん検診の効果は5年生存率では測れない｜死亡率減少・過剰診断・低線量CTの被ばくを一次情報で整理"
+      },
+      {
+        "@type": "ListItem",
+        "position": 11,
+        "url": "https://rt-ai-lab.com/blog/mri-contrast-basics/",
+        "name": "T1強調・T2強調・FLAIRの違い｜覚える規則は「TRがT1、TEがT2」の1つだけ"
+      },
+      {
+        "@type": "ListItem",
+        "position": 12,
         "url": "https://rt-ai-lab.com/blog/egfr-contrast-guide/",
         "name": "造影剤と腎機能の基準値はなぜ検査ごとに違うのか｜CT 45・CAG 60・Gd 30の根拠"
       },
       {
         "@type": "ListItem",
-        "position": 3,
+        "position": 13,
         "url": "https://rt-ai-lab.com/blog/contrast-dose-guide/",
         "name": "CT造影剤量の決め方｜体重あたりヨード量（mgI/kg）の根拠と検査別の目安"
       },
       {
         "@type": "ListItem",
-        "position": 4,
+        "position": 14,
         "url": "https://rt-ai-lab.com/blog/ssde-guide/",
         "name": "実効径と水等価径の違いとは｜SSDEの使い分けと線量管理の実務"
       }
@@ -80,6 +140,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/blog.css">
 <link rel="stylesheet" href="/assets/site.css">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 
@@ -105,9 +168,104 @@
     <article class="blog-card">
       <div class="blog-card-meta">
         <span class="blog-card-tag">MRI</span>
+        <span>2026-12-24</span>
+      </div>
+      <h2><a href="/blog/mri-fat-suppression/">MRIの脂肪抑制法の使い分け｜STIR・CHESS・Dixonの違いと、造影後にSTIRを使わない理由</a></h2>
+      <p>STIRは脂肪のT1、CHESSは共鳴周波数、Dixon法は位相の差で脂肪を分けます。磁場の不均一への強さ、SNRが下がる理由、造影後にSTIRを使わない理由を原理から説明し、頸椎・肘・金属の近くなど場面ごとの選び方を画像診断ガイドライン2021と論文をもとに整理します。</p>
+      <a class="blog-card-more" href="/blog/mri-fat-suppression/">続きを読む →</a>
+    </article>
+    <article class="blog-card">
+      <div class="blog-card-meta">
+        <span class="blog-card-tag">造影検査</span>
+        <span>2026-12-08</span>
+      </div>
+      <h2><a href="/blog/contrast-timing-methods/">ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け</a></h2>
+      <p>造影剤が届く時間は患者ごとに違います。撮影開始を合わせるボーラストラッキング法とテストインジェクション法のしくみ、肝ダイナミックCTの「大動脈のCT値の上昇が100 HUに達してから20〜25秒後」という目安、冠動脈CTで2方式を比べた研究を、画像診断ガイドライン2021と原著論文をもとに整理します。</p>
+      <a class="blog-card-more" href="/blog/contrast-timing-methods/">続きを読む →</a>
+    </article>
+    <article class="blog-card">
+      <div class="blog-card-meta">
+        <span class="blog-card-tag">働き方</span>
+        <span>2026-11-28</span>
+      </div>
+      <h2><a href="/blog/rt-workplace-choice/">放射線技師の病院の選び方｜夜勤と当直の違い・年収の見方・人間関係まで現役技師が整理</a></h2>
+      <p>ツールで仕事の質の差が縮まると、職場選びで残るのは業務内容・時間・お金・人間関係の4つです。夜勤と当直の違い、宿日直許可、令和6年賃金構造基本統計調査でみる技師の給与と当直手当の扱い、見学で確かめることを整理します。</p>
+      <a class="blog-card-more" href="/blog/rt-workplace-choice/">続きを読む →</a>
+    </article>
+
+    <article class="blog-card">
+      <div class="blog-card-meta">
+        <span class="blog-card-tag">心臓CT</span>
+        <span>2026-11-12</span>
+      </div>
+      <h2><a href="/blog/coronary-ct-reconstruction-phase/">冠動脈CTの再構成位相の決め方｜拡張中期（R-R 70〜80%）と収縮期（40%前後）を心拍数で使い分ける理由</a></h2>
+      <p>冠動脈CTの再構成位相は、心拍数が低く安定していれば拡張中期（R-R間隔の70〜80%）、高ければ収縮期（40%前後）が適することが多いとされます。その理由を心臓の静止時間とCTの時間分解能の関係から説明し、心拍数が速い・不安定なときの考え方を、画像診断ガイドライン2021と原著論文をもとに整理します。</p>
+      <a class="blog-card-more" href="/blog/coronary-ct-reconstruction-phase/">続きを読む →</a>
+    </article>
+
+    <article class="blog-card">
+      <div class="blog-card-meta">
+        <span class="blog-card-tag">CT・線量管理</span>
+        <span>2026-11-01</span>
+      </div>
+      <h2><a href="/blog/drl-facility-comparison/">自施設の線量代表値の出し方｜DRLと比べるのは中央値、超えたときの見直し手順</a></h2>
+      <p>DRLと比べる自施設の値は平均値ではなく中央値です。Japan DRLs 2025の全国調査と同じ条件（成人CTは標準体格50〜70kg・連続30例）で代表値を集める方法、75パーセンタイルとの役割の違い、国の中央値の使い方、DRLを超えたときの見直し手順と調査頻度を、報告書の原文をもとに整理します。</p>
+      <a class="blog-card-more" href="/blog/drl-facility-comparison/">続きを読む →</a>
+    </article>
+
+    <article class="blog-card">
+      <div class="blog-card-meta">
+        <span class="blog-card-tag">働き方</span>
+        <span>2026-10-29</span>
+      </div>
+      <h2><a href="/blog/rt-research-facility-size/">放射線技師の研究は施設の規模でどう違うか｜倫理審査・研究費・文献の壁と越え方</a></h2>
+      <p>放射線技師が研究を始めるとき、施設の規模で差が出るのは倫理審査委員会・研究費・文献・指導者です。自施設に倫理審査委員会がなくても他機関に審査を依頼できること、科研費の応募資格、人を対象としないファントム実験の位置づけと、小さな施設での始め方を整理します。</p>
+      <a class="blog-card-more" href="/blog/rt-research-facility-size/">続きを読む →</a>
+    </article>
+    <article class="blog-card">
+      <div class="blog-card-meta">
+        <span class="blog-card-tag">働き方</span>
+        <span>2026-10-29</span>
+      </div>
+      <h2><a href="/blog/rt-learning-facility-size/">放射線技師の勉強法は職場の規模でどう変わるか｜新人教育・認定資格・院外の学び方</a></h2>
+      <p>放射線技師の学びは、職場で身につける技能と、職場の外でも学べる知識・資格に分けると、施設の規模の影響がはっきりします。日本診療放射線技師会の生涯教育の仕組み、告示研修や医療安全研修など規模によらない研修の義務、e-ラーニングで取れる認定資格、小さな施設での学び方を整理します。</p>
+      <a class="blog-card-more" href="/blog/rt-learning-facility-size/">続きを読む →</a>
+    </article>
+    <article class="blog-card">
+      <div class="blog-card-meta">
+        <span class="blog-card-tag">働き方</span>
+        <span>2026-10-29</span>
+      </div>
+      <h2><a href="/blog/rt-work-style-facility-size/">放射線技師の働き方は施設の規模で何が変わるか｜小規模施設・クリニックでできること・できないこと</a></h2>
+      <p>病院と一般診療所で働く診療放射線技師の半数近く（約46%）は、診療所か200床未満の病院にいます。CTなどの線量管理は病床の規模によらず義務になり、計算・比較の差はツールで縮められる一方、人手による当直・オンコールの負担の差は縮まりません。医療施設調査と厚生労働省の資料から整理します。</p>
+      <a class="blog-card-more" href="/blog/rt-work-style-facility-size/">続きを読む →</a>
+    </article>
+    <article class="blog-card">
+      <div class="blog-card-meta">
+        <span class="blog-card-tag">統計・シミュレーション</span>
+        <span>2026-10-18</span>
+      </div>
+      <h2><a href="/blog/rousui-simulation-explained/">老衰で亡くなる確率は男性9%・女性22%｜生命表でわかる死因別の確率と寿命</a></h2>
+      <p>令和7年簡易生命表では、0歳の人が将来老衰で亡くなる確率は男性9.02%・女性21.74%。死因別死亡確率の読み方と、生命表と人口動態統計から一生を1年ずつシミュレーションし、生活習慣や家系を足しても集団の数字を統計に合わせるしくみを、人生シミュレーション「1.2億分の1.2億」の作者が解説します。</p>
+      <a class="blog-card-more" href="/blog/rousui-simulation-explained/">続きを読む →</a>
+    </article>
+
+    <article class="blog-card">
+      <div class="blog-card-meta">
+        <span class="blog-card-tag">がん検診</span>
+        <span>2026-10-18</span>
+      </div>
+      <h2><a href="/blog/cancer-screening-overdiagnosis/">がん検診の効果は5年生存率では測れない｜死亡率減少・過剰診断・低線量CTの被ばくを一次情報で整理</a></h2>
+      <p>検診の効果は「5年生存率」ではなく「死亡率がどれだけ下がるか」で測ります。生存率が伸びても効果とは限らない理由（リードタイムと過剰診断）、PSA検診の大規模試験ERSPCの数字、2025年度版肺がん検診ガイドラインにおける低線量CTの推奨と被ばく量を、一次情報をもとに整理します。</p>
+      <a class="blog-card-more" href="/blog/cancer-screening-overdiagnosis/">続きを読む →</a>
+    </article>
+
+    <article class="blog-card">
+      <div class="blog-card-meta">
+        <span class="blog-card-tag">MRI</span>
         <span>2026-10-08</span>
       </div>
-      <h2><a href="/blog/mri-contrast-basics/">T1強調・T2強調・FLAIRの違いとは｜水が黒く・白く写る理由をTR・TE・TIから理解する</a></h2>
+      <h2><a href="/blog/mri-contrast-basics/">T1強調・T2強調・FLAIRの違い｜覚える規則は「TRがT1、TEがT2」の1つだけ</a></h2>
       <p>T1強調で水が黒く、T2強調で白く写るのはなぜか。スピンエコーの信号の式から「TRがT1、TEがT2」の規則を導き、プロトン密度強調、反転パルスで脳脊髄液だけを消すFLAIR（TI≈ln2×T1）、緩和時間を丸暗記しなくてよい理由まで、一次情報（論文）をもとに整理します。</p>
       <a class="blog-card-more" href="/blog/mri-contrast-basics/">続きを読む →</a>
     </article>

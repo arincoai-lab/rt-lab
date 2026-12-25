@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け | RT-Lab Blog</title>
+<meta name="description" content="造影CTの撮影開始を患者ごとに合わせる方法には、ボーラストラッキング法とテストインジェクション法があります。2つの方式のしくみ、肝ダイナミックCTでの「大動脈のCT値の上昇が100 HUに達してから20〜25秒後」という目安、冠動脈CTで2方式を比べた研究の結果を、画像診断ガイドライン2021と原著論文をもとに現役放射線技師が整理します。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:title" content="ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け">
+<meta property="og:description" content="造影CTの撮影開始を合わせる2つの方式のしくみと使い分けを、画像診断ガイドライン2021と比較研究から整理。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rt-ai-lab.com/blog/contrast-timing-methods/">
+<meta property="og:image" content="https://rt-ai-lab.com/assets/og/contrast-timing-methods.png">
+<meta property="og:image:alt" content="ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け｜RT-Lab Blog">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="RT-Lab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け">
+<meta name="twitter:description" content="造影CTの撮影開始を合わせる2つの方式のしくみと使い分けを、画像診断ガイドライン2021と比較研究から整理。">
+<meta name="twitter:image" content="https://rt-ai-lab.com/assets/og/contrast-timing-methods.png">
+<meta name="twitter:image:alt" content="ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け｜RT-Lab Blog">
+<link rel="canonical" href="https://rt-ai-lab.com/blog/contrast-timing-methods/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け",
+  "description": "造影CTの撮影開始を患者ごとに合わせるボーラストラッキング法とテストインジェクション法のしくみと使い分けを解説。肝ダイナミックCTの後期動脈相の目安（大動脈のCT値の上昇が100 HUに達してから20〜25秒後）と、16列CTの冠動脈CTで2方式を比べた無作為化研究の結果を、画像診断ガイドライン2021と原著論文で整理。",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "author": {
+    "@type": "Person",
+    "name": "RT-Lab運営者",
+    "jobTitle": "診療放射線技師",
+    "url": "https://rt-ai-lab.com/about/",
+    "sameAs": ["https://note.com/ri_ai_lab"]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "RT-Lab",
+    "url": "https://rt-ai-lab.com/"
+  },
+  "mainEntityOfPage": "https://rt-ai-lab.com/blog/contrast-timing-methods/",
+  "image": "https://rt-ai-lab.com/assets/og/contrast-timing-methods.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "RT-Lab", "item": "https://rt-ai-lab.com/" },
+    { "@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://rt-ai-lab.com/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "ボーラストラッキングとテストインジェクションの違い", "item": "https://rt-ai-lab.com/blog/contrast-timing-methods/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ボーラストラッキングとテストインジェクションの違いは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "どちらも造影剤が届く時間の個人差に合わせて撮影開始を決める方法です。ボーラストラッキング法は、本番の造影剤を注入しながら1スライスの撮影で大動脈のCT値を見張り、目標のCT値に達したことをきっかけに撮影を始めます。テストインジェクション法は、先に少量（10〜20 mL）の造影剤を注入して到達時間とピークに達する時間を測り、その結果から本番の撮影タイミングを決めます（画像診断ガイドライン2021年版）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ボーラストラッキングの閾値は何HUにすればよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "全施設に共通の値はありません。画像診断ガイドライン2021年版は、肝臓の多相性造影CTの後期動脈相について、大動脈のCT値の上昇が100 HUに達してから20〜25秒後に撮像を開始するのが一般的としています。同じガイドラインの胆道CTのプロトコル例では、トリガーを大動脈で150HUとしています。閾値と遅延時間は装置と施設のプロトコルに従ってください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "テストインジェクションで使う造影剤の量はどのくらいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "画像診断ガイドライン2021年版は、冠動脈CTAのテストインジェクション法を、少量の造影剤（10〜20 mL）をボーラス注入して到達時間とピーク時間を測る方法として説明しています。なお、この量は本番の造影剤とは別に加わります（ガイドラインの記載ではなく、方式のしくみからの整理です）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どちらの方式を選べばよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "検査の目的と施設の方針で決まります。肝臓の多相性造影CTについて、ガイドラインは到達時間の個人差を調節するためにボーラストラッキング法を推奨しています。16列CTの冠動脈CTで2方式を無作為に比べた研究（38例）では、ボーラストラッキングのほうが均一な造影が得られたと結論していますが、古い装置での小規模な研究です。造影剤の追加を避けたいか、到達とピークの時間を事前に知りたいか、といった観点で施設のプロトコルを確認してください。"
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/site.css">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="blog-header">
+  <div class="blog-header-inner">
+    <a class="blog-brand" href="/">RT-Lab</a>
+    <nav class="blog-subnav">
+      <a href="/#tools">ツール一覧</a>
+      <a href="/blog/">ブログ</a>
+      <a href="/about/">サイトについて</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="blog-main">
+  <article class="blog-article">
+    <div class="blog-article-meta">
+      <span>公開: 2026-12-08</span>
+      <span>カテゴリ: 造影検査</span>
+    </div>
+    <h1>ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け</h1>
+    <p class="blog-lead">
+      造影剤が目的の血管に届くまでの時間は、患者ごとに違います。注入開始から決まった秒数で撮る方法だと、心臓の働きが弱い患者では撮影が早すぎることがあります。そのずれを患者ごとに埋めるのが<strong>ボーラストラッキング法</strong>と<strong>テストインジェクション法</strong>です。この記事では、2つの方式がそれぞれ何を測っているのかを確認したうえで、肝臓と冠動脈の例から使い分けの考え方を整理します。
+    </p>
+
+    <nav class="blog-toc">
+      <div class="blog-toc-title">目次</div>
+      <ol>
+        <li><a href="#basics">基本の整理（30秒版）</a></li>
+        <li><a href="#why">撮影開始を固定するとずれる理由</a></li>
+        <li><a href="#tracking">ボーラストラッキング法：本番の造影剤を見張る</a></li>
+        <li><a href="#test">テストインジェクション法：少量で先に測る</a></li>
+        <li><a href="#evidence">冠動脈CTで2方式を比べた研究</a></li>
+        <li><a href="#choice">使い分けの考え方</a></li>
+        <li><a href="#tool">ツールで到達とピークの動きを見る</a></li>
+        <li><a href="#summary">まとめ</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="basics">基本の整理（30秒版）</h2>
+    <p>
+      画像診断ガイドライン2021年版（日本医学放射線学会）は、撮影開始のタイミングを計る方法としてボーラストラッキング法とテストインジェクション法の2つを挙げています（心血管領域・心臓CTの項）。違いをまとめると次のとおりです。
+    </p>
+    <div class="blog-table-wrap">
+      <table>
+        <thead>
+          <tr><th></th><th>ボーラストラッキング法</th><th>テストインジェクション法</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>何を見るか</td><td>本番の造影剤が大動脈に届く様子</td><td>少量の造影剤（10〜20 mL）が届く様子</td></tr>
+          <tr><td>測るもの</td><td>目標のCT値に達した時点</td><td>到達時間とピークに達する時間</td></tr>
+          <tr><td>撮影開始の決め方</td><td>目標のCT値に達したことをトリガーに開始</td><td>測った時間から本番のタイミングを決める</td></tr>
+          <tr><td>造影剤の上乗せ</td><td>なし（本番の造影剤を見張るため）</td><td>テスト分の10〜20 mL</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="blog-note">
+      ※ 10〜20 mLは、ガイドラインの冠動脈CTA（心血管領域）の記載です。「造影剤の上乗せ」の行は、2つの方式のしくみから導いた整理です。
+    </p>
+
+    <a class="blog-cta" href="/contrast-simulator/">
+      <span class="blog-cta-label">関連ツール</span>
+      <div class="blog-cta-title">造影CTシミュレータ（時間濃度曲線）</div>
+      <div class="blog-cta-desc">体重・心拍出量・注入プロトコルから、大動脈や肝臓の時間濃度曲線（TDC）を計算して表示します。条件を変えると到達やピークの時間がどう動くかを比べられます。ブラウザ完結・無料。</div>
+    </a>
+
+    <h2 id="why">撮影開始を固定するとずれる理由</h2>
+    <p>
+      肝臓の多相性造影CTを例にします。ガイドラインは、多相性造影CTでは造影剤の注入時間が30秒前後になるように注入速度を決め、後期動脈相は<strong>造影剤注入時間＋5〜10秒</strong>で撮像を開始するとしています。30秒で注入した場合は、静注開始から35〜40秒で撮像を始める計算です。門脈相は注入開始後70秒前後、平衡相は180秒前後です。
+    </p>
+    <p>
+      ただしガイドラインは、このように撮像タイミングを固定した方法では、腹部動脈への造影剤の到達時間の個人差によって撮像タイミングが不適当になることがあると注意しています。特に<strong>心疾患で腹部への造影剤の到達が遅い患者</strong>では撮影が早すぎて、肝動脈からの造影剤が肝腫瘍に十分届いていない時点の画像になってしまいます。
+    </p>
+    <p>
+      注入の条件も撮影タイミングに影響します。ガイドラインは、体重ごとに造影剤の注入時間が違うと最適な撮像タイミングも違ってくるため、注入速度ではなく<strong>注入時間を一定にする方が、撮像タイミングを一定にできるので合理的</strong>だとしています。注入の条件をそろえても、循環の個人差は残ります。そこを患者ごとに測って合わせるのが、ボーラストラッキング法とテストインジェクション法です。
+    </p>
+
+    <h2 id="tracking">ボーラストラッキング法：本番の造影剤を見張る</h2>
+    <p>
+      ガイドラインの説明では、ボーラストラッキング法は、本スキャンの前に<strong>1スライスのダイナミックスキャン</strong>を行い、血管（大動脈）内のCT値をリアルタイムにモニターして、<strong>目標のCT値に到達した時点をトリガー</strong>としてスキャンを開始する方法です。
+    </p>
+    <p>
+      肝臓の多相性造影CTでは、ガイドラインは到達時間の個人差を調節するためにボーラストラッキング法の使用を推奨し、次の目安を示しています。
+    </p>
+    <ul>
+      <li>造影剤の静注開始後に腹部のモニタリング撮像を行い、腹部大動脈への到達を確認してから肝臓の撮像を始める</li>
+      <li><strong>大動脈のCT値の上昇が100 HUに達してから20〜25秒後</strong>に後期動脈相の撮像を開始するのが一般的</li>
+    </ul>
+    <p>
+      ここで「100 HU」は、本文ではCT値そのものではなく<strong>上昇分</strong>（「CT 値の上昇が 100 HU」）として書かれている点に注意が要ります（同じ項の図2の注記は「大動脈が100HUに達してから」と短く書かれています）。同じ章の膵腫瘍のプロトコル例（表5）でも、早期動脈相は「下行大動脈で CT 値上昇＋100 HU」（ボーラストラッキング使用）と上昇分で書かれています。一方、胆道CTのプロトコル例（64列CT、表2）では「trigger は大動脈で 150HU（早期動脈相），動脈優位相は 20 秒後」とされています。閾値の数字も書き方も記載箇所によって違うので、自施設の設定が「上昇分」なのか「CT値そのもの」なのか、トリガーから撮影開始まで何秒あけるのかを、プロトコルで確かめておく必要があります。
+    </p>
+    <p class="blog-note">
+      ※ この記事で目安として挙げる閾値と遅延時間は、上の肝臓・膵臓・胆道の例だけです。ガイドラインにはほかにも部位ごとの例があり、部位や装置が変われば値も変わります。自施設のプロトコルで確かめてください。
+    </p>
+
+    <h2 id="test">テストインジェクション法：少量で先に測る</h2>
+    <p>
+      テストインジェクション法は、ガイドラインの説明では、<strong>少量の造影剤（10〜20 mL）をボーラス注入</strong>し、1スライスのダイナミックスキャンから<strong>造影剤の到達時間とピークに達する時間</strong>を計測して、本スキャンのタイミングを決定する方法です（冠動脈CTAの項）。肝臓の項でも、少量の造影剤のテスト注入と腹部の連続撮像を行う試験注入法で、同じように腹部大動脈への到達時間を計測できるとしています。
+    </p>
+    <p>
+      ボーラストラッキング法との大きな違いは、本番の前に<strong>時間濃度曲線の形（いつ届き、いつピークになるか）</strong>が分かることです。その代わり、本番とは別にテスト分の造影剤を使います。
+    </p>
+    <p>
+      測った時間から本番の撮影開始をどう決めるか（ピークの時間をそのまま使うのか、何秒か足すのか）は、ガイドラインには書かれていません。本番の注入はテストより長く続くので、曲線の形もテストとは同じになりません（下の<a href="#tool">ツールの節</a>）。換算のしかたは施設のプロトコルに従ってください。
+    </p>
+
+    <h2 id="evidence">冠動脈CTで2方式を比べた研究</h2>
+    <p>
+      2方式を直接比べた研究として、Cademartiri らの報告（Radiology, 2004）があります。16列CTの冠動脈CT（検出器12列・コリメーション0.75 mm・回転時間420 ms）で、38例を無作為に2群に分けています。
+    </p>
+    <ul>
+      <li><strong>テスト群</strong>：20 mLのテストボーラス＋本注入100 mL。テストボーラスのピークを撮影の遅延時間に使用</li>
+      <li><strong>トラッキング群</strong>：本注入100 mL。上行大動脈で+100 HUの閾値をトリガーにし、患者への指示のために4秒の遅延を追加</li>
+    </ul>
+    <p>
+      抄録の結果は次のとおりです。
+    </p>
+    <div class="blog-table-wrap">
+      <table>
+        <thead>
+          <tr><th>項目</th><th>テスト群</th><th>トラッキング群</th><th>差</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>平均スキャン遅延</td><td colspan="2">トラッキング群のほうが6秒長い</td><td>有意</td></tr>
+          <tr><td>上行大動脈の平均CT値</td><td>306.6 HU</td><td>328.2 HU</td><td>有意差なし</td></tr>
+          <tr><td>肺動脈幹の平均CT値</td><td>354.7 HU</td><td>305.3 HU</td><td>有意</td></tr>
+          <tr><td>上行大動脈のCT値の勾配（体軸方向）</td><td>5.8</td><td>−0.8</td><td>有意</td></tr>
+          <tr><td>左主幹部・左前下行枝・左回旋枝のCT値</td><td colspan="2">トラッキング群のほうが高い</td><td>有意</td></tr>
+          <tr><td>右冠動脈のCT値</td><td colspan="2">差なし</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      著者らは、<strong>ボーラストラッキングのほうがテストボーラス法より均一な造影が得られる</strong>と結論しています。勾配は撮影範囲に沿ったCT値の変化を表す指標で、トラッキング群の上行大動脈ではほぼ0（−0.8）でした。一方、肺動脈幹ではトラッキング群の勾配のほうが大きく（テスト群−1.0、トラッキング群−13.3、有意）、すべての血管でトラッキング群が均一だったわけではありません。
+    </p>
+    <p class="blog-note">
+      ※ 2004年の16列CT・38例の研究で、テスト群はテストのピークをそのまま遅延時間に使っています。撮影時間がずっと短い現在の装置や、テストの結果を補正して使うプロトコルにそのまま当てはめることはできません。
+    </p>
+
+    <h2 id="choice">使い分けの考え方</h2>
+    <p>
+      どちらが正解かは検査の目的と施設の方針で決まります。ここまでの一次情報から言えることを、判断の軸として並べます。
+    </p>
+    <div class="blog-table-wrap">
+      <table>
+        <thead>
+          <tr><th>判断の軸</th><th>ボーラストラッキング法</th><th>テストインジェクション法</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>造影剤の総量を増やしたくない</td><td>上乗せなし</td><td>テスト分（10〜20 mL）が加わる</td></tr>
+          <tr><td>到達とピークの時間を本番前に知りたい</td><td>分かるのは目標のCT値に達した時点まで</td><td>到達時間とピーク時間が分かる</td></tr>
+          <tr><td>肝臓の多相性造影CT</td><td>ガイドラインが推奨（100 HU上昇から20〜25秒後が一般的）</td><td>到達時間は同じように測れる（ガイドライン）</td></tr>
+          <tr><td>冠動脈CTの造影の均一さ</td><td>16列CTの比較研究でより均一</td><td>同研究ではテストのピークを遅延に使用</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      共通して言えるのは、どちらも「造影剤が届く時間の個人差」を測るための方法だということです。注入開始からの固定秒数では、心疾患などで到達が遅い患者を取りこぼすおそれがあります。どちらの方式を使っていても、閾値・遅延時間・テストの換算のしかたが自施設のプロトコルでどう決められているかを把握しておくと、撮影がうまくいかなかったときに原因を追いやすくなります。
+    </p>
+
+    <h2 id="tool">ツールで到達とピークの動きを見る</h2>
+    <p>
+      <a href="/contrast-simulator/">造影CTシミュレータ</a>では、体重・心拍出量・注入プロトコルを入れると、大動脈などの時間濃度曲線（TDC）を計算して表示できます。次の2つを試すと、この記事の話がつかみやすくなります。
+    </p>
+    <ul>
+      <li><strong>心拍出量を「低心拍出（心不全等）」に切り替える</strong>：大動脈のピークが後ろへずれます。固定秒数で撮ると早すぎることがある、というガイドラインの注意と同じ向きの変化です</li>
+      <li><strong>同じ注入速度で造影剤の量を変える</strong>：量を減らすと、大動脈に届き始める時間はほぼ変わらないまま、ピークが前へ移ります。テストの少量注入と本番の注入でピークの時間が一致しない理由が見えます</li>
+    </ul>
+    <p class="blog-note">
+      ※ ツールはBaeらの薬物動態モデルを簡略化した教育用の計算モデルで、実際の患者の値とは差があります。ここで扱っているのは変化の向きだけで、ツールの秒数を撮影条件に使うことはできません。
+    </p>
+
+    <h2 id="summary">まとめ</h2>
+    <ul>
+      <li>造影剤が届く時間は患者ごとに違い、固定秒数で撮ると<strong>心疾患などで到達が遅い患者では早すぎる</strong>ことがある（ガイドライン）</li>
+      <li><strong>ボーラストラッキング法</strong>：1スライスの撮影で大動脈のCT値を見張り、目標のCT値に達したことをトリガーに撮影を始める</li>
+      <li><strong>テストインジェクション法</strong>：少量（10〜20 mL）を先に注入して到達時間とピーク時間を測り、本番のタイミングを決める</li>
+      <li>肝臓の多相性造影CTでは、ガイドラインはボーラストラッキングを推奨。<strong>大動脈のCT値の上昇が100 HUに達してから20〜25秒後</strong>が一般的</li>
+      <li>16列CTの冠動脈CTで比べた研究（38例）では、ボーラストラッキングのほうが均一な造影だった。ただし古い装置での小規模な研究</li>
+      <li>閾値（上昇分かCT値そのものか）・遅延時間・テストの換算は<strong>施設のプロトコル</strong>で確かめる</li>
+    </ul>
+
+    <a class="blog-cta" href="/contrast-simulator/">
+      <span class="blog-cta-label">関連ツール</span>
+      <div class="blog-cta-title">造影CTシミュレータ（時間濃度曲線）</div>
+      <div class="blog-cta-desc">心拍出量や注入量・注入速度・生食後押しを変えて、大動脈・門脈・肝実質の時間濃度曲線がどう動くかをA/Bで比べられます。</div>
+    </a>
+
+    <h2 id="faq">よくある質問</h2>
+    <h3>Q. ボーラストラッキングとテストインジェクションの違いは何ですか？</h3>
+    <p>
+      どちらも造影剤が届く時間の個人差に合わせて撮影開始を決める方法です。ボーラストラッキング法は、本番の造影剤を注入しながら1スライスの撮影で大動脈のCT値を見張り、目標のCT値に達したことをきっかけに撮影を始めます。テストインジェクション法は、先に少量（10〜20 mL）の造影剤を注入して到達時間とピークに達する時間を測り、その結果から本番の撮影タイミングを決めます（画像診断ガイドライン2021年版）。
+    </p>
+    <h3>Q. ボーラストラッキングの閾値は何HUにすればよいですか？</h3>
+    <p>
+      全施設に共通の値はありません。画像診断ガイドライン2021年版は、肝臓の多相性造影CTの後期動脈相について、大動脈のCT値の上昇が100 HUに達してから20〜25秒後に撮像を開始するのが一般的としています。同じガイドラインの胆道CTのプロトコル例では、トリガーを大動脈で150HUとしています。閾値と遅延時間は装置と施設のプロトコルに従ってください。
+    </p>
+    <h3>Q. テストインジェクションで使う造影剤の量はどのくらいですか？</h3>
+    <p>
+      画像診断ガイドライン2021年版は、冠動脈CTAのテストインジェクション法を、少量の造影剤（10〜20 mL）をボーラス注入して到達時間とピーク時間を測る方法として説明しています。なお、この量は本番の造影剤とは別に加わります（ガイドラインの記載ではなく、方式のしくみからの整理です）。
+    </p>
+    <h3>Q. どちらの方式を選べばよいですか？</h3>
+    <p>
+      検査の目的と施設の方針で決まります。肝臓の多相性造影CTについて、ガイドラインは到達時間の個人差を調節するためにボーラストラッキング法を推奨しています。16列CTの冠動脈CTで2方式を無作為に比べた研究（38例）では、ボーラストラッキングのほうが均一な造影が得られたと結論していますが、古い装置での小規模な研究です。造影剤の追加を避けたいか、到達とピークの時間を事前に知りたいか、といった観点で施設のプロトコルを確認してください。
+    </p>
+
+    <aside class="blog-related" aria-label="関連記事">
+      <div class="blog-related-title">関連記事</div>
+      <ul>
+        <li>
+          <span class="blog-related-tag">造影検査</span><a href="/blog/contrast-dose-guide/">CT造影剤量の決め方｜体重あたりヨード量（mgI/kg）の根拠と検査別の目安</a>
+          <p class="blog-related-desc">体重あたりヨード量で造影剤量を決める理由と、動脈相を決める注入速度（mgI/kg/s）の考え方。</p>
+        </li>
+        <li>
+          <span class="blog-related-tag">心臓CT</span><a href="/blog/coronary-ct-reconstruction-phase/">冠動脈CTの再構成位相の決め方｜拡張中期（R-R 70〜80%）と収縮期（40%前後）を心拍数で使い分ける理由</a>
+          <p class="blog-related-desc">拡張中期と収縮期を心拍数で使い分ける理由を、心臓の静止時間とCTの時間分解能の関係から整理。</p>
+        </li>
+      </ul>
+    </aside>
+
+    <div class="blog-author">
+      <div class="blog-author-icon" aria-hidden="true">👨‍⚕️</div>
+      <div>
+        <div class="blog-author-name">この記事を書いた人</div>
+        <p>現役16年目の診療放射線技師。CT・MRIを中心に臨床業務のかたわら、放射線技師向けの無料Webツール集 <a href="/about/">RT-Lab</a> を個人で企画・開発・運営しています。医療AI・画像診断まわりの記事は <a href="https://note.com/ri_ai_lab" target="_blank" rel="noopener">note</a> でも書いています。</p>
+      </div>
+    </div>
+
+    <div class="blog-disclaimer">
+      本記事は放射線技師・医療従事者向けの教育目的の解説です。記事中の閾値・遅延時間はガイドラインに記載された目安と特定の研究の条件で、すべての装置・部位に当てはまるものではありません。撮影開始の方法と設定は各装置の仕様と施設のプロトコルに従い、造影剤の使用量・検査の適応・画像の解釈は医師の判断で行ってください。本記事の内容は個々の検査・診療上の判断に代わるものではありません。
+    </div>
+
+    <div class="blog-refs">
+      <div class="blog-refs-title">出典・参考文献</div>
+      <ol>
+        <li>日本医学放射線学会 編. 画像診断ガイドライン 2021年版「4 心血管」心血管領域の標準的撮像法 A CT（総論 2 心臓CT検査の前処置，撮像および造影プロトコール）. p.167. <a href="https://www.radiology.jp/content/files/gl2021/gl_2021_04.pdf" target="_blank" rel="noopener">PDF</a></li>
+        <li>日本医学放射線学会 編. 画像診断ガイドライン 2021年版「5 消化器」消化器領域の標準的撮像法（肝臓 CT：p.210–212、胆嚢・胆道 CT 表2：p.219）. <a href="https://www.radiology.jp/content/files/gl2021/gl_2021_05.pdf" target="_blank" rel="noopener">PDF</a></li>
+        <li>Cademartiri F, Nieman K, van der Lugt A, et al. Intravenous contrast material administration at 16-detector row helical CT coronary angiography: test bolus versus bolus-tracking technique. Radiology. 2004;233(3):817-823. doi:10.1148/radiol.2333030668. <a href="https://pubmed.ncbi.nlm.nih.gov/15516601/" target="_blank" rel="noopener">PubMed</a></li>
+        <li>Bae KT. Intravenous contrast medium administration and scan timing at CT: considerations and approaches. Radiology. 2010;256(1):32-61.（造影CTシミュレータのモデルの出典） <a href="https://pubmed.ncbi.nlm.nih.gov/20574084/" target="_blank" rel="noopener">PubMed</a></li>
+      </ol>
+    </div>
+  </article>
+</main>
+
+<footer class="blog-footer">
+  <div class="blog-footer-links">
+    <a href="/">トップ</a>
+    <a href="/blog/">ブログ一覧</a>
+    <a href="/privacy/">プライバシーポリシー</a>
+    <a href="/contact/">お問い合わせ</a>
+  </div>
+  <div>&copy; 2025 RT-Lab</div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

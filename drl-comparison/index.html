@@ -283,6 +283,9 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 
@@ -604,6 +607,7 @@
     <div class="notice-box">
       <div class="notice-title">注意事項・出典</div>
       <p>・本ツールの DRL 値は <strong>Japan DRLs 2025（J-RIME）報告書</strong>の該当節から転記し、全件を原典と照合しています（最終照合 2026-09-09）。</p>
+      <p>・「DRLs 2020・DRLs 2015 との比較」の節の値は、DRLs2025 報告書の経年比較の表から転記し、2020年版の報告書とも照合しています（照合 2026-12-16）。</p>
       <p>・DRL は線量限度ではなく最適化の指標です。<strong>自施設データの中央値</strong>が DRL 値を超えた場合はプロトコールの見直しを検討してください。</p>
       <p>・本ツールは代表的な検査カテゴリを収載しています。<strong>診断透視・治療計画CT・小児心臓CT・小児心臓IVR・SPECT/CT・PET/CT の Hybrid CT、および核医学の全薬剤一覧は未収載</strong>です。これらは原典をご参照ください。</p>
       <p>・歯科の口内法は成人値を収載しています（小児値は原典参照）。パノラマは PKA のみで、線量幅積 DWP は未収載です。</p>
@@ -623,7 +627,40 @@
       <p style="margin-bottom:12px;"><strong>DRLs2025とは：</strong>J-RIME（医療被ばく研究情報ネットワーク）が公表した日本の最新の診断参考レベル（2025年版）です。CT（CTDIvol・DLP）、一般撮影、マンモグラフィ、IVR、核医学、歯科、小児CTなど、モダリティ別・検査部位別に値が設定されています。</p>
       <p style="margin-bottom:12px;"><strong>比較方法：</strong>施設側は、収集した線量データの<strong>中央値</strong>を代表値として、対応するDRL値と比較します。75パーセンタイルは<strong>DRL値そのものを設定するときに全国調査データから用いられた統計量</strong>であり、各施設が自施設データから求める代表値ではありません（DRLs2025では、DRL値は「線量調査などで得られた DRL 量の分布（75 パーセンタイルなど）を参考にして」定められる、とされています。CTの章では「原則として、2024 年の調査結果の 75 パーセンタイル値を有効数字 2 桁で丸めた値を DRL として設定する方針とした」と記載されています）。自施設の中央値がDRLを超えている場合は、画質を確保しつつ撮影条件（プロトコール）の見直しを検討します。</p>
       <p style="font-size:0.85rem; opacity:0.8;">※ 本ツールはCSVデータをすべてブラウザ内で処理し、外部送信しません。出典：J-RIME 日本の診断参考レベル（2025年版）。</p>
+      <p style="margin-top:12px; font-size:0.9rem;">📖 より詳しい解説：<a href="/blog/drl-facility-comparison/">自施設の線量代表値の出し方｜DRLと比べるのは中央値、超えたときの見直し手順</a>（RT-Lab Blog）</p>
       <p style="margin-top:12px; font-size:0.9rem;">📖 より詳しい解説：<a href="/blog/ssde-guide/">実効径と水等価径の違いとは｜SSDEの使い分けと線量管理の実務</a>（RT-Lab Blog）</p>
+    </div>
+  </div>
+
+  <!-- SEO: DRLs 2020・2015 との比較（成人CT）。値は DRLs2025 報告書の経年比較表から転記 -->
+  <div class="card">
+    <h2 class="card-title">DRLs 2020・DRLs 2015 との比較｜成人CTの DRL 値の変化</h2>
+    <div style="line-height:1.8;">
+      <p style="margin-bottom:12px;">DRLs2025 の報告書には、成人CTについて <strong>DRLs 2015・DRLs 2020 との経年的な比較</strong>の表が載っています。下の表はその表から転記したものです。DRLs 2020 の値は、2020年版の報告書の値とも一致することを確認しています。自施設の線量と比べるときは、最新の <strong>DRLs 2025</strong> の値を使ってください。</p>
+      <div class="table-wrap">
+        <table class="result-table">
+          <caption>成人CTの DRL 値：DRLs 2015・2020・2025 の比較（—は値の設定なし）</caption>
+          <colgroup><col><col span="3"><col span="3"></colgroup>
+          <thead>
+            <tr><th scope="col" rowspan="2">プロトコール</th><th scope="colgroup" colspan="3">CTDIvol [mGy]</th><th scope="colgroup" colspan="3">DLP [mGy·cm]</th></tr>
+            <tr><th scope="col">2015</th><th scope="col">2020</th><th scope="col">2025</th><th scope="col">2015</th><th scope="col">2020</th><th scope="col">2025</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">頭部単純ルーチン</th><td>85</td><td>77</td><td>67</td><td>1350</td><td>1350</td><td>1260</td></tr>
+            <tr><th scope="row">胸部1相</th><td>15</td><td>13</td><td>11</td><td>550</td><td>510</td><td>430</td></tr>
+            <tr><th scope="row">胸部～骨盤1相</th><td>18</td><td>16</td><td>13</td><td>1300</td><td>1200</td><td>940</td></tr>
+            <tr><th scope="row">上腹部～骨盤1相</th><td>20</td><td>18</td><td>14</td><td>1000</td><td>880</td><td>720</td></tr>
+            <tr><th scope="row">肝臓ダイナミック</th><td>15</td><td>17</td><td>13</td><td>1800</td><td>2100</td><td>1630</td></tr>
+            <tr><th scope="row">冠動脈</th><td>90</td><td>66</td><td>57</td><td>1400</td><td>1300</td><td>940</td></tr>
+            <tr><th scope="row">急性肺血栓塞栓症&amp;深部静脈血栓症</th><td>—</td><td>14</td><td>12</td><td>—</td><td>2600</td><td>2300</td></tr>
+            <tr><th scope="row">外傷全身CT</th><td>—</td><td>—</td><td>—</td><td>—</td><td>5800</td><td>5290</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.85rem; opacity:0.8; margin-top:8px;">※ 版によって条件が違う項目があり、値の差がそのまま線量の変化とは限りません。標準体格は DRLs 2015 が体重 50～60 kg、DRLs 2020 以降は 50～70 kg です。冠動脈の DLP は DRLs 2020 では検査全体、DRLs 2025 では CTA 本スキャンの値です。外傷全身CTは、DRLs 2020 が4種類のプロトコールを合算した値、DRLs 2025 は一括で集めた値で、報告書は「参考値の範囲に留まる」としています。</p>
+      <p style="margin:12px 0;">報告書は、DRLs 2020 と比べて DRLs 2025 では<strong>すべてのプロトコールで DRL 値が低下した</strong>としています。その理由としては、次の複合的な要素が考えられるとしています：検出器の X 線利用効率の向上、管電流自動変調機構の普及、逐次近似応用画像再構成法の普及、DRL の意義や重要性の認識と認知度の向上、報告書のいう「2020 年 4 月に施行された医療被ばくの適正管理に関する医療法改定」、画像診断管理加算（現行の画像診断管理加算4）の施設基準に適切な被ばく線量管理が採用されたこと。</p>
+      <p style="font-size:0.85rem; opacity:0.8;">※ 冠動脈のプロスペクティブ撮影と単純（カルシウムスコア撮影）は、DRLs 2015・2020 には値がありません（原典の表では n/a）。DRLs 2025 の値は上の表を参照してください。小児CT・一般撮影など他のモダリティの過去の版との比較は原典をご参照ください。一般撮影の「入射表面空気カーマ」は、DRLs 2020 の「入射表面線量」と同義です（原典の一般撮影の表の注1）。</p>
+      <p style="font-size:0.85rem; opacity:0.8;">出典：J-RIME「日本の診断参考レベル（2025年版）」CT の章の「DRLs 2015、2020、2025 の比較」の表（<a href="https://j-rime.qst.go.jp/report/JapanDRLs2025_ja.pdf" target="_blank" rel="noopener">報告書PDF</a>）。照合：J-RIME「日本の診断参考レベル（2020年版）」（<a href="https://j-rime.qst.go.jp/report/JapanDRL2020_jp.pdf" target="_blank" rel="noopener">報告書PDF</a>）。</p>
     </div>
   </div>
 
@@ -646,6 +683,7 @@
     <ul class="rt-related-list">
       <li><a href="/ct-dose-estimator/">SSDE計算ツール</a><span class="rt-related-desc">SSDE・実効線量・Japan DRLs 2025との比較</span></li>
       <li><a href="/exposure-reference/">一般撮影条件参照</a><span class="rt-related-desc">部位別のkVp・mAs・グリッドの早見表と補正計算</span></li>
+      <li><a href="/scatter-simulator/">散乱線シミュレータ</a><span class="rt-related-desc">撮影室・CT室・血管撮影室の散乱線の届き方を線量の地図で学ぶ（教育用）</span></li>
     </ul>
   </nav>
   <!-- RELATED:END -->
