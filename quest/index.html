@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>診断クエスト｜鑑定士の仕事を体験する | RT-Lab</title>
+<meta name="description" content="YouTube「診断クエスト」を見た方へ。鑑定士（診療放射線技師）の仕事を、ブラウザで体験できるゲームとシミュレータを3つ集めました。">
+<!-- 動画の説明欄から来る人のためのページ。検索とサイト内からは案内しない（scripts/test-onpage.js の UNLISTED が検査する） -->
+<meta name="robots" content="noindex">
+<meta property="og:title" content="診断クエスト｜鑑定士の仕事を体験する">
+<meta property="og:description" content="鑑定士（診療放射線技師）の仕事を、ブラウザで体験できるゲームとシミュレータ。無料・登録なし。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rt-ai-lab.com/quest/">
+<meta property="og:image" content="https://rt-ai-lab.com/assets/og/quest.jpg">
+<meta property="og:image:alt" content="診断クエストの4人の登場人物が城門の前に並ぶ絵">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="RT-Lab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="診断クエスト｜鑑定士の仕事を体験する">
+<meta name="twitter:description" content="鑑定士（診療放射線技師）の仕事を、ブラウザで体験できるゲームとシミュレータ。無料・登録なし。">
+<meta name="twitter:image" content="https://rt-ai-lab.com/assets/og/quest.jpg">
+<link rel="canonical" href="https://rt-ai-lab.com/quest/">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --main: #1a5f9e;
+  --night: #16243a;
+  --bg: #f5f7fb;
+  --text: #243447;
+  --muted: #55657a;
+  --line: #dbe4ee;
+}
+body {
+  font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.8;
+}
+.hero { background: var(--night); color: #fff; }
+.hero-inner { max-width: 1040px; margin: 0 auto; }
+.hero img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 440px; object-fit: cover; object-position: center 22%; }
+.hero-text { padding: 1.3rem 1.25rem 1.6rem; }
+.hero-from { font-size: 0.9rem; color: #b9cbe2; }
+.hero h1 { font-size: 1.7rem; line-height: 1.4; margin: 0.15rem 0 0.5rem; text-wrap: balance; }
+.hero p.lead { color: #dde7f3; font-size: 1rem; max-width: 40em; }
+.main { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; }
+.cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.1rem; }
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+.card:hover { border-color: var(--main); }
+.card:focus-visible, .links a:focus-visible { outline: 3px solid #f0a83a; outline-offset: 2px; }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+.card-body { display: flex; flex-direction: column; flex: 1; padding: 1rem 1.1rem 1.15rem; }
+.card-eye { font-size: 0.85rem; color: var(--main); font-weight: 700; }
+.card h2 { font-size: 1.12rem; line-height: 1.5; margin: 0.1rem 0 0.4rem; }
+.card p { font-size: 0.93rem; color: var(--muted); }
+.card .go { margin-top: auto; padding-top: 0.8rem; color: var(--main); font-weight: 700; font-size: 0.98rem; }
+.note { margin-top: 1.6rem; padding: 1rem 1.15rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-size: 0.92rem; }
+.links { margin-top: 1.3rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+.links a { color: var(--main); font-weight: 600; padding: 0.35rem 0; }
+@media (min-width: 720px) {
+  .hero h1 { font-size: 2.1rem; }
+}
+</style>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <img src="/quest/party.jpg" width="1280" height="720" alt="城門の前に立つ、勇者ヴァル、守護僧ミナ、錬金術師ルル、鑑定士レイ">
+    <div class="hero-text">
+      <p class="hero-from">「診断クエスト」を見てくれたあなたへ</p>
+      <h1>次は、あなたが鑑定士。</h1>
+      <p class="lead">鑑定士レイの仕事は、実在します。病院でX線やCT、MRIを扱う「診療放射線技師」です。その仕事を、スマホでもパソコンでも体験できます。無料、登録なし。</p>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <ul class="cards">
+    <li>
+      <a class="card" href="/chest-xray-master/">
+        <img src="/quest/xray.jpg" width="640" height="360" alt="胸部X線写真の匠の画面。患者さんの後ろ姿と胸のX線写真">
+        <div class="card-body">
+          <span class="card-eye">影見の眼＝X線</span>
+          <h2>息を吸って止めてください！胸部X線写真の匠</h2>
+          <p>患者さんの立ち位置を合わせて、息を止めた瞬間に撮影。できばえを100点満点で採点します。</p>
+          <span class="go">撮影してみる →</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="/mri-simulator/">
+        <img src="/quest/mri.jpg" width="640" height="360" alt="同じ脳の模式図を、2通りの撮り方で並べた画像。白黒の出方が違う">
+        <div class="card-body">
+          <span class="card-eye">共鳴の眼＝MRI</span>
+          <h2>MRIシミュレータ</h2>
+          <p>同じ脳でも、撮り方で白と黒が入れ替わります。まずは「T1WI」と「T2WI」のボタンを押し比べてみてください。</p>
+          <span class="go">見え方を変えてみる →</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="/rad-dept-sim/">
+        <img src="/quest/day.jpg" width="640" height="360" alt="放射線科の多忙な一日の結果画面。74点、評価A">
+        <div class="card-body">
+          <span class="card-eye">検査室の采配</span>
+          <h2>放射線科の多忙な一日</h2>
+          <p>次々に来る患者さんをX線・CT・MRIの部屋へ案内するゲーム。救急の電話に備えながら、待ち時間を短くできるか。</p>
+          <span class="go">一日を始める →</span>
+        </div>
+      </a>
+    </li>
+  </ul>
+
+  <p class="note">どれも体験のためのゲーム・教材です。病気の診断や、体調の相談には使えません。気になる症状があるときは医療機関へ、急な激しい症状のときは119番へ。</p>
+
+  <nav class="links" aria-label="関連リンク">
+    <a href="https://www.youtube.com/@shindan-quest">診断クエストのチャンネルへ戻る</a>
+    <a href="/about/">このサイトについて</a>
+  </nav>
+</main>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

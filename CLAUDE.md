@@ -71,6 +71,8 @@
 - その旅、何マイクロシーベルト？（海外旅行の機内で受ける宇宙線を世界地図で測るシミュレーション）— `flight-dose/index.html`（計算は `flight-core.js`、線量率の格子 `doserate-2025.json` は JAEA の PARMA 4.19 で作る＝手順は `scripts/flight-dose/README.md`、JISCARD・環境省との照合表は `scripts/flight-dose-provenance.json`、テストは `scripts/test-flight-dose.js`、共有用画像は `scripts/og-flight-dose.html`）。`#games` と `NON_TOOL`。JISCARD の出力はサイト規程で転載不可なので照合にだけ使う。PARMA を使った成果の公開時は JAEA（nsed-expacs@jaea.go.jp）への報告が要る（Hiroki が送る）
 - 放射線科の多忙な一日 〜放射線科運営シミュレータ〜（外来・入院・救急の患者さんを部屋へ振り分ける采配ゲーム）— `rad-dept-sim/index.html`（ルール・キャラ・採点は `rad-core.js`、テストは `scripts/test-rad-dept-sim.js`＝来た順は B 未満・上手な采配は A 以上を守る、共有用画像は `scripts/og-rad-dept-sim.html`）。検査時間などはゲーム用の目安（Hiroki の現場の目安に差し替え予定）。`#games` と `NON_TOOL`
 
+- 診断クエスト（YouTube）の視聴者向け入口 — `quest/index.html`。動画の説明欄からだけ入る**限定ページ**で、訪問数を動画経由の数として読む。noindex とし、sitemap・トップ・ほかのページからリンクしない（`test-onpage.js` の `UNLISTED` が検査）。送り先は一般の人が遊べる体験だけにし、`egfr-checker` と `contrast-quick` には送らない
+
 ---
 
 ## 既知の課題
