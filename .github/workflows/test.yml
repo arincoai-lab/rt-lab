@@ -48,6 +48,10 @@ jobs:
       - name: CT dose estimator SSDE factor checks
         run: node scripts/test-ct-dose.js
 
+      # MRI 日常点検ツール（NEMA MS 1・MS 3・ACR 手引きの照合表との一致・答えの分かっている画像・DICOM の読み取り）
+      - name: MRI daily QA checks
+        run: node scripts/test-mri-qa.js
+
       # 胸部X線写真の匠の採点（EUR 16260 との照合表・満点に届く・1項目だけ崩すとその項目だけ減点）
       - name: Chest X-ray game scoring checks
         run: node scripts/test-chest-xray.js

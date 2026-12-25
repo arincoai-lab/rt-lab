@@ -714,6 +714,16 @@ body {
   <div class="tools">
 
     <div class="tool-card">
+      <div class="tool-icon">🧰</div>
+      <h3 class="tool-name">MRI日常点検ツール</h3>
+      <p class="tool-desc">ファントムを同じ条件で2回撮ったDICOM画像から、SNR・均一性・ゴースト比を計算。ROIは自動配置、結果はCSVで保存。NEMA MS 1・MS 3 と ACR の手引きの計算手順に基づきます。画像は外部に送信しません。</p>
+      <div class="tool-footer">
+        <span class="badge badge-live">✅ 公開中</span>
+        <a href="/mri-qa/" class="tool-link">使ってみる →</a>
+      </div>
+    </div>
+
+    <div class="tool-card">
       <div class="tool-icon">🩺</div>
       <h3 class="tool-name">造影検査 腎機能チェッカー（eGFR）</h3>
       <p class="tool-desc">血清クレアチニン・年齢・性別からeGFR（日本人向け推算式）を即計算しCKD区分を判定。造影CT（ヨード・PC-AKI/メトホルミン）とMRI（ガドリニウム・NSF）のガイドライン閾値の目安を参照。Gd投与量計算つき。保存なし・外部送信なし。</p>
@@ -969,6 +979,10 @@ body {
 <section class="section">
   <h2 class="section-title">更新情報</h2>
   <ul class="news-list">
+    <li class="news-item">
+      <span class="news-date">2026.12.25</span>
+      <span><a href="/mri-qa/">MRI日常点検ツール</a>を公開しました。ファントムのDICOM画像から、SNR・均一性・ゴースト比をブラウザだけで計算します。</span>
+    </li>
     <li class="news-item">
       <span class="news-date">2026.12.24</span>
       <span><a href="/blog/">ブログ</a>「<a href="/blog/mri-fat-suppression/">MRIの脂肪抑制法の使い分け｜STIR・CHESS・Dixonの違いと、造影後にSTIRを使わない理由</a>」公開</span>

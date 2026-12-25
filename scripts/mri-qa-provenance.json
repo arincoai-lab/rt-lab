@@ -1,5 +1,5 @@
 {
-  "purpose": "MRI 日常点検ツール（mri-qa/・未実装）の式・ROI の決まり・許容値を、規格の原文と突き合わせた記録。実装とテストはこの表だけを根拠にする。",
+  "purpose": "MRI 日常点検ツール（mri-qa/）の式・ROI の決まり・許容値を、規格の原文と突き合わせた記録。実装とテストはこの表だけを根拠にする。",
   "collated_on": "2026-11-15",
   "collated_by": "Claude（pdftotext -layout で抽出した本文を目で読んで照合）。2026-11-15 に独立レビュー済み（review を参照）",
   "note": "excerpt は場所を特定するための短い抜粋。全文は sources の URL から取り直して確認する。source_line は pdftotext -layout の出力の行番号。",
