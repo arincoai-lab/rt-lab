@@ -37,6 +37,7 @@ const TOOLS = {
   'brain-diff': { name: '脳画像差分ツール', desc: '脳CT/MRIの2シリーズを位置合わせして差分を可視化' },
   'subtraction-demo': { name: 'Subtractionツール デモ', desc: '位置合わせ後の差分オーバーレイの出力例（研究公開）' },
   'mri-simulator': { name: 'MRIシミュレータ', desc: 'TE・TR・TIを動かして画像コントラストの変化を学べる教育用シミュレータ' },
+  'mri-qa': { name: 'MRI日常点検ツール', desc: 'ファントムのDICOM画像からSNR・均一性・ゴースト比を計算' },
   'cardiac-phase-optimizer': { name: '心臓CT 最適位相決定ツール', desc: '心拍数・装置から最適な再構成位相を算出' },
   'contrast-quick': { name: '造影剤クイック計算', desc: '体重法・体表面積法で造影剤量・注入速度を計算' },
   'contrast-simulator': { name: '造影CTシミュレータ', desc: '時間濃度曲線（TDC）の動きを計算モデルで学ぶ' },
@@ -55,9 +56,10 @@ const RELATED = {
   'cnr-calculator': ['mtf-calculator', 'nps-calculator', 'task-based-iq'],
   'task-based-iq': ['mtf-calculator', 'nps-calculator', 'cnr-calculator'],
   // 差分・MRI
-  'brain-diff': ['subtraction-demo', 'mri-simulator'],
+  'brain-diff': ['subtraction-demo', 'mri-simulator', 'mri-qa'],
   'subtraction-demo': ['brain-diff', 'mri-simulator'],
-  'mri-simulator': ['brain-diff', 'egfr-checker'],
+  'mri-simulator': ['mri-qa', 'brain-diff', 'egfr-checker'],
+  'mri-qa': ['mri-simulator', 'cnr-calculator', 'nps-calculator'],
   // 造影剤
   'contrast-quick': ['contrast-simulator', 'egfr-checker'],
   'contrast-simulator': ['contrast-quick', 'egfr-checker', 'cardiac-phase-optimizer'],

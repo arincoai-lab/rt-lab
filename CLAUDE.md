@@ -59,10 +59,10 @@
 | 一般撮影条件参照ツール | ✅ 公開中 | `exposure-reference/index.html` |
 | MRIシミュレータ（教育用） | ✅ 公開中 | `mri-simulator/index.html` |
 | 散乱線シミュレータ（教育用） | ✅ 公開中 | `scatter-simulator/index.html`（計算は `scatter-core.js`、係数の照合表は `scripts/scatter-provenance.json`） |
+| MRI日常点検ツール（SNR・均一性・ゴースト） | ✅ 公開中 | `mri-qa/index.html`（計算は `mri-qa-core.js`、DICOM の読み取りは `mri-dicom.js`、原典の照合表は `scripts/mri-qa-provenance.json`、テストは `scripts/test-mri-qa.js`。JIS Z 4952 は未入手のため触れない。規格に「適合」と書かず、ACR の許容値を結果に並べない） |
 | 造影検査 腎機能チェッカー（eGFR/CT・MRI） | ✅ 公開中 | `egfr-checker/index.html` |
 | Task-based IQ評価ツール | 🔬 研究公開 | `task-based-iq/index.html` |
 | Subtractionツール（脳CT/MRI差分）デモ | 🔬 研究公開 | `subtraction-demo/index.html`（サンプルは `samples/`） |
-| MRI QA/QC自動計測ツール | 📋 計画中 | 未作成 |
 | 各モダリティ 計測・QAQCツール | 📋 計画中 | 未作成 |
 | CT臓器線量推定ツール | 📋 計画中 | 未作成 |
 
