@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>一般撮影条件参照｜部位別kVp・mAs・グリッド早見表＋補正計算 | RT-Lab</title>
-  <meta name="description" content="一般撮影（単純X線）の部位別・撮影方向別の標準的な撮影条件（kVp・mAs・SID・グリッド・焦点）を早見表で確認。代表値プリセットを自施設の値に編集してブラウザ内に保存可能。kVp15%ルール・グリッド変換係数の補正計算も搭載。新人教育・条件見直しに。無料・データ外部送信なし。">
+  <meta name="description" content="一般撮影（単純X線）の部位別・撮影方向別の標準的な撮影条件（kVp・mAs・SID・グリッド・焦点）を早見表で確認。代表値プリセットを自施設の値に編集してブラウザ内に保存可能。mAs値の計算（mA×秒）、撮影距離の変更・kVp15%ルール・グリッド変換係数によるmAs補正もできます。新人教育・条件見直しに。無料・データ外部送信なし。">
   <meta property="og:title" content="一般撮影条件参照｜部位別kVp・mAs・グリッド早見表＋補正計算 | RT-Lab">
   <meta property="og:description" content="部位別の標準撮影条件を早見表で確認。代表値を自施設値に編集して保存でき、kVp15%ルール・グリッド変換係数の補正計算も可能。">
   <meta property="og:type" content="website">
@@ -27,7 +27,7 @@
     "@type": "WebApplication",
     "name": "一般撮影条件参照ツール",
     "url": "https://rt-ai-lab.com/exposure-reference/",
-    "description": "一般撮影（単純X線撮影）の部位別・撮影方向別の標準的な撮影条件（管電圧kVp・mAs・撮影距離SID・グリッド・焦点）を参照できる早見表。代表値プリセットを自施設の条件に編集してブラウザ内に保存でき、kVp15%ルール・グリッド変換係数の補正計算も行える。",
+    "description": "一般撮影（単純X線撮影）の部位別・撮影方向別の標準的な撮影条件（管電圧kVp・mAs・撮影距離SID・グリッド・焦点）を参照できる早見表。代表値プリセットを自施設の条件に編集してブラウザ内に保存でき、mAs値の計算、撮影距離の変更・kVp15%ルール・グリッド変換係数によるmAsの補正計算も行える。",
     "applicationCategory": "HealthApplication",
     "operatingSystem": "Any",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
@@ -54,6 +54,22 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "管電圧(kVp)はコントラストと透過力を、mAs（管電流×時間）は到達線量＝画像の濃度・粒状性を主に左右します。一般に厚みのある部位や高コントラストを避けたい部位ほど高kVp・低mAs、四肢など薄い部位は低kVp・低mAsが用いられます。ただし最適値は装置・検出器（FPD/CR）・グリッド・付加フィルタ・施設プロトコルに依存するため、本ツールの値は代表値であり、各施設の標準条件に合わせて調整してください。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "mAs値の計算方法は？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "mAs値 = 管電流[mA] × 撮影時間[秒] です。撮影時間がミリ秒（ms）のときは1000で割ります。例えば 320 mA・80 ms なら 320 × 80 ÷ 1000 = 25.6 mAs です。目標のmAsから撮影時間を求めるときは、撮影時間[ms] = mAs × 1000 ÷ 管電流[mA] で計算します。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "撮影距離（SID）を変えるとmAsはどう補正しますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "検出器に届く線量は距離の2乗に反比例する（逆二乗則）ため、変更後のmAs = 変更前のmAs ×（変更後のSID ÷ 変更前のSID）² で補正します。例えば 100 cm・20 mAs の条件を 120 cm に変えると、20 ×（120 ÷ 100）² = 28.8 mAs です。集束グリッドを使う場合は、変更後のSIDがグリッドの使用距離の範囲に入っているかも確認してください。"
         }
       },
       {
@@ -307,7 +323,7 @@
   <!-- ===== Hero / h1 ===== -->
   <div class="card">
     <h1 class="card-title">一般撮影条件参照ツール｜部位別 kVp・mAs・グリッド 早見表</h1>
-    <p class="lead">一般撮影（単純X線）の部位別・撮影方向別の標準的な撮影条件（管電圧 kVp・mAs・撮影距離 SID・グリッド・焦点）を早見表で確認できます。掲載値は教科書ベースの代表値で、各セルを直接編集して<strong>自施設の条件としてブラウザ内に保存</strong>できます。kVp15%ルール・グリッド変換係数の補正計算も搭載。新人教育・撮影条件の見直しにご活用ください。すべてブラウザ内で処理し、入力データを外部送信しません。</p>
+    <p class="lead">一般撮影（単純X線）の部位別・撮影方向別の標準的な撮影条件（管電圧 kVp・mAs・撮影距離 SID・グリッド・焦点）を早見表で確認できます。掲載値は教科書ベースの代表値で、各セルを直接編集して<strong>自施設の条件としてブラウザ内に保存</strong>できます。mAs値の計算と、撮影距離の変更・kVp15%ルール・グリッド変換係数によるmAsの補正計算も搭載。新人教育・撮影条件の見直しにご活用ください。すべてブラウザ内で処理し、入力データを外部送信しません。</p>
   </div>
 
   <!-- ===== Steps ===== -->
@@ -373,8 +389,50 @@
 
   <!-- ===== Calculators ===== -->
   <div class="card">
-    <div class="card-title">🧮 撮影条件の補正計算</div>
+    <h2 class="card-title">🧮 mAs値の計算と撮影条件の補正</h2>
     <div class="calc-grid">
+
+      <!-- mAs = mA x s -->
+      <div class="calc-box">
+        <h3>mAs値の計算（mA × 撮影時間）</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="masMa">管電流 (mA)</label>
+            <input type="number" id="masMa" value="320" min="1" max="2000" step="10">
+          </div>
+          <div class="form-group">
+            <label for="masMs">撮影時間 (ms)</label>
+            <input type="number" id="masMs" value="80" min="0.1" max="10000" step="1">
+          </div>
+          <div class="form-group">
+            <label for="masGoal">目標 mAs（任意）</label>
+            <input type="number" id="masGoal" value="" min="0.1" max="2000" step="0.5">
+          </div>
+        </div>
+        <div class="calc-result" id="masResult" aria-live="polite">--</div>
+        <div class="calc-note">計算式：mAs = 管電流[mA] × 撮影時間[ms] ÷ 1000。目標 mAs を入れると、同じ管電流で必要な撮影時間（ms）も表示します。</div>
+      </div>
+
+      <!-- SID (inverse square) -->
+      <div class="calc-box">
+        <h3>撮影距離（SID）変更時のmAs補正</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="sidMas">現在の mAs</label>
+            <input type="number" id="sidMas" value="20" min="0.1" max="2000" step="0.5">
+          </div>
+          <div class="form-group">
+            <label for="sidFrom">現在の SID (cm)</label>
+            <input type="number" id="sidFrom" value="100" min="50" max="400" step="5">
+          </div>
+          <div class="form-group">
+            <label for="sidTo">変更後の SID (cm)</label>
+            <input type="number" id="sidTo" value="120" min="50" max="400" step="5">
+          </div>
+        </div>
+        <div class="calc-result" id="sidResult" aria-live="polite">--</div>
+        <div class="calc-note">検出器に届く線量は距離の2乗に反比例します（逆二乗則）。計算式：mAs<sub>new</sub> = mAs<sub>old</sub> ×（変更後SID ÷ 現在のSID）<sup>2</sup>。集束グリッドを使う場合は、変更後のSIDがグリッドの使用距離の範囲に入っているか確認してください。</div>
+      </div>
 
       <!-- kVp 15% rule -->
       <div class="calc-box">
@@ -479,6 +537,10 @@
     <h2 class="rt-faq-title" id="rt-faq-title">よくある質問</h2>
     <h3 class="rt-faq-q">一般撮影の撮影条件（kVp・mAs）はどう決めますか？</h3>
     <p class="rt-faq-a">管電圧(kVp)はコントラストと透過力を、mAs（管電流×時間）は到達線量＝画像の濃度・粒状性を主に左右します。一般に厚みのある部位や高コントラストを避けたい部位ほど高kVp・低mAs、四肢など薄い部位は低kVp・低mAsが用いられます。ただし最適値は装置・検出器（FPD/CR）・グリッド・付加フィルタ・施設プロトコルに依存するため、本ツールの値は代表値であり、各施設の標準条件に合わせて調整してください。</p>
+    <h3 class="rt-faq-q">mAs値の計算方法は？</h3>
+    <p class="rt-faq-a">mAs値 = 管電流[mA] × 撮影時間[秒] です。撮影時間がミリ秒（ms）のときは1000で割ります。例えば 320 mA・80 ms なら 320 × 80 ÷ 1000 = 25.6 mAs です。目標のmAsから撮影時間を求めるときは、撮影時間[ms] = mAs × 1000 ÷ 管電流[mA] で計算します。</p>
+    <h3 class="rt-faq-q">撮影距離（SID）を変えるとmAsはどう補正しますか？</h3>
+    <p class="rt-faq-a">検出器に届く線量は距離の2乗に反比例する（逆二乗則）ため、変更後のmAs = 変更前のmAs ×（変更後のSID ÷ 変更前のSID）² で補正します。例えば 100 cm・20 mAs の条件を 120 cm に変えると、20 ×（120 ÷ 100）² = 28.8 mAs です。集束グリッドを使う場合は、変更後のSIDがグリッドの使用距離の範囲に入っているかも確認してください。</p>
     <h3 class="rt-faq-q">kVpの15%ルールとは何ですか？</h3>
     <p class="rt-faq-a">画像濃度を保ったまま管電圧を変える際の経験則です。kVpを約15%上げると到達線量はおよそ2倍になるため、濃度を保つにはmAsを半分にします。逆にkVpを約15%下げる場合はmAsを2倍にします。本ツールでは現在のkVp・mAsと目標kVpから必要mAsを mAs_new = mAs_old × 2^(−(kVp差)/(0.15×現kVp)) で計算します。</p>
     <h3 class="rt-faq-q">グリッド変換係数（Bucky factor）とは？</h3>
@@ -825,6 +887,43 @@
   // ====================================================================
   function fmt(x, d) { return isFinite(x) ? x.toFixed(d) : "--"; }
 
+  // ── mAs = mA × s／SID（逆二乗則） ── scripts/test-exposure-calc.js がこの範囲を実行する
+  // CALC-CORE:START
+  function masFromMaMs(ma, ms) { return ma > 0 && ms > 0 ? ma * ms / 1000 : NaN; }
+  function msFromMas(mas, ma) { return mas > 0 && ma > 0 ? mas * 1000 / ma : NaN; }
+  const SID_MIN = 50, SID_MAX = 400;
+  function sidOutOfRange(v) { return v < SID_MIN || v > SID_MAX; }
+  function masForSid(mas, from, to) {
+    if (!(mas > 0 && from > 0 && to > 0) || sidOutOfRange(from) || sidOutOfRange(to)) return NaN;
+    return mas * Math.pow(to / from, 2);
+  }
+  // CALC-CORE:END
+  function calcMas() {
+    const ma = parseFloat($("masMa").value);
+    const mas = masFromMaMs(ma, parseFloat($("masMs").value));
+    const ms = msFromMas(parseFloat($("masGoal").value), ma);
+    const out = [];
+    if (isFinite(mas)) out.push("<span class=\"big\">" + fmt(mas, mas < 1 ? 2 : 1) + "</span> mAs");
+    if (isFinite(ms)) out.push("目標 mAs に必要な撮影時間 ≒ " + fmt(ms, ms < 10 ? 1 : 0) + " ms");
+    $("masResult").innerHTML = out.join("<br>") || "--";
+  }
+  ["masMa", "masMs", "masGoal"].forEach((id) => $(id).addEventListener("input", calcMas));
+
+  function calcSid() {
+    const mas = parseFloat($("sidMas").value);
+    const from = parseFloat($("sidFrom").value);
+    const to = parseFloat($("sidTo").value);
+    const v = masForSid(mas, from, to);
+    if (!isFinite(v)) {
+      $("sidResult").textContent = sidOutOfRange(from) || sidOutOfRange(to)
+        ? "SID は " + SID_MIN + "〜" + SID_MAX + " cm の範囲で入力してください" : "--";
+      return;
+    }
+    $("sidResult").innerHTML = "補正後 mAs ≒ <span class=\"big\">" + fmt(v, v < 1 ? 2 : 1) + "</span> mAs" +
+      "　（" + from + " → " + to + " cm、×" + fmt(v / mas, 2) + "）";
+  }
+  ["sidMas", "sidFrom", "sidTo"].forEach((id) => $(id).addEventListener("input", calcSid));
+
   // ── kVp 15% rule ──
   const KVP_MIN = 40, KVP_MAX = 150;
   function calcKvp() {
@@ -882,6 +981,8 @@
   buildGroups();
   render();
   buildGridSelects();
+  calcMas();
+  calcSid();
   calcKvp();
   calcGrid();
 })();
