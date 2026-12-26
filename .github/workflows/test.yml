@@ -40,6 +40,10 @@ jobs:
       - name: Contrast quick calculator checks
         run: node scripts/test-contrast-quick.js
 
+      # 一般撮影条件ツールの mAs 計算（mA×秒）と SID 変更時の補正（逆二乗則）
+      - name: Exposure calculator checks
+        run: node scripts/test-exposure-calc.js
+
       # 散乱線シミュレータの計算（照合表との一致・NCRP 147 の計算例・物理的にありえない値・実効線量への換算）
       - name: Scatter simulator model checks
         run: node scripts/test-scatter-simulator.js
