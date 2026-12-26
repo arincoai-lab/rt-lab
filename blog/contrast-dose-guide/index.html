@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CT造影剤量の決め方｜体重あたりヨード量（mgI/kg）の根拠と検査別の目安 | RT-Lab Blog</title>
-<meta name="description" content="CT造影剤の量は「体重あたりのヨード量（mgI/kg）」で決めるのが基本です。体重から注入速度（mL/s）を出す計算式を例題つきで、なぜ体重ベースなのか、肝ダイナミックCTの520〜600mgI/kgの根拠、動脈相が注入速度（IDR）で決まる理由、体格補正（除脂肪体重）と低管電圧でのヨード量削減まで、一次情報をもとに現役放射線技師が解説します。">
+<meta name="description" content="CT造影剤の量は「体重あたりのヨード量（mgI/kg）」で決めるのが基本です。体重別・濃度別（300・350・370）の造影剤量の早見表と、注入速度（mL/s）を出す計算式をまとめ、なぜ体重ベースなのか、肝ダイナミックCTの520〜600mgI/kgの根拠、動脈相が注入速度（IDR）で決まる理由、体格補正（除脂肪体重）と低管電圧でのヨード量削減まで、一次情報をもとに現役放射線技師が解説します。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:title" content="CT造影剤量の決め方｜体重あたりヨード量（mgI/kg）の根拠と検査別の目安">
 <meta property="og:description" content="CT造影剤量を体重あたりヨード量（mgI/kg）で決める根拠、肝ダイナミックCTの目安、動脈相と注入速度（IDR）の関係、除脂肪体重・低管電圧でのヨード量削減を解説。">
@@ -29,7 +29,7 @@
   "headline": "CT造影剤量の決め方｜体重あたりヨード量（mgI/kg）の根拠と検査別の目安",
   "description": "CT造影剤の量を体重あたりヨード量（mgI/kg）で決める根拠、肝ダイナミックCTの520〜600mgI/kgの目安、動脈相が注入速度（IDR）で決まる理由、体重から注入速度（mL/s）を求める計算式、除脂肪体重による体格補正と低管電圧でのヨード量削減を解説。",
   "datePublished": "2026-07-15",
-  "dateModified": "2026-10-05",
+  "dateModified": "2026-12-26",
   "author": {
     "@type": "Person",
     "name": "RT-Lab運営者",
@@ -80,6 +80,14 @@
     },
     {
       "@type": "Question",
+      "name": "体重60kgの場合、CT造影剤は何mLになりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "肝ダイナミックCTの目安である520〜600mgI/kgで計算すると、300mgI/mL製剤で104〜120mL、350mgI/mL製剤で89〜103mL、370mgI/mL製剤で84〜97mLです。これは計算値で、推奨量ではありません。100mLを超える量は、製剤と撮影部位によって添付文書の用量を超えることがあるため、使う製剤の最新の添付文書を確認してください。"
+      }
+    },
+    {
+      "@type": "Question",
       "name": "動脈相（冠動脈CTAなど）で造影剤の注入速度が重要なのはなぜですか？",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -124,21 +132,23 @@
   <article class="blog-article">
     <div class="blog-article-meta">
       <span>公開: 2026-07-15</span>
-      <span>更新: 2026-10-05</span>
+      <span>更新: 2026-12-26</span>
       <span>カテゴリ: 造影検査</span>
     </div>
     <h1>CT造影剤量の決め方｜体重あたりヨード量（mgI/kg）の根拠と検査別の目安</h1>
     <p class="blog-lead">
-      CT造影で「造影剤を何mL入れるか」を決めるとき、実務の基準になるのは<strong>体重あたりのヨード量（mgI/kg）</strong>です。なぜ体表面積や身長ではなく体重ベースなのか、肝ダイナミックCTの目安はどこから来ているのか、そして冠動脈CTAのような動脈相の検査でなぜ「注入速度」が主役になるのか。この記事では、造影の薬物動態とガイドラインの一次情報をもとに、造影剤量の「決め方の考え方」を整理します。計算の手順は記事の後半で、注入プロトコルの組み方は下のツールで実際に手を動かせます。
+      CT造影で「造影剤を何mL入れるか」を決めるとき、実務の基準になるのは<strong>体重あたりのヨード量（mgI/kg）</strong>です。なぜ体表面積や身長ではなく体重ベースなのか、肝ダイナミックCTの目安はどこから来ているのか、そして冠動脈CTAのような動脈相の検査でなぜ「注入速度」が主役になるのか。この記事では、造影の薬物動態とガイドラインの一次情報をもとに、造影剤量の「決め方の考え方」を整理します。体重別・濃度別の早見表（mL）は記事の前半、計算の手順は後半にあり、注入プロトコルの組み方は下のツールで実際に手を動かせます。
     </p>
 
     <nav class="blog-toc">
       <div class="blog-toc-title">目次</div>
       <ol>
         <li><a href="#basics">基本の考え方（30秒版）</a></li>
+        <li><a href="#weight-table">体重別・濃度別の造影剤量 早見表（mL）</a></li>
         <li><a href="#why-weight">なぜ体重あたりヨード量で決めるのか</a></li>
         <li><a href="#idr">動脈相は「注入速度（IDR）」で決まる</a></li>
         <li><a href="#idr-calc">注入速度・注入時間の計算式（体重からmL/sを出す手順）</a></li>
+        <li><a href="#concentration">造影剤の濃度（300・350・370）の読み方と使い分け</a></li>
         <li><a href="#targets">検査別の目標ヨード量の目安</a></li>
         <li><a href="#body-size">体重法の限界と体格補正（BSA・除脂肪体重）</a></li>
         <li><a href="#low-kv">低管電圧でヨード量を減らす</a></li>
@@ -164,6 +174,38 @@
       <div class="blog-cta-title">造影剤クイック計算ツール</div>
       <div class="blog-cta-desc">体重・ヨード濃度から造影剤量・注入速度・注入時間を即計算。体重比例法／体表面積法、二段階・分割注入のプロトコル設計にも対応。ブラウザ完結・無料。</div>
     </a>
+
+    <h2 id="weight-table">体重別・濃度別の造影剤量 早見表（mL）</h2>
+    <p>
+      肝ダイナミックCTの目安である<strong>520〜600 mgI/kg</strong>（画像診断ガイドライン2021）で計算した造影剤量です。式は「体重[kg] × 目標ヨード量[mgI/kg] ÷ ヨード濃度[mgI/mL]」で、小数点以下を四捨五入しています。表の「300製剤」は、ヨード濃度が300mgI/mLの製剤です。たとえば体重60kgなら、300mgI/mL製剤で104〜120mL、370mgI/mL製剤で84〜97mLです。
+    </p>
+    <div class="blog-table-wrap">
+      <table>
+        <thead>
+          <tr><th>体重<br>(kg)</th><th>300<br>製剤</th><th>350<br>製剤</th><th>370<br>製剤</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>40</td><td>69〜80</td><td>59〜69</td><td>56〜65</td></tr>
+          <tr><td>45</td><td>78〜90</td><td>67〜77</td><td>63〜73</td></tr>
+          <tr><td>50</td><td>87〜100</td><td>74〜86</td><td>70〜81</td></tr>
+          <tr><td>55</td><td>95〜110<br>※1</td><td>82〜94</td><td>77〜89</td></tr>
+          <tr><td>60</td><td>104〜120<br>※1</td><td>89〜103<br>※2</td><td>84〜97</td></tr>
+          <tr><td>65</td><td>113〜130<br>※1</td><td>97〜111<br>※2</td><td>91〜105<br>※2</td></tr>
+          <tr><td>70</td><td>121〜140<br>※1</td><td>104〜120<br>※2</td><td>98〜114<br>※2</td></tr>
+          <tr><td>75</td><td>130〜150<br>※1</td><td>111〜129<br>※2</td><td>105〜122<br>※2</td></tr>
+          <tr><td>80</td><td>139〜160<br>※2</td><td>119〜137<br>※2</td><td>112〜130<br>※2</td></tr>
+          <tr><td>85</td><td>147〜170<br>※2</td><td>126〜146<br>※2</td><td>119〜138<br>※2</td></tr>
+          <tr><td>90</td><td>156〜180<br>※2</td><td>134〜154<br>※2</td><td>126〜146<br>※2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      <strong>※1 上側の値が100mLを超えます。</strong>300mgI/mL製剤で100mLを超えられるのは、添付文書で認められた撮影だけです。イオパミロン注300シリンジは肝臓領域、オムニパーク300注シリンジは高速ラセンCTの腹部の撮影で、どちらも150mLまでです。<br>
+      <strong>※2 上側の値が、添付文書のCTの用量を超えます。</strong>300mgI/mL製剤では150mL、350・370mgI/mL製剤では100mLを超える場合です（イオパミロン注370シリンジは100mL、オムニパーク350注シリンジは40〜100mL）。
+    </p>
+    <p>
+      表は計算値で、投与量の推奨ではありません。用量は製剤ごとに違うため、使う製剤の最新の添付文書を確認してください。体重の重い患者さんでは、後で述べる<a href="#body-size">体格補正</a>や<a href="#low-kv">低管電圧</a>でヨード量を見直すことも選択肢になります。ほかの体重や目標ヨード量は<a href="/contrast-quick/">造影剤クイック計算ツール</a>で計算できます。
+    </p>
 
     <h2 id="why-weight">なぜ体重あたりヨード量で決めるのか</h2>
     <p>
@@ -231,6 +273,31 @@
     </p>
     <p>
       注入時間を変えると、同じ造影剤量でも注入速度とIDRが変わります（例：同じ約103 mLを25秒で入れれば約4.1 mL/s）。生理食塩水の後押しは別の相として加わるので、造影剤の相だけで上の式を使います。実際に設定できる注入速度は、留置針の太さや血管の状態、インジェクタの仕様にも制約されるため、計算値はあくまで出発点です。相ごとに速度を変える二段階・分割注入や、体表面積法への換算は<a href="/contrast-quick/">造影剤クイック計算ツール</a>で確認できます。
+    </p>
+
+    <h2 id="concentration">造影剤の濃度（300・350・370）の読み方と使い分け</h2>
+    <p>
+      製剤名の数字は<strong>1mLに含まれるヨードの量（mgI/mL）</strong>です。「300」の100mLにはヨードが30g、「370」の100mLには37g入っています。同じヨード量を同じ時間で入れる場合、濃度で変わるのは液の量と注入速度です。体重60kg、600mgI/kg、注入時間30秒で比べると次のようになります。
+    </p>
+    <div class="blog-table-wrap">
+      <table>
+        <thead>
+          <tr><th>濃度</th><th>量<br>(mL)</th><th>速度<br>(mL/s)</th><th>IDR<br>(mgI/s)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>300</td><td>120</td><td>4.0</td><td>1,200</td></tr>
+          <tr><td>350</td><td>約103</td><td>約3.4</td><td>1,200</td></tr>
+          <tr><td>370</td><td>約97</td><td>約3.2</td><td>1,200</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>高濃度（350・370）が向く場面:</strong> 注入速度を抑えながら高いIDRを出したい動脈相の検査や、液の量を減らしたいとき。</li>
+      <li><strong>300が向く場面:</strong> 総ヨード量で決まる実質相が中心で、必要な液量と注入速度を無理なく入れられるとき。</li>
+      <li><strong>高濃度の注意点:</strong> 粘りが強くなります。イオパミロン注シリンジの粘稠度（37℃）は、300が4.4mPa・s、370が9.1mPa・sです。</li>
+    </ul>
+    <p>
+      ヨード量とIDRをほぼそろえれば、濃度による造影効果の差は小さいと考えられます。肝臓の造影CTで400mgI/mLと300mgI/mLを比べた160人のランダム化試験（Du ら, 2023。450mgI/kg、IDRは約0.9gI/s）では、大動脈・門脈・肝実質のCT値に有意差はありませんでした。ただし1施設の結果で、350や370を直接比べた試験ではありません。
     </p>
 
     <h2 id="targets">検査別の目標ヨード量の目安</h2>
@@ -304,6 +371,10 @@
     <p>
       画像診断ガイドライン2021（消化器）では、肝の多相性造影CTの総投与ヨード量の目安を体重1kgあたり520〜600mgI（300mgI/mL製剤で1.73〜2mL/kg）としています。門脈相で乏血性病変を検出するのに必要な肝実質の増強（約50HU上昇）を得るには、慢性肝疾患がなければ約521mgI/kg、肝・門脈・大動脈などに十分な造影効果を得るには600mgI/kg以上が必要と報告されています。実際の値は検査目的・撮像法・施設プロトコルにより異なります。
     </p>
+    <h3>Q. 体重60kgの場合、CT造影剤は何mLになりますか？</h3>
+    <p>
+      肝ダイナミックCTの目安である520〜600mgI/kgで計算すると、300mgI/mL製剤で104〜120mL、350mgI/mL製剤で89〜103mL、370mgI/mL製剤で84〜97mLです。これは計算値で、推奨量ではありません。100mLを超える量は、製剤と撮影部位によって添付文書の用量を超えることがあるため、使う製剤の最新の添付文書を確認してください。
+    </p>
     <h3>Q. 動脈相（冠動脈CTAなど）で造影剤の注入速度が重要なのはなぜですか？</h3>
     <p>
       動脈相の造影効果（動脈のCT値）は、単位時間あたりに投与されるヨード量＝ヨード注入速度（IDR, mgI/s、体重あたりではmgI/kg/s）で規定されるためです。同じ総ヨード量でも、速く注入するほど動脈のピークCT値は高くなります。そのため冠動脈CTAなどの動脈相主体の検査では、総量だけでなく注入速度（IDR）を体重に合わせて設計します。一方、肝実質などの実質相は総ヨード量で決まり、注入速度には依存しません。
@@ -354,6 +425,9 @@
         <li>Bae KT. Intravenous Contrast Medium Administration and Scan Timing at CT: Considerations and Approaches. Radiology. 2010;256(1):32-61. <a href="https://pubmed.ncbi.nlm.nih.gov/20574084/" target="_blank" rel="noopener">PubMed</a></li>
         <li>Awai K, et al. The Optimal Body Size Index with Which to Determine Iodine Dose for Hepatic Dynamic CT: A Prospective Multicenter Study. Radiology. 2016;278(3):773-781. <a href="https://pubmed.ncbi.nlm.nih.gov/26356063/" target="_blank" rel="noopener">PubMed</a></li>
         <li>Goshima S, et al. Minimally Required Iodine Dose for the Detection of Hypervascular Hepatocellular Carcinoma on 80-kVp CT. AJR Am J Roentgenol. 2016;206(3):518-525. <a href="https://pubmed.ncbi.nlm.nih.gov/26901007/" target="_blank" rel="noopener">PubMed</a></li>
+        <li>イオパミロン注300シリンジ／370シリンジ 電子添文（2025年4月改訂 第7版）. <a href="https://www.pmda.go.jp/PmdaSearch/bookSearch/01/04987341304195" target="_blank" rel="noopener">PMDA（PDF）</a></li>
+        <li>オムニパーク240／300／350注シリンジ 添付文書情報（2023年9月改訂 第2版）. <a href="https://www.kegg.jp/medicus-bin/japic_med?japic_code=00061957" target="_blank" rel="noopener">KEGG MEDICUS</a></li>
+        <li>Du Y, et al. A comparison of the use of contrast media with different iodine concentrations for enhanced computed tomography. Front Physiol. 2023;14:1141135. <a href="https://doi.org/10.3389/fphys.2023.1141135" target="_blank" rel="noopener">doi:10.3389/fphys.2023.1141135</a></li>
       </ol>
     </div>
   </article>

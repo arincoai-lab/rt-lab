@@ -1,0 +1,26 @@
+{
+ "_about": "blog/contrast-dose-guide/ の早見表と濃度の節の照合（2026-12-26）",
+ "table": "体重 × 520〜600 mgI/kg ÷ 濃度、四捨五入。印: ※1 = 300製剤で上側が100 mL超150 mL以下、※2 = 300製剤で150 mL超、350・370製剤で100 mL超",
+ "sources": [
+  {
+   "item": "520〜600 mgI/kg",
+   "source": "https://www.radiology.jp/content/files/gl2021/gl_2021_05.pdf",
+   "checked": "自動要約の引用で確認"
+  },
+  {
+   "item": "イオパミロン300: CT 100 mL、肝臓領域は150 mLまで。370: 100 mL。粘稠度 37℃ 4.4／9.1 mPa・s",
+   "source": "https://www.pmda.go.jp/PmdaSearch/bookSearch/01/04987341304195",
+   "checked": "電子添文 PDF の原文を画面で確認"
+  },
+  {
+   "item": "オムニパーク300: CT 40〜100 mL、高速ラセンCTの腹部は150 mLまで。350: 40〜100 mL",
+   "source": "https://www.kegg.jp/medicus-bin/japic_med?japic_code=00061957",
+   "checked": "300 は掲載ページの原文で確認。350 は自動要約"
+  },
+  {
+   "item": "400 と 300 mgI/mL のランダム化試験、160人、450 mgI/kg、IDR 0.88／0.9 gI/s、CT値に有意差なし",
+   "source": "https://doi.org/10.3389/fphys.2023.1141135",
+   "checked": "論文ページの自動要約"
+  }
+ ]
+}
