@@ -3,33 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>T1強調・T2強調・FLAIRの違い｜覚える規則は「TRがT1、TEがT2」の1つだけ | RT-Lab Blog</title>
-<meta name="description" content="T1強調で水（脳脊髄液）が黒く、T2強調で白く写り、FLAIRでは脳脊髄液だけが消えます。この違いをTR・TE・TIと信号の式から説明します。覚える規則は「TRがT1の差を、TEがT2の差を画像に出す」の1つだけ。緩和時間の数値を丸暗記しなくてよい理由まで、一次情報をもとに現役放射線技師が解説します。">
+<title>MRIのT1強調・T2強調・FLAIRの違い｜見分け方と覚え方の早見表 | RT-Lab Blog</title>
+<meta name="description" content="T1強調は水が黒く脂肪が白い、T2強調は水が白い、FLAIRは水だけ黒いT2強調。まず脳室の色、次に白質と灰白質の明るさを見れば見分けられます。比較画像、水・脂肪・白質の見え方とTR・TEの早見表、覚え方、そう写る理由を現役の放射線技師が解説します。">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:title" content="T1強調・T2強調・FLAIRの違い｜覚える規則は「TRがT1、TEがT2」の1つだけ">
-<meta property="og:description" content="T1強調・T2強調・PD強調・FLAIRの違いをTR・TE・TIと信号の式から解説。水が黒く・白く写る理由とFLAIRで水だけが消えるしくみ。">
+<meta property="og:title" content="MRIのT1強調・T2強調・FLAIRの違い｜見分け方と覚え方の早見表">
+<meta property="og:description" content="T1強調・T2強調・FLAIRの違いを、比較画像と早見表で整理。脳室の色を使った見分け方、覚え方、TR・TEの目安と、そう写る理由を解説。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rt-ai-lab.com/blog/mri-contrast-basics/">
 <meta property="og:image" content="https://rt-ai-lab.com/assets/og/mri-contrast-basics.png">
-<meta property="og:image:alt" content="T1強調・T2強調・FLAIRの違い｜覚える規則は「TRがT1、TEがT2」の1つだけ｜RT-Lab Blog">
+<meta property="og:image:alt" content="MRIのT1強調・T2強調・FLAIRの違い｜見分け方と覚え方の早見表｜RT-Lab Blog">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="RT-Lab">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="T1強調・T2強調・FLAIRの違い｜覚える規則は「TRがT1、TEがT2」の1つだけ">
-<meta name="twitter:description" content="T1強調・T2強調・PD強調・FLAIRの違いをTR・TE・TIと信号の式から解説。水が黒く・白く写る理由とFLAIRで水だけが消えるしくみ。">
+<meta name="twitter:title" content="MRIのT1強調・T2強調・FLAIRの違い｜見分け方と覚え方の早見表">
+<meta name="twitter:description" content="T1強調・T2強調・FLAIRの違いを、比較画像と早見表で整理。脳室の色を使った見分け方、覚え方、TR・TEの目安と、そう写る理由を解説。">
 <meta name="twitter:image" content="https://rt-ai-lab.com/assets/og/mri-contrast-basics.png">
-<meta name="twitter:image:alt" content="T1強調・T2強調・FLAIRの違い｜覚える規則は「TRがT1、TEがT2」の1つだけ｜RT-Lab Blog">
+<meta name="twitter:image:alt" content="MRIのT1強調・T2強調・FLAIRの違い｜見分け方と覚え方の早見表｜RT-Lab Blog">
 <link rel="canonical" href="https://rt-ai-lab.com/blog/mri-contrast-basics/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "T1強調・T2強調・FLAIRの違い｜覚える規則は「TRがT1、TEがT2」の1つだけ",
-  "description": "MRIのT1強調・T2強調・プロトン密度強調・FLAIRの違いを、TR・TE・TIとスピンエコー・反転回復の信号の式から解説。T1強調で水が黒く、T2強調で白く写る理由、FLAIRで脳脊髄液だけが消えるしくみ（TI≈ln2×T1）、緩和時間の数値を丸暗記しなくてよい理由を整理。",
+  "headline": "MRIのT1強調・T2強調・FLAIRの違い｜見分け方と覚え方の早見表",
+  "description": "MRIのT1強調・T2強調・プロトン密度強調・FLAIRの違いを、比較画像と早見表、見分け方の手順、覚え方で整理し、TR・TE・TIとスピンエコー・反転回復の信号の式から理由を解説。T1強調で水が黒く、T2強調で白く写る理由、FLAIRで脳脊髄液だけが消えるしくみ（TI≈ln2×T1）、緩和時間の数値を丸暗記しなくてよい理由を整理。",
   "datePublished": "2026-10-08",
-  "dateModified": "2026-10-08",
+  "dateModified": "2026-12-27",
   "author": {
     "@type": "Person",
     "name": "RT-Lab運営者",
@@ -64,6 +64,22 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "T1強調・T2強調・FLAIRはどう見分けますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "頭部の画像では、まず脳室の水の色を見ます。白ければT2強調です。黒ければT1強調かFLAIRなので、次に白質と灰白質を比べます。白質が明るければT1強調、灰白質が明るければFLAIRです。最後は、画像に表示されるシリーズ名とTR・TE・TIで確かめるのが確実です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "T1強調とT2強調の簡単な覚え方はありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「T2は水が白」から覚えます。水はH2Oなので、「2」がつくほうが水の白い画像、と結びつけます。T1強調はその逆で水が黒く、代わりに脂肪が白く写ります。FLAIRは、T2強調から水だけを消した画像です。"
+      }
+    },
+    {
+      "@type": "Question",
       "name": "T1強調とT2強調は何が違うのですか？",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -84,6 +100,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "反転回復法では、TRが十分長い（TR≫T1）とき縦磁化は 1−2e^(−TI/T1) に比例し、これがゼロになるのは TI = T1 × ln2（約0.69 × T1）のときです。FLAIRは脳脊髄液のT1に合わせてTIを選び、脳脊髄液の信号を消したうえで長いTEのT2強調像を得ます。FLAIRと従来のT2強調を40例で比較した1992年の臨床研究（De Coene ら）では、TI 1800〜3000 ms、TE 130〜240 msの条件が使われていました。実際のFLAIRではTRが脳脊髄液のT1に比べて十分長いとは限らないため、この式は目安であり、TIは装置や施設のプロトコルに従って設定します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "FLAIRのTRはどれくらい必要ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "脳脊髄液のT1が非常に長いため、T2強調よりさらに長くします。教育資料では9000 ms前後が例に挙げられています。脳脊髄液のT1を3500 msとした計算では、縦磁化はTR 6000 msで約82%、9000 msで約92%まで戻ります。TRを変えると脳脊髄液が消えるTIも変わるので、TRとTIは組で決めます。実際の設定は装置や施設のプロトコルに従ってください。"
       }
     },
     {
@@ -124,17 +148,20 @@
   <article class="blog-article">
     <div class="blog-article-meta">
       <span>公開: 2026-10-08</span>
+      <span>更新: 2026-12-27</span>
       <span>カテゴリ: MRI</span>
     </div>
-    <h1>T1強調・T2強調・FLAIRの違い｜覚える規則は「TRがT1、TEがT2」の1つだけ</h1>
+    <h1>MRIのT1強調・T2強調・FLAIRの違い｜見分け方と覚え方の早見表</h1>
     <p class="blog-lead">
-      MRIを学び始めると、「T1強調では水が黒く、T2強調では白い」「FLAIRは水を消したT2強調」と覚えることになります。ただ、丸暗記のままだと、TRやTEを少し変えた画像や、施設ごとに違う撮像条件を前にしたときに応用が利きません。この記事では、<strong>信号の式ひとつ</strong>から、T1強調・T2強調・プロトン密度強調・FLAIRがどう作り分けられているのかを順に説明します。式の中身は、下のシミュレータでパラメータを動かしながら確かめられます。
+      <strong>T1強調は水が黒く脂肪が白い画像、T2強調は水が白い画像、FLAIRは水だけを黒くしたT2強調</strong>です。頭部の画像なら、まず脳室の色を見て、黒ければ白質と灰白質のどちらが明るいかを見ると、3つを見分けられます。この記事では、比較画像と早見表、見分け方、覚え方を先にまとめ、後半で「なぜそう写るのか」をTR・TE・TIと信号の式から説明します。
     </p>
 
     <nav class="blog-toc">
       <div class="blog-toc-title">目次</div>
       <ol>
-        <li><a href="#basics">基本の整理（30秒版）</a></li>
+        <li><a href="#basics">T1強調・T2強調・FLAIRの違い（早見表と比較画像）</a></li>
+        <li><a href="#identify">見分け方：脳室の色、次に白質と灰白質</a></li>
+        <li><a href="#memorize">覚え方：「T2は水が白」から始める</a></li>
         <li><a href="#relaxation">T1とT2：2つの緩和を区別する</a></li>
         <li><a href="#equation">信号の式で見る「TRがT1、TEがT2」</a></li>
         <li><a href="#t1w">T1強調：短TR・短TEで水が黒くなる理由</a></li>
@@ -146,25 +173,52 @@
       </ol>
     </nav>
 
-    <h2 id="basics">基本の整理（30秒版）</h2>
-    <p>
-      スピンエコー系の画像のコントラストは、どのパラメータを短く・長くするかでほぼ決まります。
-    </p>
+    <h2 id="basics">T1強調・T2強調・FLAIRの違い（早見表と比較画像）</h2>
     <div class="blog-table-wrap">
-      <table>
+      <table style="white-space:nowrap;">
         <thead>
-          <tr><th>画像</th><th>TR</th><th>TE</th><th>水の見え方</th></tr>
+          <tr><th>画像</th><th>水<br>（脳脊髄液）</th><th>脂肪</th><th>白質と<br>灰白質</th><th>TR</th><th>TE</th></tr>
         </thead>
         <tbody>
-          <tr><td>T1強調</td><td>短い</td><td>短い</td><td>黒い（低信号）</td></tr>
-          <tr><td>T2強調</td><td>長い</td><td>長い</td><td>白い（高信号）</td></tr>
-          <tr><td>プロトン密度強調</td><td>長い</td><td>短い</td><td>組織間の差が小さい</td></tr>
-          <tr><td>FLAIR</td><td>長い＋反転（TI）</td><td>長い</td><td>黒い（信号を抑制）</td></tr>
+          <tr><td>T1強調</td><td><strong>黒い</strong></td><td>白い</td><td>白質が明るい</td><td>短い<br>400〜800 ms</td><td>短い<br>6〜25 ms</td></tr>
+          <tr><td>T2強調</td><td><strong>白い</strong></td><td>明るめ ※</td><td>灰白質が明るい</td><td>長い<br>1500 ms〜</td><td>長い<br>60〜100 ms</td></tr>
+          <tr><td>FLAIR</td><td><strong>黒い</strong></td><td>明るめ ※</td><td>灰白質が明るい</td><td>とても長い<br>9000 ms前後</td><td>長い<br>114 ms前後</td></tr>
+          <tr><td>プロトン<br>密度強調</td><td>中間</td><td>明るい</td><td>差が小さい</td><td>長い<br>1500 ms〜</td><td>短い<br>6〜25 ms</td></tr>
         </tbody>
       </table>
     </div>
     <p>
-      覚える規則は「<strong>TRがT1の差を、TEがT2の差を画像に出す</strong>」の1つだけです。表の残りは、この規則と「水はT1もT2も長い」という性質から導けます。
+      T1強調・T2強調・プロトン密度強調のTRとTEは、スピンエコーの代表的な範囲です（Ridgway 2010）。FLAIRの値は、教育資料に載っている一例です（Case Western Reserve大学）。FLAIRでは、このほかにTI（反転時間）を設定します。実際の条件は、装置・磁場強度・施設のプロトコルで変わります。<br>
+      ※ 脂肪は、高速スピンエコーでは明るく写ります（Ridgway 2010）。脂肪抑制を併用した画像では暗くなります。
+    </p>
+    <figure style="margin:1.6em auto;max-width:600px;">
+      <img src="/assets/blog/mri-t1-t2-pd-flair.png" width="1000" height="1140" alt="T1強調・T2強調・PD強調・FLAIRの比較画像。脳の模式図で、脳室の水はT1強調で黒く、T2強調で白く、FLAIRで黒い。白質と灰白質はT1強調で白質が、T2強調とFLAIRで灰白質が明るい" style="display:block;width:100%;height:auto;border-radius:8px;">
+      <figcaption style="font-size:.85rem;line-height:1.7;margin-top:.6em;">同じ脳の模式図を、信号の式で4通りに計算した画像です（患者さんの画像ではありません）。いちばん外側の輪が脂肪、中央の蝶のような形が脳室（水）、その斜め横にある小さな丸2つが病変の模式です。明るさは画像ごとに調整しています。</figcaption>
+    </figure>
+
+    <h2 id="identify">見分け方：脳室の色、次に白質と灰白質</h2>
+    <p>
+      頭部の画像は、次の順に見ると見分けられます。
+    </p>
+    <ol>
+      <li><strong>脳室の水の色を見る。</strong>白ければT2強調です。黒ければT1強調かFLAIRなので、次へ進みます。</li>
+      <li><strong>白質と灰白質を比べる。</strong>内側の白質が明るければT1強調、表面の灰白質（皮質）が明るければFLAIRです。</li>
+    </ol>
+    <p>
+      T1強調とFLAIRは、どちらも水が黒いので取り違えやすい組み合わせです。FLAIRは水を消しただけのT2強調なので、水以外の明るさの順番はT2強調と同じになります。水の色だけで決めず、2番目の手順まで確かめてください。
+    </p>
+    <p>
+      画像の全体的な明るさや、脂肪の白さだけで決めるのは避けます。明るさは表示の設定で変わり、脂肪は脂肪抑制の有無や撮り方で変わるからです（<a href="/blog/mri-fat-suppression/">脂肪抑制法の使い分け</a>）。また、拡散強調画像など、この3つ以外の画像はこの手順では見分けられません。最後は、画像に表示されるシリーズ名とTR・TE・TIで確かめるのが確実です。
+    </p>
+
+    <h2 id="memorize">覚え方：「T2は水が白」から始める</h2>
+    <ul>
+      <li><strong>T2は水が白。</strong>水はH<sub>2</sub>O。「2」がつくほうが水の白い画像、と結びつけます。</li>
+      <li><strong>T1はその逆で、水が黒。</strong>代わりに脂肪が白く写ります。</li>
+      <li><strong>FLAIRは、T2強調から水だけを消した画像。</strong>水の近くにある病変が見やすくなります。</li>
+    </ul>
+    <p>
+      撮像条件のほうは、「<strong>TRがT1の差を、TEがT2の差を画像に出す</strong>」の1つだけ覚えます。T1強調はT1の差を出したいのでTRを短く、T2強調はT2の差を出したいのでTEを長くします。もう一方は、余計な差が出ないように、T1強調ではTEを短く、T2強調ではTRを長くします。早見表の残りは、この規則と「水はT1もT2も長い」という性質から導けます。
     </p>
 
     <a class="blog-cta" href="/mri-simulator/">
@@ -259,8 +313,29 @@
     <p>
       脳のFLAIRと従来のT2強調スピンエコーを40例の患者で比較した1992年の原著論文（De Coene ら, AJNR）では、TI 1800〜3000 ms、TE 130〜240 msのFLAIRが使われています。両方で認識された48の病変（または病変群）のうち、FLAIRで見つかった病変数が多かったのが22、病変の目立ちやすさがFLAIRで優っていたのが42でした。著者らは、長いTEと脳脊髄液によるアーチファクトの少なさによって、FLAIRが幅広い疾患に高い感度を持つと結論しています。
     </p>
+    <h3 id="flair-tr">FLAIRのTRはどれくらい必要か</h3>
     <p>
-      MRIシミュレータのFLAIRプリセットは、ツールの脳脊髄液T1（3500 ms）から TI = ln2 × 3500 ≈ 2426 ms を算出しています（De Coene らの研究で使われた 1800〜3000 ms の範囲に入ります）。ただし、<strong>TI = T1 × ln2 は TR≫T1 を前提にした近似</strong>です。脳脊髄液のT1は非常に長く、実際のFLAIRではTRがそれに比べて十分長いとは限らないため、式どおりのTIで完全にゼロになるとは限りません。臨床のTIは、装置や施設のプロトコルの設定に従ってください。
+      FLAIRのTRは、T2強調よりさらに長くします。脳脊髄液のT1が非常に長く、TRが短いと次の反転パルスまでに縦磁化が戻りきらないためです。戻りきらない分を入れると、縦磁化の式は次のようになります。
+    </p>
+    <p class="blog-formula">1 − 2e<sup>−TI/T1</sup> + e<sup>−TR/T1</sup></p>
+    <p>
+      これがゼロになるTIを、脳脊髄液のT1を3500 ms（MRIシミュレータの教育用の値）として計算すると、次のとおりです。
+    </p>
+    <div class="blog-table-wrap">
+      <table>
+        <thead>
+          <tr><th>TR</th><th>TRの間に戻る<br>縦磁化の割合</th><th>脳脊髄液が<br>消えるTI</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>6000 ms</td><td>82%</td><td>約1850 ms</td></tr>
+          <tr><td>9000 ms</td><td>92%</td><td>約2170 ms</td></tr>
+          <tr><td>12000 ms</td><td>97%</td><td>約2310 ms</td></tr>
+          <tr><td>十分長いとき</td><td>100%</td><td>約2430 ms</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      <strong>TRを変えたら、TIも変えないと水が消え残ります。</strong>TRを短くするほど、合わせるTIも短くなります。表の値はどれも、De Coene らの研究で使われた1800〜3000 msの範囲に入ります。ただし、これは単純な式での計算で、脳脊髄液のT1の実測値や装置の実装によって変わります。臨床のTRとTIは、装置や施設のプロトコルの設定に従ってください。なお、MRIシミュレータのFLAIRプリセットは、TRが十分長いとした近似値の2426 msを使っています。
     </p>
     <p>
       同じ原理を、T1のもっとも短い組織である脂肪に使うのが<strong>STIR</strong>です。STIRは<strong>短いTI</strong>の反転回復法で（Ma ら 2022）、脂肪の短いT1に合わせたTIで脂肪の信号を抑えます。ツールのSTIRプリセットは、脂肪のT1（260 ms）から TI ≈ 180 ms としています。
@@ -284,9 +359,10 @@
 
     <h2 id="summary">まとめ</h2>
     <ul>
+      <li>見分けるときは<strong>脳室の色、次に白質と灰白質</strong>。脳室が白ければT2強調、黒くて白質が明るければT1強調、黒くて灰白質が明るければFLAIR</li>
       <li>スピンエコーの信号は <strong>PD × (1 − e<sup>−TR/T1</sup>) × e<sup>−TE/T2</sup></strong>。<strong>TRがT1の差を、TEがT2の差を</strong>画像に出す</li>
       <li><strong>T1強調＝短TR・短TE</strong>（脂肪が明るく水が暗い）、<strong>T2強調＝長TR・長TE</strong>（水が明るい）、<strong>プロトン密度強調＝長TR・短TE</strong></li>
-      <li>反転回復では TR≫T1 のとき <strong>TI = T1 × ln2（約0.69 × T1）</strong>でその組織の信号がゼロになる。脳脊髄液に合わせれば<strong>FLAIR</strong>、脂肪に合わせれば<strong>STIR</strong></li>
+      <li>反転回復では TR≫T1 のとき <strong>TI = T1 × ln2（約0.69 × T1）</strong>でその組織の信号がゼロになる。脳脊髄液に合わせれば<strong>FLAIR</strong>、脂肪に合わせれば<strong>STIR</strong>。TRが短いほど、合わせるTIも短くなる</li>
       <li>FLAIRとT2強調を比較した1992年の臨床研究（De Coene ら）は TI 1800〜3000 ms・TE 130〜240 ms で、48病変（群）中42でFLAIRのほうが病変が目立ちやすかった</li>
       <li>T1値は測定法などで大きく変わる（3T白質の文献値で0.6〜1.1秒）。数値より<strong>組織どうしの大小関係</strong>を押さえる</li>
     </ul>
@@ -298,6 +374,14 @@
     </a>
 
     <h2 id="faq">よくある質問</h2>
+    <h3>Q. T1強調・T2強調・FLAIRはどう見分けますか？</h3>
+    <p>
+      頭部の画像では、まず脳室の水の色を見ます。白ければT2強調です。黒ければT1強調かFLAIRなので、次に白質と灰白質を比べます。白質が明るければT1強調、灰白質が明るければFLAIRです。最後は、画像に表示されるシリーズ名とTR・TE・TIで確かめるのが確実です。
+    </p>
+    <h3>Q. T1強調とT2強調の簡単な覚え方はありますか？</h3>
+    <p>
+      「T2は水が白」から覚えます。水はH2Oなので、「2」がつくほうが水の白い画像、と結びつけます。T1強調はその逆で水が黒く、代わりに脂肪が白く写ります。FLAIRは、T2強調から水だけを消した画像です。
+    </p>
     <h3>Q. T1強調とT2強調は何が違うのですか？</h3>
     <p>
       どちらの緩和時間の差を画像の明暗に反映させるかの違いです。スピンエコーでは、TR（繰り返し時間）がT1の差の効き方を、TE（エコー時間）がT2の差の効き方を決めます。短TR・短TEにするとT1の差が前に出るT1強調、長TR・長TEにするとT2の差が前に出るT2強調、長TR・短TEにするとどちらの差も小さくなりプロトン密度強調になります。
@@ -309,6 +393,10 @@
     <h3>Q. FLAIRのTI（反転時間）はどう決まるのですか？</h3>
     <p>
       反転回復法では、TRが十分長い（TR≫T1）とき縦磁化は 1−2e^(−TI/T1) に比例し、これがゼロになるのは TI = T1 × ln2（約0.69 × T1）のときです。FLAIRは脳脊髄液のT1に合わせてTIを選び、脳脊髄液の信号を消したうえで長いTEのT2強調像を得ます。FLAIRと従来のT2強調を40例で比較した1992年の臨床研究（De Coene ら）では、TI 1800〜3000 ms、TE 130〜240 msの条件が使われていました。実際のFLAIRではTRが脳脊髄液のT1に比べて十分長いとは限らないため、この式は目安であり、TIは装置や施設のプロトコルに従って設定します。
+    </p>
+    <h3>Q. FLAIRのTRはどれくらい必要ですか？</h3>
+    <p>
+      脳脊髄液のT1が非常に長いため、T2強調よりさらに長くします。教育資料では9000 ms前後が例に挙げられています。脳脊髄液のT1を3500 msとした計算では、縦磁化はTR 6000 msで約82%、9000 msで約92%まで戻ります。TRを変えると脳脊髄液が消えるTIも変わるので、TRとTIは組で決めます。実際の設定は装置や施設のプロトコルに従ってください。
     </p>
     <h3>Q. T1値・T2値は何msと覚えればよいですか？</h3>
     <p>
@@ -360,6 +448,7 @@
         <li>Ma YJ, Moazamian D, Cornfeld DM, Condron P, Holdsworth SJ, Bydder M, Du J, Bydder GM. Improving the understanding and performance of clinical MRI using tissue property filters and the central contrast theorem, MASDIR pulse sequences and synergistic contrast MRI. Quant Imaging Med Surg. 2022;12(9):4658-4690. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9403590/" target="_blank" rel="noopener">PMC</a></li>
         <li>De Coene B, Hajnal JV, et al. MR of the brain using fluid-attenuated inversion recovery (FLAIR) pulse sequences. AJNR Am J Neuroradiol. 1992;13(6):1555-1564. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8332405/" target="_blank" rel="noopener">PMC</a></li>
         <li>Assländer J, Flassbeck S. Magnetization transfer explains most of the T1 variability in the MRI literature. Magn Reson Med. 2025;94(1):293-301. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12021565/" target="_blank" rel="noopener">PMC</a></li>
+        <li>Case Western Reserve University, Department of Neurology. Magnetic Resonance Imaging (MRI) of the Brain and Spine: Basics.（TR・TEの例と組織の見え方） <a href="https://case.edu/med/neurology/NR/MRI%20Basics.htm" target="_blank" rel="noopener">case.edu</a></li>
       </ol>
     </div>
   </article>
