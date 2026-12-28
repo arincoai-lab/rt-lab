@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DWI高信号と脳の症状マップ｜光る場所から起こりうる症状を学ぶ | RT-Lab</title>
+  <meta name="description" content="頭部MRIのDWI（拡散強調画像）で光った場所をクリックすると、起こりうる症状と出る側が、人の図と大きな文字で分かる学習用ツール。6断面30か所、クイズ付き。">
+  <meta property="og:title" content="DWI高信号と脳の症状マップ｜光る場所から起こりうる症状を学ぶ | RT-Lab">
+  <meta property="og:description" content="DWIで光った場所を選ぶと、起こりうる症状と出る側がひと目で分かります。10問のクイズ付き。学習用で、患者さんの画像は使いません。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rt-ai-lab.com/dwi-brain-map/">
+  <meta property="og:image" content="https://rt-ai-lab.com/assets/og/og-default.png">
+  <meta property="og:image:alt" content="RT-Lab｜放射線技師のためのWebツール集">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="RT-Lab">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DWI高信号と脳の症状マップ｜光る場所から起こりうる症状を学ぶ | RT-Lab">
+  <meta name="twitter:description" content="DWIで光った場所を選ぶと、起こりうる症状と出る側がひと目で分かります。10問のクイズ付き。学習用で、患者さんの画像は使いません。">
+  <meta name="twitter:image" content="https://rt-ai-lab.com/assets/og/og-default.png">
+  <meta name="twitter:image:alt" content="RT-Lab｜放射線技師のためのWebツール集">
+  <link rel="canonical" href="https://rt-ai-lab.com/dwi-brain-map/">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "DWI高信号と脳の症状マップ",
+    "url": "https://rt-ai-lab.com/dwi-brain-map/",
+    "description": "DWIで光った場所を選ぶと、起こりうる症状と出る側がひと目で分かります。10問のクイズ付き。学習用で、患者さんの画像は使いません。",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RT-Lab",
+        "item": "https://rt-ai-lab.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "DWI高信号と脳の症状マップ",
+        "item": "https://rt-ai-lab.com/dwi-brain-map/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "DWI高信号と脳の症状マップは何ができるツールですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "頭部MRIの6つの断面の模式図で場所を選ぶと、そこがDWIで光ったときに起こりうる症状を、出る側と一緒に表示します。病変の左右を切り替えると、症状の側や、失語・無視などの違いが分かります。10問のクイズもあります。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "光った場所と症状は必ず一致しますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "必ずは一致しません。同じ場所でも症状は病変の大きさや個人差で変わり、別の場所の病変が同じ症状を起こすこともあります。血管の支配や、言葉を担う側にも個人差があります。このツールは、右利きの人に多い左半球が言葉を担う場合を示しています。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "患者さんの画像を読み込めますか？診断に使えますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "読み込めません。学習のための模式図だけを使うツールで、診断や治療の判断、読影の代わりには使えません。検査中に症状や気になる所見に気づいたときは、施設の手順に沿って、すぐに医師へ伝えてください。"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif; background: #f0f4f8; color: #2d3748; line-height: 1.6; font-size: 14px; }
+    header { background: #1a56db; color: #fff; padding: 14px 24px; display: flex; align-items: center; gap: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 100; }
+    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.06em; }
+    .logo a { color: #fff; text-decoration: none; }
+    header .tagline { font-size: 0.82rem; opacity: 0.9; }
+    header .home-link { margin-left: auto; color: #fff; text-decoration: none; font-size: 0.85rem; opacity: 0.9; white-space: nowrap; }
+    header .home-link:hover { opacity: 1; text-decoration: underline; }
+    main { max-width: 1180px; margin: 0 auto; padding: 16px 16px 40px; }
+    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-bottom: 4px; }
+    h1 { font-size: 1.3rem; color: #1a365d; }
+    .notice { font-size: 0.78rem; color: #5b6b7d; margin-bottom: 12px; }
+    .notice b { color: #744210; }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); min-width: 0; }
+    .panel h2 { font-size: 1.02rem; color: #1a365d; }
+    .hidden { display: none !important; }
+    .seg { display: inline-flex; border: 1px solid #a0aec0; border-radius: 8px; overflow: hidden; }
+    .seg button { font: inherit; font-size: 0.86rem; padding: 7px 14px; border: 0; border-left: 1px solid #a0aec0; background: #fff; color: #2d3748; cursor: pointer; white-space: nowrap; }
+    .seg button:first-child { border-left: 0; }
+    .seg button[aria-pressed="true"] { background: #1a56db; color: #fff; font-weight: 700; }
+    .seg button:focus-visible { outline: 2px solid #90cdf4; outline-offset: -3px; }
+    #mode { scroll-margin-top: 76px; }
+    #mode button { padding: 9px 18px; }
+    :is(.chips button, .btn, .slices button, summary, .opts button):focus-visible { outline: 2px solid #3182ce; outline-offset: 2px; }
+
+    .app { display: grid; grid-template-columns: minmax(0, 430px) minmax(0, 1fr); grid-template-areas: "pic det" "more det"; grid-template-rows: auto 1fr; gap: 12px 14px; align-items: start; }
+    .pic { grid-area: pic; } .more { grid-area: more; } .det { grid-area: det; }
+    .slices { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; margin-bottom: 8px; }
+    .slices button { font: inherit; font-size: 0.72rem; line-height: 1.3; padding: 3px 1px 4px; border: 2px solid transparent; border-radius: 8px; background: #edf2f7; color: #2d3748; cursor: pointer; }
+    .slices canvas { display: block; width: 100%; aspect-ratio: 1; background: #000; border-radius: 5px; margin-bottom: 2px; }
+    .slices button[aria-pressed="true"] { border-color: #1a56db; background: #ebf8ff; font-weight: 700; }
+    .stage { position: relative; background: #000; border-radius: 10px; overflow: hidden; margin: 0 auto; }
+    .stage canvas { display: block; width: 100%; height: auto; }
+    .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .stage span { position: absolute; color: #cbd5e0; font-size: 0.74rem; font-weight: 700; pointer-events: none; }
+    .stage .r { left: 8px; bottom: 5px; } .stage .l { right: 8px; bottom: 5px; }
+    .hit { fill: transparent; stroke: transparent; stroke-width: 6; cursor: pointer; pointer-events: all; }
+    .line { fill: none; stroke: #63b3ed; stroke-width: 1; opacity: 0.75; pointer-events: none; vector-effect: non-scaling-stroke; }
+    .hit:hover + .line { opacity: 1; stroke-width: 2.5; fill: rgba(99,179,237,0.25); }
+    .hit:focus { outline: none; }
+    .hit:focus-visible + .line { opacity: 1; stroke: #f6e05e; stroke-width: 3; }
+    .hit[aria-pressed="true"] + .line { opacity: 1; stroke: #f6ad55; stroke-width: 2.5; fill: none; }
+    .quiz-on .hit { pointer-events: none; }
+    .quiz-on .line { opacity: 0; }
+    .quiz-on.answered .hit[aria-pressed="true"] + .line { opacity: 1; }
+    #float { position: fixed; z-index: 120; pointer-events: none; background: #1a202c; color: #fff; border-radius: 8px; padding: 7px 11px; max-width: 270px; font-size: 0.8rem; line-height: 1.45; box-shadow: 0 4px 14px rgba(0,0,0,0.3); }
+    #float b { display: block; color: #fbd38d; }
+    .ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+    .ctrl .seg button { font-size: 0.78rem; padding: 4px 10px; }
+    .hint { font-size: 0.76rem; color: #5b6b7d; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chips button, .btn { font: inherit; font-size: 0.8rem; padding: 6px 12px; border: 1px solid #a0aec0; border-radius: 999px; background: #fff; color: #2d3748; cursor: pointer; text-align: left; }
+    .chips button:hover, .btn:hover { border-color: #1a56db; color: #1a56db; }
+    .chips button[aria-pressed="true"] { background: #1a56db; border-color: #1a56db; color: #fff; }
+    .btn.main { background: #1a56db; border-color: #1a56db; color: #fff; }
+    .btn.main:hover { background: #1e429f; color: #fff; }
+
+    .card-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; }
+    .card-head h2 { font-size: 1.05rem; color: #4a5568; }
+    .key { font-size: 1.5rem; font-weight: 800; color: #1a365d; line-height: 1.4; margin: 8px 0 12px; text-wrap: pretty; }
+    .see { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: start; }
+    .man svg { display: block; width: 100%; height: auto; }
+    .man .lr { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; color: #4a5568; }
+    .lv { font-size: 0.82rem; font-weight: 700; color: #4a5568; margin: 0 0 6px; }
+    .tiles { list-style: none; display: grid; gap: 7px; }
+    .tiles + .lv { margin-top: 14px; }
+    .tiles li { display: flex; align-items: center; gap: 10px; font-weight: 700; border-radius: 8px; }
+    .tiles.a li { font-size: 1.12rem; padding: 9px 12px; background: var(--b); border-left: 6px solid var(--c); color: #1a202c; }
+    .tiles.b { display: flex; flex-wrap: wrap; }
+    .tiles.b li { font-size: 0.88rem; font-weight: 500; padding: 4px 10px; border: 1px solid var(--c); gap: 6px; }
+    .lr-tag { flex: none; background: var(--c); color: #fff; border-radius: 6px; min-width: 1.9em; text-align: center; font-weight: 800; padding: 1px 6px; }
+    .tiles.b .lr-tag { font-size: 0.78rem; padding: 0 4px; }
+    .k-motor { --c: #c53030; --b: #fff5f5; } .k-sense { --c: #2b6cb0; --b: #ebf8ff; } .k-atax { --c: #975a16; --b: #fffff0; } .k-none { --c: #4a5568; --b: #f1f5f9; }
+    .art { font-size: 0.86rem; margin-top: 14px; color: #4a5568; }
+    details.full { margin-top: 12px; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+    summary { cursor: pointer; font-weight: 700; color: #2b6cb0; font-size: 0.86rem; }
+    details.full h3 { font-size: 0.84rem; color: #1a365d; margin: 12px 0 3px; }
+    details.full ul { margin-left: 1.2em; display: grid; gap: 4px; }
+    details.full p, details.full li { font-size: 0.86rem; }
+    details.full ol { margin: 4px 0 0 1.6em; }
+    details.full ol li { font-size: 0.76rem; color: #4a5568; }
+    .det a, .foot a { color: #1a56db; overflow-wrap: anywhere; }
+    sup { font-size: 0.68em; color: #5b6b7d; margin-left: 2px; line-height: 0; }
+
+    .q-top { display: flex; justify-content: space-between; font-size: 0.82rem; color: #4a5568; font-weight: 700; margin-bottom: 6px; }
+    .q-text { font-size: 1.05rem; font-weight: 700; color: #1a365d; margin-bottom: 10px; }
+    .opts { display: grid; gap: 7px; }
+    .opts button { font: inherit; font-size: 0.92rem; text-align: left; padding: 10px 14px; border: 1px solid #a0aec0; border-radius: 10px; background: #fff; color: #2d3748; cursor: pointer; }
+    .opts button:not([aria-disabled]):hover { border-color: #1a56db; background: #ebf8ff; }
+    .opts button[aria-disabled] { cursor: default; }
+    .opts button.good { border: 2px solid #2f855a; background: #f0fff4; }
+    .opts button.bad { border: 2px solid #c53030; background: #fff5f5; }
+    .opts button span { display: block; font-size: 0.76rem; font-weight: 700; margin-top: 2px; }
+    .verdict { font-weight: 700; margin: 12px 0 0; }
+    .q-next { margin: 10px 0 0; }
+    .rule { border: 0; border-top: 1px solid #e2e8f0; margin: 14px 0; }
+    .foot { margin: 18px 0; font-size: 0.84rem; color: #4a5568; display: grid; gap: 6px; }
+    .foot .read { font-size: 0.94rem; }
+
+    @media (max-width: 860px) {
+      .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "pic" "det" "more"; grid-template-rows: none; }
+      .stage { max-width: 420px; }
+    }
+    @media (max-width: 480px) {
+      header { padding: 10px 14px; } header .tagline { display: none; }
+      main { padding: 10px 10px 32px; }
+      h1 { font-size: 1.1rem; }
+      .notice { margin-bottom: 8px; font-size: 0.72rem; }
+      .panel { padding: 10px; }
+      #mode { display: flex; width: 100%; } #mode button { flex: 1; padding: 8px 4px; }
+      .slices canvas { display: none; } .slices { grid-template-columns: repeat(3, minmax(0, 1fr)); } .slices button { padding: 5px 0; font-size: 0.78rem; }
+      .stage { max-width: 215px; }
+      .key { font-size: 1.2rem; margin: 6px 0 8px; }
+      .see { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
+      .tiles.a li { font-size: 0.95rem; padding: 6px 8px; gap: 7px; border-left-width: 4px; } .tiles { gap: 5px; }
+    }
+  </style>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+  <header>
+    <div class="logo"><a href="/">RT-Lab</a></div>
+    <span class="tagline">DWI高信号と脳の症状マップ</span>
+    <a class="home-link" href="/#tools">← ツール一覧</a>
+  </header>
+  <main>
+    <div class="top">
+      <h1>DWI高信号と脳の症状マップ</h1>
+      <div class="seg" id="mode" role="group" aria-label="使い方">
+        <button type="button" data-m="map" aria-pressed="true">学ぶ</button>
+        <button type="button" data-m="quiz" aria-pressed="false">クイズ</button>
+      </div>
+    </div>
+    <p class="notice"><b>学習用です。診断には使えません。</b>図は手描きの概略で、症状は代表的なものです。</p>
+
+    <div class="app" id="app">
+      <section class="panel pic" aria-label="断面の模式図">
+        <div class="slices" id="slices" role="group" aria-label="断面の高さ"></div>
+        <div class="stage" id="stage">
+          <canvas id="brain"></canvas>
+          <svg id="hits" role="group" aria-label="光らせる場所"></svg>
+          <span class="r">患者の右</span><span class="l">患者の左</span>
+        </div>
+      </section>
+      <section class="panel det" id="detail" aria-live="polite"></section>
+      <section class="panel more" aria-label="部位の名前から選ぶ">
+        <div class="ctrl">
+          <div class="seg" id="seq" role="group" aria-label="画像の種類">
+            <button type="button" data-s="dwi" aria-pressed="true">DWI</button>
+            <button type="button" data-s="adc" aria-pressed="false">ADC map</button>
+          </div>
+          <span class="hint">急性期の脳梗塞を想定した図です。</span>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="この断面の部位"></div>
+      </section>
+    </div>
+
+    <div class="foot">
+      <p class="read">📖 より詳しい解説：<a href="/blog/dwi-high-signal-symptoms/">DWIの高信号は脳梗塞だけではない｜ADCとの見比べ方と、光る場所ごとの症状早見表</a>（RT-Lab Blog）</p>
+      <p>症状に気づいたとき、気になる所見があるときは、施設の手順に沿って、すぐに医師へ伝えてください。</p>
+      <p>画像や個人情報の入力・保存・送信はありません。症状の文は論文と照合していますが、医師の監修は受けていません。</p>
+    </div>
+  <!-- FAQ:START 自動生成。手で編集しない。元は同ページの FAQPage 構造化データ（scripts/generate-faq.js） -->
+  <section class="rt-faq" aria-labelledby="rt-faq-title">
+    <h2 class="rt-faq-title" id="rt-faq-title">よくある質問</h2>
+    <h3 class="rt-faq-q">DWI高信号と脳の症状マップは何ができるツールですか？</h3>
+    <p class="rt-faq-a">頭部MRIの6つの断面の模式図で場所を選ぶと、そこがDWIで光ったときに起こりうる症状を、出る側と一緒に表示します。病変の左右を切り替えると、症状の側や、失語・無視などの違いが分かります。10問のクイズもあります。</p>
+    <h3 class="rt-faq-q">光った場所と症状は必ず一致しますか？</h3>
+    <p class="rt-faq-a">必ずは一致しません。同じ場所でも症状は病変の大きさや個人差で変わり、別の場所の病変が同じ症状を起こすこともあります。血管の支配や、言葉を担う側にも個人差があります。このツールは、右利きの人に多い左半球が言葉を担う場合を示しています。</p>
+    <h3 class="rt-faq-q">患者さんの画像を読み込めますか？診断に使えますか？</h3>
+    <p class="rt-faq-a">読み込めません。学習のための模式図だけを使うツールで、診断や治療の判断、読影の代わりには使えません。検査中に症状や気になる所見に気づいたときは、施設の手順に沿って、すぐに医師へ伝えてください。</p>
+  </section>
+  <!-- FAQ:END -->
+
+  <!-- RELATED:START 自動生成。手で編集しない（scripts/generate-related.js） -->
+  <nav class="rt-related" aria-labelledby="rt-related-title">
+    <h2 class="rt-related-title" id="rt-related-title">関連ツール</h2>
+    <ul class="rt-related-list">
+      <li><a href="/mri-simulator/">MRIシミュレータ</a><span class="rt-related-desc">TE・TR・TIを動かして画像コントラストの変化を学べる教育用シミュレータ</span></li>
+      <li><a href="/brain-diff/">脳画像差分ツール</a><span class="rt-related-desc">脳CT/MRIの2シリーズを位置合わせして差分を可視化</span></li>
+      <li><a href="/mri-qa/">MRI日常点検ツール</a><span class="rt-related-desc">ファントムのDICOM画像からSNR・均一性・ゴースト比を計算</span></li>
+    </ul>
+  </nav>
+  <!-- RELATED:END -->
+
+  </main>
+  <div id="float" class="hidden" aria-hidden="true"></div>
+  <script src="dwi-data.js"></script>
+  <script src="dwi-shapes.js"></script>
+  <script src="dwi-draw.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    const D = window.DwiData, S = window.DwiShapes, draw = window.DwiDraw, $ = id => document.getElementById(id);
+    const NS = 'http://www.w3.org/2000/svg';
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const st = { mode: 'map', slice: 'ganglia', id: 'plic', side: 'L', seq: 'dwi', quiz: null, open: false };
+    const sideName = (r, side) => (r.noside ? '' : D.JP[side] + 'の') + r.name;
+    const sliceOf = r => D.SLICES.find(s => s.id === r.slice);
+
+    // ---------- 断面と当たり判定
+    $('slices').innerHTML = D.SLICES.map(s => `<button type="button" data-s="${s.id}"><canvas></canvas>${s.name}</button>`).join('');
+    for (const b of $('slices').children) {
+      const t = document.createElement('canvas'), cv = b.firstChild; draw(t, b.dataset.s, 'dwi', [], 90, 120);
+      cv.width = cv.height = 120; const h = Math.min(120, t.height), w = 120 * h / t.height; cv.getContext('2d').drawImage(t, (120 - w) / 2, (120 - h) / 2, w, h);
+    }
+    function setSlice(id) {
+      const sv = $('hits'); if (id === st.slice && sv.childNodes.length) return;
+      st.slice = id; sv.innerHTML = ''; sv.setAttribute('viewBox', S[id].box.join(' '));
+      for (const [rid, d] of S[id].regions) for (const side of ['R', 'L']) {
+        const p = document.createElementNS(NS, 'path'), l = document.createElementNS(NS, 'path');
+        for (const e of [p, l]) { e.setAttribute('d', d); if (side === 'R') e.setAttribute('transform', 'scale(-1,1)'); }
+        p.setAttribute('class', 'hit'); p.dataset.id = rid; p.dataset.side = side; l.setAttribute('class', 'line');
+        p.setAttribute('role', 'button'); p.setAttribute('aria-label', sideName(D.byId(rid), side));
+        sv.append(p, l);
+      }
+    }
+    function renderStage() {
+      const quiz = st.mode === 'quiz', q = quiz && st.quiz.q, done = quiz && st.quiz.picked != null, hide = quiz && (!q || (q.kind === 'loc' && !done));
+      $('stage').classList.toggle('quiz-on', quiz); $('stage').classList.toggle('answered', !!done);
+      draw($('brain'), st.slice, st.seq, hide ? [] : [{ id: st.id, side: st.side }], 190, 860);
+      for (const h of $('hits').querySelectorAll('.hit')) {
+        h.setAttribute('aria-pressed', !hide && (!quiz || done) && h.dataset.id === st.id && (h.dataset.side === st.side || !!D.byId(st.id).noside));
+        h.setAttribute('tabindex', quiz ? '-1' : '0');
+      }
+      $('hits').setAttribute('aria-hidden', quiz);
+      for (const b of $('slices').children) b.setAttribute('aria-pressed', b.dataset.s === st.slice);
+      for (const b of $('seq').children) b.setAttribute('aria-pressed', b.dataset.s === st.seq);
+      $('slices').classList.toggle('hidden', quiz); $('chips').classList.toggle('hidden', quiz);
+      $('chips').innerHTML = D.REGIONS.filter(r => r.slice === st.slice).map(r => `<button type="button" data-id="${r.id}" aria-pressed="${r.id === st.id}">${esc(r.name)}</button>`).join('');
+    }
+
+    // ---------- 人の図（向かい合って見た図。画像と同じく、向かって左が患者の右）
+    const COL = { motor: '#c53030', sense: '#2b6cb0', atax: '#b7791f' };
+    const PARTS = { // 患者の左（向かって右）側の形
+      face: 'M60,6 C79,6 86,20 85,35 C84,50 73,61 60,61Z', arm: 'M80,74 C92,76 96,86 97,100 L104,146 C104,154 95,155 93,148 L82,108Z', hand: 'M92,145 L105,143 C109,154 107,164 101,165 C95,165 92,156 92,145Z', leg: 'M61,154 L84,154 L80,238 C80,243 66,243 66,238Z',
+    };
+    const mir = (d, s, a) => `<path d="${d}" ${s === 'R' ? 'transform="translate(120,0) scale(-1,1)"' : ''} ${a}/>`;
+    function man(tags) {
+      const paint = {}, add = (p, s, t) => { const k = p + s; (paint[k] = paint[k] || []).push(t); };
+      for (const t of tags) { const T = D.TAGS[t.id]; if (!t.side || !T.part) continue; for (const p of T.part === 'limb' ? ['arm', 'leg'] : [T.part]) add(p, t.side, { kind: T.kind, lv: t.lv }); }
+      let o = '<path d="M44,66 L76,66 C84,68 86,76 84,94 L84,154 L36,154 L36,94 C34,76 36,68 44,66Z" fill="#e2e8f0"/>', over = '';
+      for (const p of ['face', 'arm', 'hand', 'leg']) for (const s of ['R', 'L']) o += mir(PARTS[p], s, 'fill="#cbd5e0"');
+      for (const p of ['face', 'arm', 'hand', 'leg']) for (const s of ['R', 'L']) {
+        let v = paint[p + s]; if (!v) continue;
+        const lv = Math.min(...v.map(x => x.lv)); v = [...new Set(v.filter(x => x.lv === lv).map(x => x.kind))];
+        const a = `fill="${v.length > 1 ? 'url(#h-' + v[0] + '-' + v[1] + ')' : COL[v[0]]}" `;
+        over += `<g ${lv === 2 ? 'opacity="0.38"' : ''}>${mir(PARTS[p], s, a)}${p === 'arm' ? mir(PARTS.hand, s, a) : ''}</g>`;
+      }
+      // 目・口・耳は顔の上に描く
+      const X = (s, x) => (s === 'L' ? x : 120 - x), eyeOf = s => tags.find(t => t.side === s && t.id === 'eye'), lid = s => tags.find(t => t.side === s && t.id === 'ptosis');
+      const hemi = tags.find(t => t.id === 'hemianopia');
+      for (const s of ['R', 'L']) {
+        const x = X(s, 72), e = eyeOf(s), l = lid(s);
+        over += `<circle cx="${x}" cy="30" r="5.5" fill="#fff" stroke="${e || l ? COL.motor : '#4a5568'}" stroke-width="${e || l ? 2.2 : 1}"/><circle cx="${x + (e ? (s === 'L' ? 2 : -2) : 0)}" cy="30" r="2.2" fill="#1a202c"/>`;
+        if (l) over += `<path d="M${x - 6.5},30 A6.5,6.5 0 0 1 ${x + 6.5},30Z" fill="${COL.motor}"/>`;
+        if (tags.some(t => t.side === s && t.id === 'hearing')) over += `<ellipse cx="${X(s, 88)}" cy="33" rx="5" ry="8" fill="${COL.sense}" stroke="#fff"/>`;
+      }
+      const tg = tags.find(t => t.id === 'tongue');
+      over += tg ? `<path d="M52,48 L68,48 C68,58 52,58 52,48Z" fill="#fff" stroke="#4a5568"/>` + mir('M60,48 L68,48 C68,55 65,56 60,56Z', tg.side, `fill="${COL.motor}"`) : '<path d="M53,49 Q60,53 67,49" fill="none" stroke="#4a5568" stroke-width="1.5"/>';
+      const neg = tags.find(t => t.id === 'neglect'); let zone = '';
+      if (neg) zone = `<rect x="${neg.side === 'L' ? 108 : -14}" y="2" width="26" height="242" rx="6" fill="#718096" opacity="${neg.lv === 1 ? 0.45 : 0.22}"/>${[...'気づかない側'].map((c, i) => `<text x="${neg.side === 'L' ? 121 : -1}" y="${88 + i * 14}" font-size="11" font-weight="700" fill="#1a202c" text-anchor="middle">${c}</text>`).join('')}`;
+      let field = '';
+      if (hemi) { // 視野は患者から見た向き。人の図と左右が逆になるので、別枠で「見え方」として描く
+        const half = x => `<circle cx="${x}" cy="20" r="17" fill="#fff" stroke="#4a5568"/><path d="M${x},3 A17,17 0 0 ${hemi.side === 'L' ? 0 : 1} ${x},37Z" fill="#2d3748"/>`;
+        field = `<svg viewBox="0 0 120 52" role="img" aria-label="見え方の図。両目とも${D.JP[hemi.side]}半分が見えない">${half(38)}${half(82)}<text x="60" y="50" text-anchor="middle" font-size="9.5" fill="#4a5568">患者から見た視野</text></svg>`;
+      }
+      const pats = [['motor', 'sense'], ['sense', 'atax'], ['motor', 'atax'], ['sense', 'motor']].map(([a, b]) => `<pattern id="h-${a}-${b}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${COL[a]}"/><rect width="4" height="8" fill="${COL[b]}"/></pattern>`).join('');
+      return `<div class="man"><div class="lr"><span>患者の右</span><span>患者の左</span></div><svg viewBox="-16 0 152 246" role="img" aria-label="症状が出る側の図"><defs>${pats}</defs>${zone}${o}${over}</svg>${field}</div>`;
+    }
+
+    // ---------- 症状の表示
+    const tile = t => `<li class="k-${D.TAGS[t.id].kind || 'none'}">${t.side ? `<span class="lr-tag">${D.JP[t.side]}</span>` : ''}${esc(t.label)}</li>`;
+    function detailHtml(r, side, quiz) {
+      const refs = [], cite = ks => '<sup>' + ks.map(k => { if (!refs.includes(k)) refs.push(k); return refs.indexOf(k) + 1; }).join(',') + '</sup>';
+      const tags = D.tagsOf(r, side), a = tags.filter(t => t.lv === 1), b = tags.filter(t => t.lv === 2), li = x => `<li>${esc(x.s)}${cite(x.r)}</li>`;
+      const sx = D.symptomsOf(r, side).map(li).join(''), pit = D.pitfallsOf(r).map(li).join('');
+      const tip = r.tip ? `<h3>現場で</h3><p>${esc(D.fill(r.tip, side))}${cite(r.tipr)}</p>` : '';
+      const list = refs.map(k => { const x = D.REFS[k], u = x.doi ? 'https://doi.org/' + x.doi : x.url || (x.pmid ? 'https://pubmed.ncbi.nlm.nih.gov/' + x.pmid + '/' : ''); return `<li>${esc(x.t)}${u ? ` <a href="${u}" target="_blank" rel="noopener">${x.doi ? 'doi:' + esc(x.doi) : x.pmid ? 'PMID ' + x.pmid : 'NCBI Bookshelf'}</a>` : ''}</li>`; }).join('');
+      const seg = quiz || r.noside ? '' : `<div class="seg" id="side" role="group" aria-label="病変の側">${['R', 'L'].map(s => `<button type="button" data-side="${s}" aria-pressed="${s === side}">${D.JP[s]}の病変</button>`).join('')}</div>`;
+      return `<div class="card-head"><h2>${esc(sideName(r, side))}</h2>${seg}</div>
+        <p class="key">${esc(D.keyOf(r, side))}</p>
+        <div class="see">${man(tags)}<div>${a.length ? `<p class="lv">主な症状</p><ul class="tiles a">${a.map(tile).join('')}</ul>` : ''}${b.length ? `<p class="lv">起こることがある</p><ul class="tiles b">${b.map(tile).join('')}</ul>` : ''}</div></div>
+        <p class="art"><b>代表的な血管</b>　${esc(r.artery)}</p>
+        <details class="full" ${st.open ? 'open' : ''}><summary>くわしく（見つけ方・注意・出典）</summary><h3>症状の詳細</h3><ul>${sx}</ul><h3>断面での見つけ方</h3><p>${esc(r.find)}</p>${tip}${pit ? `<h3>画像を見るときの注意</h3><ul>${pit}</ul>` : ''}<h3>出典</h3><ol>${list}</ol></details>`;
+    }
+    function render() {
+      $('float').classList.add('hidden');
+      for (const b of $('mode').children) b.setAttribute('aria-pressed', b.dataset.m === st.mode);
+      renderStage();
+      if (st.mode === 'map') $('detail').innerHTML = detailHtml(D.byId(st.id), st.side); else renderQuiz();
+    }
+    function select(id, side) { st.id = id; if (side) st.side = side; setSlice(D.byId(id).slice); render(); }
+
+    // ---------- クイズ
+    function startQuiz() { st.quiz = { list: D.makeQuiz(10, Math.random), at: 0, ok: 0, miss: [] }; openQ(); }
+    function openQ() { const z = st.quiz; z.q = z.list[z.at]; z.picked = null; st.seq = 'dwi'; select(z.q.id, z.q.side); }
+    function renderQuiz() {
+      const z = st.quiz, q = z.q;
+      if (!q) {
+        $('detail').innerHTML = `<h2 tabindex="-1" id="q-focus">結果：${z.list.length}問中 ${z.ok}問 正解</h2>${z.miss.length ? '<p>まちがえた場所を見直せます。</p><div class="chips">' + z.miss.map(m => `<button type="button" data-id="${m.id}" data-side="${m.side}">${esc(sideName(D.byId(m.id), m.side))}</button>`).join('') + '</div>' : '<p>全問正解です。</p>'}<p class="q-next"><button type="button" class="btn main" id="again">もう一度（別の10問）</button></p>`;
+        return;
+      }
+      const r = D.byId(q.id), done = z.picked != null;
+      const opts = q.options.map((o, i) => `<button type="button" data-i="${i}" class="${done ? (o.ok ? 'good' : i === z.picked ? 'bad' : '') : ''}" ${done ? 'aria-disabled="true"' : ''}>${esc(o.text)}${!done ? '' : o.ok ? '<span>○ 正解</span>' : i === z.picked ? `<span>× 選んだ答え${o.flipped ? '（左右が逆）' : ''}</span>` : ''}</button>`).join('');
+      $('detail').innerHTML = `<div class="q-top"><span>${z.at + 1} / ${z.list.length}問</span><span>正解 ${z.ok}</span></div><p class="q-text" tabindex="-1" id="q-focus">${esc(q.kind === 'sx' ? '光っている場所の病変で、最も考えられる症状は？' : `「${D.keyOf(r, q.side)}」。最も考えられる病変の場所は？`)}</p><div class="opts">${opts}</div>` +
+        (done ? `<p class="verdict">${q.options[z.picked].ok ? '正解です。' : '不正解です。'}</p><p class="q-next"><button type="button" class="btn main" id="next">${z.at + 1 < z.list.length ? '次の問題' : '結果を見る'}</button></p><hr class="rule">${detailHtml(r, q.side, true)}` : '');
+    }
+
+    // ---------- 操作
+    const hitOf = e => e.target.closest('.hit');
+    $('hits').addEventListener('click', e => { const h = hitOf(e); if (h) select(h.dataset.id, h.dataset.side); });
+    $('hits').addEventListener('keydown', e => { const h = hitOf(e); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(h.dataset.id, h.dataset.side); } });
+    $('hits').addEventListener('pointermove', e => {
+      const h = hitOf(e), f = $('float'), show = h && e.pointerType === 'mouse' && st.mode === 'map'; f.classList.toggle('hidden', !show); if (!show) return;
+      const r = D.byId(h.dataset.id); f.innerHTML = `<b>${esc(sideName(r, h.dataset.side))}</b>${esc(D.keyOf(r, h.dataset.side))}`;
+      f.style.left = Math.min(e.clientX + 16, window.innerWidth - 286) + 'px'; f.style.top = (e.clientY + 18) + 'px';
+    });
+    $('hits').addEventListener('pointerleave', () => $('float').classList.add('hidden'));
+    $('slices').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.s !== st.slice) { const l = S[b.dataset.s].regions; select(l[l.length - 1][0]); } });
+    $('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { select(b.dataset.id); $('chips').querySelector(`[data-id="${b.dataset.id}"]`).focus(); } });
+    $('seq').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.seq = b.dataset.s; renderStage(); } });
+    $('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.m === st.mode) return; st.mode = b.dataset.m; if (st.mode === 'quiz') startQuiz(); else render(); });
+    $('detail').addEventListener('toggle', e => { if (e.target.matches('details.full')) st.open = e.target.open; }, true);
+    $('detail').addEventListener('click', e => {
+      const b = e.target.closest('button'), z = st.quiz; if (!b) return;
+      if (b.dataset.i != null) { if (z.picked != null) return; z.picked = +b.dataset.i; if (z.q.options[z.picked].ok) z.ok++; else z.miss.push(z.q); render(); $('next').focus({ preventScroll: true }); }
+      else if (b.id === 'next') { z.at++; if (z.at < z.list.length) openQ(); else { z.q = null; z.picked = null; render(); } $('q-focus').focus({ preventScroll: true }); $('mode').scrollIntoView({ block: 'nearest' }); }
+      else if (b.id === 'again') { startQuiz(); $('q-focus').focus({ preventScroll: true }); }
+      else if (b.dataset.id) { st.mode = 'map'; select(b.dataset.id, b.dataset.side); }
+      else if (b.dataset.side) { st.side = b.dataset.side; render(); $('side').querySelector(`[data-side="${st.side}"]`).focus(); }
+    });
+    setSlice(st.slice); render();
+  })();
+  </script>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

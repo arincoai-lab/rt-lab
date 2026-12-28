@@ -56,6 +56,12 @@ jobs:
       - name: MRI daily QA checks
         run: node scripts/test-mri-qa.js
 
+      # DWI高信号と脳の症状マップ（根拠の照合表・左右の向き・クイズの選択肢・早見表のドリフト）
+      - name: DWI brain map checks
+        run: |
+          node scripts/test-dwi-brain-map.js
+          node scripts/generate-dwi-table.js --check
+
       # 胸部X線写真の匠の採点（EUR 16260 との照合表・満点に届く・1項目だけ崩すとその項目だけ減点）
       - name: Chest X-ray game scoring checks
         run: node scripts/test-chest-xray.js

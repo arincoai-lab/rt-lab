@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!-- 記事 /blog/dwi-high-signal-symptoms/ の図（adc-pairs.png）の原稿。形はツールの dwi-shapes.js を使う。
+     作り方: リポジトリのルートで python3 -m http.server 8080 を動かし、http://localhost:8080/scripts/dwi-adc-pairs.html を
+     幅900px・deviceScaleFactor 2 の Chromium で開き、#fig を撮って blog/dwi-high-signal-symptoms/adc-pairs.png に保存する。 -->
+<html lang="ja"><head><meta charset="UTF-8"><title>DWIとADC mapの見比べ</title>
+<style>
+  body { margin: 0; font-family: 'Noto Sans JP', sans-serif; color: #1a202c; background: #fff; }
+  #fig { width: 900px; box-sizing: border-box; padding: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  figure { margin: 0; } canvas { display: block; width: 100%; border-radius: 6px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-size: 13px; text-align: center; font-weight: 700; color: #4a5568; }
+  b { display: block; font-size: 16px; margin-top: 8px; text-align: center; } p { margin: 2px 0 0; font-size: 13px; text-align: center; }
+</style></head><body><div id="fig"></div>
+<script src="/dwi-brain-map/dwi-data.js"></script><script src="/dwi-brain-map/dwi-shapes.js"></script><script src="/dwi-brain-map/dwi-draw.js"></script>
+<script>
+  // [見出し, 説明, DWIの明るさ, ADCの明るさ]。0 は病変を描かない
+  const P = [['拡散が低下', 'DWI 明るい・ADC 暗い', 250, 34], ['T2 shine-through', 'DWI 明るい・ADC 下がらない', 225, 190], ['ADCの偽正常化', 'DWI 明るい・ADC 周りと同じ', 225, 104], ['DWI陰性の脳梗塞', 'どちらも変化が見えない', 0, 0]];
+  for (const [t, d, a, b] of P) {
+    const f = document.createElement('figure'); f.innerHTML = `<div class="two"><div><canvas></canvas>DWI</div><div><canvas></canvas>ADC</div></div><b>${t}</b><p>${d}</p>`;
+    f.querySelectorAll('canvas').forEach((c, i) => DwiDraw(c, 'convexity', i ? 'adc' : 'dwi', a ? [{ id: 'cso', side: 'L', level: i ? b : a }] : [], 120, 300));
+    document.getElementById('fig').append(f);
+  }
+</script></body></html>
