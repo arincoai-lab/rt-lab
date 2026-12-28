@@ -1,0 +1,343 @@
+{
+  "purpose": "DWI高信号と脳の症状マップ（dwi-brain-map/）の症状の文と、論文の原文を突き合わせた記録。dwi-data.js の根拠（REFS の鍵）ごとに、読んだ範囲と原文の抜粋を残す。",
+  "collated_on": "2026-12-28",
+  "collated_by": "Claude（PubMed の抄録・PMC の本文を取得して照合）。医師・第三者の監修は受けていない",
+  "limits": [
+    "抄録だけを読んだ論文は、本文の数値や例外を確認していない",
+    "支配動脈・見つけ方（find）・技師向けの一言の多くは、一般的な神経解剖・業務の知識で、個別の論文と照合していない（根拠の鍵 G）",
+    "断面図の形と境界は手描きの概略で、アトラスから取ったものではない"
+  ],
+  "refs": {
+    "basic": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "In right-handed group 93.3% subjects showed left cortical dominance"
+      ]
+    },
+    "kang": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "severe motor dysfunction was related to supplementary motor area/paracentral lobule involvement",
+        "Hypobulia/apathy (n = 43) was related to involvement of frontal pole (p = 0.002), corpus callosum/cingulate gyrus (p = 0.003), and superior frontal gyrus",
+        "Grasp reflex (n = 25) was related to corpus callosum involvement"
+      ]
+    },
+    "kumralACA": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "left-side infarction (30 patients) consisting of mutism, transcortical motor aphasia, and hemiparesis with lower limb predominance; right side infarction (16 patients) accompanied by acute confusional state, motor hemineglect and hemiparesis; bilateral infarction (two patients) presented with akinetic mutism"
+      ]
+    },
+    "nagaratnam": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "The paracentral lobule syndrome (group 1) was characterized by contralateral motor weakness, the leg more than the arm.",
+        "The pseudoparkinsonian group with extrapyramidal features attributable to involvement of the supplementary motor area"
+      ]
+    },
+    "rissardo": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "Presentations following damage to this area can mimic ulnar, median, or radial neuropathy as well."
+      ]
+    },
+    "zhang": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "All patients presented sudden contralateral hand paresis, 12 (63.2%) of them had only isolated hand paralysis"
+      ]
+    },
+    "bassetti": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "The pseudothalamic sensory syndrome consists of a faciobrachiocrural impairment of elementary sensation",
+        "All patients have an inferior-anterior parietal stroke",
+        "The cortical sensory syndrome consists of an isolated loss of discriminative sensation (stereognosis, graphesthesia, position sense) involving one or two parts of the body. These patients show a superior-posterior parietal stroke.",
+        "The only constant association was between conduction aphasia and right-sided pseudothalamic sensory deficit."
+      ]
+    },
+    "beckmann": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "The main clinical feature was faciobrachiocrural paralysis associated dysarthria (51.6%)."
+      ]
+    },
+    "read": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "Patients most commonly presented with weakness and/or sensory disturbance affecting mainly the upper limbs"
+      ]
+    },
+    "kumralCR": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "different complete or partial sensory-motor symptoms with dysarthria"
+      ]
+    },
+    "schonewille": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "Pure motor stroke was associated with lesions in the posterior limb of the internal capsule (PLIC), pons, corona radiata, and medial medulla; ataxic hemipareses with lesions in the PLIC, corona radiata, pons, and insular cortex; sensorimotor stroke with lesions in the PLIC and lateral medulla; dysarthria-clumsy hand syndrome with lesions in the PLIC and caudate nucleus; and pure sensory stroke with a lesion in the thalamus."
+      ]
+    },
+    "dereuck": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "Pure motor stroke (MS) correlated significantly with the presence of the responsible lacune in the internal capsule"
+      ]
+    },
+    "palomeras": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "Lacunar syndrome was present in 83.3% of patients."
+      ]
+    },
+    "genu": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "The most prominent finding was contralateral facial and lingual hemiparesis with dysarthria. Three patients also showed unilateral mastication-palatal-pharyngeal weakness",
+        "Mild limb involvement was limited to hand weakness in 4 patients."
+      ]
+    },
+    "caplanCau": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "Thirteen patients had motor signs, most often a slight transient hemiparesis. Dysarthria was common (11 patients).",
+        "abulia (10 patients), agitation and hyperactivity (7 patients), contralateral neglect (3 patients, all right caudate), and language abnormalities (2 patients, both left caudate)"
+      ]
+    },
+    "donnan": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "The most common clinical presentation was that of a stroke affecting mainly the upper limb with cortical signs such as dysphasia, neglect or dyspraxia.",
+        "proximal middle cerebral artery abnormalities causing occlusion of multiple lateral striate arteries at their origins"
+      ]
+    },
+    "karnath": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "the right superior temporal cortex, the insula and subcortically putamen and caudate nucleus are the neural structures damaged significantly more often in patients with spatial neglect"
+      ]
+    },
+    "schmahmann": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "Tuberothalamic territory strokes produce impairments of arousal and orientation, learning and memory, personality, and executive function; superimposition of temporally unrelated information; and emotional facial paresis. Paramedian infarcts cause decreased arousal, particularly if the lesion is bilateral, and impaired learning and memory.",
+        "Language deficits result from left paramedian lesions and from left tuberothalamic lesions",
+        "Right thalamic lesions in both these vascular territories produce visual-spatial deficits, including hemispatial neglect. Inferolateral territory strokes produce contralateral hemisensory loss, hemiparesis and hemiataxia, and pain syndromes"
+      ]
+    },
+    "percheron": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "Among the 10 included patients, AMS was the most common presentation (90%)."
+      ]
+    },
+    "levine": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "patients with recent infarcts whose only or predominant clinical feature was that of nonfluent speech"
+      ]
+    },
+    "hillis": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "word comprehension impairment (a deficit in the meaning of words, or lexical semantics) in acute stroke was strongly associated with the presence of hypoperfusion or infarct in Wernicke's area"
+      ]
+    },
+    "caplanMCA": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "left hemianopia, left visual neglect, and constructional apraxia (4 of 5 tested). Five patients had an agitated confusional state"
+      ]
+    },
+    "zukic": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "Gerstmann`s syndrome is rare clinical entity, and has the high value in localization and the lesion is mainly localized to angular gyrus of the dominant hemisphere."
+      ]
+    },
+    "vossel": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "damage to the right angular and superior temporal gyrus was associated with higher levels of anosognosia"
+      ]
+    },
+    "yamamoto": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "Visual abnormalities were present in 66 patients (84%)."
+      ]
+    },
+    "forster": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "dysphasia/aphasia and vertigo were more common in hippocampal infarction patients",
+        "Differentiation of isolated punctuate hippocampal infarction and transient global amnesia based on neuroimaging findings is not possible."
+      ]
+    },
+    "kimMid": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "The anteromedial group (n = 18) was characterized by oculomotor disturbances (89%), ataxia (89%, bilateral in 17%), and sensory changes (39%) usually restricted to the perioral and hand areas.",
+        "The anterolateral group (n = 11) was characterized by ataxia (70%) and definitive hemiparesis (30%)"
+      ]
+    },
+    "weber": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "characterized by ipsilateral oculomotor nerve palsy and contralateral hemiparesis"
+      ]
+    },
+    "barth": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "PICA or medial PICA territory infarcts were manifested by acute vertigo and truncal ataxia, while the patients with lateral PICA territory infarcts presented with unsteadiness, limb ataxia and dysmetria without dysarthria.",
+        "Patients with SCA territory infarcts presented with dysarthria, unsteadiness and/or vertigo, limb ataxia, and dysmetria."
+      ]
+    },
+    "sohn": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "The most common clinical finding was severe gait ataxia with sudden falling (n = 9) or severe veering (n = 2)."
+      ]
+    },
+    "kumralPons": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "anteromedial pontine syndrome (58%) presented with motor deficit with dysarthria, ataxia",
+        "tegmental pontine syndrome (10%) presented with mild motor deficits and associated with sensory syndromes, eye movement disorders and vestibular system symptoms",
+        "bilateral pontine syndrome (11%) consisted with transient consciousness loss, tetraparesis and acute pseudobulbar palsy"
+      ]
+    },
+    "lis": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "characterized by quadriplegia with preserved vertical eye and eyelid movements and retained cognitive abilities"
+      ]
+    },
+    "kimINO": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "caused by small dorsal brainstem infarction"
+      ]
+    },
+    "virgo": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "classically manifests as impaired adduction ipsilateral to the lesion and abduction nystagmus contralateral to the lesion"
+      ]
+    },
+    "leeAICA02": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "The most common affected site on brain MRI was the middle cerebellar peduncle (n=11).",
+        "Audiological testings confirmed sensorineural hearing loss in 11 patients (92%)",
+        "known to be associated with vertigo, nystagmus, facial weakness, and gait ataxia"
+      ]
+    },
+    "leeAICA09": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "All but 2 (80 of 82 [98%]) patients had acute prolonged vertigo"
+      ]
+    },
+    "kimLMI": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "Patients with rostrally located lesions had dysphagia, facial paresis (P < 0.01, each) and dysarthria (P < 0.05) significantly more often",
+        "arterial dissection in 15%"
+      ]
+    },
+    "kumralMMI": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "contralateral hemiparesis, lemniscal sensory loss and ipsilateral lingual palsy"
+      ]
+    },
+    "kimMMI": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "motor dysfunction in 78 patients (91%), sensory dysfunction in 59 (73%), and vertigo/dizziness in 51 (59%)"
+      ]
+    },
+    "alkhiri": {
+      "read": "PubMed の抄録",
+      "excerpts": [
+        "DWI-negative ischemic stroke was reported in 16% (95% CI: 10-24%; after sensitivity analysis: 11% [95% CI: 8-15%])",
+        "Predictors of DWI-negative scans included posterior circulation stroke"
+      ]
+    },
+    "werring": {
+      "read": "PMC 本文（PMC7409792）",
+      "excerpts": [
+        "Involvement of the superior division of the middle cerebral artery produces contralateral hemiplegia, hemisensory loss and, on the dominant side, a non-fluent (Broca's) aphasia. Involvement of the inferior division often produces a contralateral hemianopia and, if left-sided, a fluent (Wernicke's) aphasia.",
+        "pure sensory stroke (lateral thalamus)"
+      ]
+    },
+    "insula": {
+      "read": "PMC 本文（PMC8043872）。訂正記事 PMID 36131211 があり、訂正の内容は未確認",
+      "excerpts": [
+        "weakness was reported in 53% of patients with IS",
+        "Aphasia is a typical finding of dominant hemisphere IS, being reported in 73% of left hemisphere IS",
+        "These deficits are reported more frequently in right-sided IS but are present in only 26% of right IS",
+        "A \"vestibular-like syndrome\" (VLS) has been reported in 33% of IS",
+        "The insula is supplied from the M2 segment of the MCA.",
+        "Hypertensive bursts are also frequently reported"
+      ]
+    },
+    "leeCb": {
+      "read": "PMC 本文（PMC2706413）",
+      "excerpts": [
+        "Large cerebellar infarction can cause brainstem compression, and acute hydrocephalus a few days after the onset of symptoms.",
+        "Approximately 11% (25/240) of patients with isolated cerebellar infarction had isolated vertigo only",
+        "infarcts limited to the lateral PICA can lead to dysmetria on ipsilateral limb",
+        "The low incidence of vertigo in SCA distribution may be a useful clinical distinction from PICA or AICA cerebellar infarction",
+        "patients may not be aware of their hearing loss during an attack of vertigo and vomiting"
+      ]
+    },
+    "dwiNeg": {
+      "read": "PMC 本文（PMC12842246）",
+      "excerpts": [
+        "Brainstem infarction is tied to the greatest incidence of negative DWI",
+        "ADC pseudonormalization is expected at days 5–7 and in some instances up to 3 weeks after infarction",
+        "Close inspection of the signal in the ADC map resolves diagnostic ambiguity in most cases"
+      ]
+    },
+    "dwiBeyond": {
+      "read": "PMC 本文（PMC8484843）",
+      "excerpts": [
+        "Diffusion bright signal is considered “true” when there is a corresponding dark ADC signal",
+        "a pyogenic abscess would show restricted diffusion with decreased signal on the ADC map",
+        "In sCJD, there is restricted diffusion in the basal ganglia, insular cortex, hippocampus, and cerebral cortex",
+        "described in the posterior thalamus (termed Pulvinar sign) or dorsomedial thalamus (termed Hockey stick sign)",
+        "tiny diffusion abnormalities scattered in the deep cerebral white matter and basal ganglia",
+        "Once conventional sequences for MS are positive, the DWI hyper signal intensity is because of T2 shine through effect",
+        "Diffusion restriction in the globus pallidus",
+        "Metronidazole favors the dentate nucleus and splenium of the corpus callosum",
+        "symmetrical involvement of the insula (most common), thalamus, posterior limbs of the internal capsule, and cingulate gyrus is classical for acute hepatic encephalopathy",
+        "can be seen in the internal capsules, hippocampi, and cerebral white matter",
+        "PRES is usually associated with the bright signal on ADC and normal DWI",
+        "diffusion changes in the central pons",
+        "clinically silent lesions in the splenium of the corpus callosum",
+        "Posterior cerebral regions (parieto-occipital), hippocampi, and pulvinar regions are the most common locations",
+        "PCNSL has the lowest ADC values",
+        "edema in the insular cortex which progressed to involve the hippocampus and cingulate gyrus"
+      ]
+    },
+    "spPCA": {
+      "read": "StatPearls 本文（NBK532296）",
+      "excerpts": [
+        "Unilateral occipital lobe infarction commonly produces contralateral homonymous hemianopia with macular sparing.",
+        "Alexia without agraphia, or pure alexia, follows lesions of the dominant occipital lobe and splenium of the corpus callosum",
+        "Memory impairment results from hippocampal and thalamic infarctions, with no consistent correlation with lesion laterality.",
+        "Anton syndrome follows acute bilateral occipital infarction, leading to cortical blindness with denial of visual loss."
+      ]
+    },
+    "spLMS": {
+      "read": "StatPearls 本文（NBK551670）を 2026-12-28 に読んだ。抜粋を取り直す段階で取得制限にかかり、原文の抜粋は残せていない",
+      "excerpts": [],
+      "note": "読んだ内容の要点: 反対側の体と手足の温痛覚低下、同側の顔の温痛覚低下、同側のホルネル症候群、嚥下障害・構音障害・嗄声、同側の失調、めまい・眼振、しゃっくり、原因血管は後下小脳動脈または椎骨動脈。公開前に原文の再確認が要る"
+    }
+  }
+}
