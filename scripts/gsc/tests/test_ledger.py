@@ -1,5 +1,6 @@
 import datetime as dt
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -42,7 +43,7 @@ class JudgeTest(unittest.TestCase):
     def test_judge_touched(self):
         v, reason = ledger.judge(self.R1, m(300, 0.020, 8.0), m(320, 0.05, 7.5), touched=True)
         self.assertEqual(v, "判定不能")
-        self.assertIn("コミット", reason)
+        self.assertIn("合計10行以上", reason)
 
     def test_r2_uses_clicks(self):
         v, _ = ledger.judge({"kind": "R2"}, m(300, 0.02, 9.0, clicks=10), m(300, 0.02, 8.0, clicks=12), touched=False)
@@ -132,11 +133,6 @@ class GhGitTest(unittest.TestCase):
         run = FakeRun({"pr view": (0, json.dumps({"state": "OPEN", "mergeCommit": None}))})
         self.assertIsNone(ledger.deploy_date(50, runner=run))
 
-    def test_touched_pages_maps_index_html(self):
-        run = FakeRun({"fetch": (0, ""), "git log": (0, "@@c1\nblog/x/index.html\nassets/site.css\nindex.html\n\n@@c2\ntool/index.html\n")})
-        got = ledger.touched_pages(D(2026, 11, 1), D(2026, 11, 28), runner=run)
-        self.assertEqual(got, {"/blog/x/", "/", "/tool/"})
-
 
 class WindowsFlowTest(unittest.TestCase):
     def setUp(self):
@@ -191,12 +187,12 @@ class ReviewFixesLedgerTest(unittest.TestCase):
         self.d.cleanup()
 
     def test_touched_pages_fetches_and_follows_first_parent(self):
-        run = FakeRun({"fetch": (0, ""), "git log": (0, "blog/x/index.html\n")})
+        run = FakeRun({"fetch": (0, ""), "git log": (0, "")})
         ledger.touched_pages(D(2026, 11, 1), D(2026, 11, 28), runner=run)
         self.assertEqual(run.calls[0][:3], ["git", "fetch", "origin"])
         log = next(c for c in run.calls if c[1] == "log")
         self.assertIn("--first-parent", log)
-        self.assertIn("-m", log)
+        self.assertIn("--diff-merges=first-parent", log)
 
     def test_r2_position_rise_still_judged(self):
         v, _ = ledger.judge({"kind": "R2"}, m(300, 0.01, 12.0, clicks=3), m(600, 0.05, 6.0, clicks=30), touched=False)
@@ -218,10 +214,119 @@ class ReviewFixesLedgerTest(unittest.TestCase):
         self.assertIn((2, "base"), {(w["number"], w["which"]) for w in wins})
 
 
-class SitewideCommitTest(unittest.TestCase):
-    def test_sitewide_commits_ignored(self):
-        many = "\n".join(f"tool{i}/index.html" for i in range(12))
-        out = f"@@aaa\n{many}\n\n@@bbb\nblog/x/index.html\nassets/site.css\n"
-        run = FakeRun({"fetch": (0, ""), "git log": (0, out)})
-        got = ledger.touched_pages(D(2026, 11, 1), D(2026, 11, 28), runner=run)
-        self.assertEqual(got, {"/blog/x/"})
+def patch(path, added=0, deleted=0, lines=()):
+    """`git log -p -U0` の1ファイル分。lines は +/- を付けた行をそのまま足す。"""
+    body = ["-old"] * deleted + ["+new"] * added + list(lines)
+    return "\n".join([f"diff --git a/{path} b/{path}", "index 1..2 100644", f"--- a/{path}", f"+++ b/{path}",
+                      "@@ -1 +1 @@", *body]) + "\n"
+
+
+class TouchedPagesTest(unittest.TestCase):
+    def touched(self, *patches):
+        run = FakeRun({"fetch": (0, ""), "git log": (0, "\n".join(patches))})
+        return ledger.touched_pages(D(2026, 11, 1), D(2026, 11, 28), runner=run)
+
+    def test_maps_index_html_and_ignores_other_files(self):
+        got = self.touched(patch("blog/x/index.html", 20), patch("assets/site.css", 50), patch("index.html", 12))
+        self.assertEqual(got, {"/blog/x/", "/"})
+
+    def test_small_edits_ignored(self):
+        self.assertEqual(self.touched(patch("blog/x/index.html", 4), patch("tool/index.html", 7)), set())
+
+    def test_threshold_boundary(self):
+        self.assertEqual(self.touched(patch("a/index.html", 9), patch("b/index.html", 10)), {"/b/"})
+
+    def test_replaced_line_counts_once(self):
+        self.assertEqual(self.touched(patch("a/index.html", 9, 9)), set())
+
+    def test_deletions_count(self):
+        self.assertEqual(self.touched(patch("a/index.html", 0, 10)), {"/a/"})
+
+    def test_small_edits_add_up_over_period(self):
+        self.assertEqual(self.touched(patch("a/index.html", 6), patch("b/index.html", 1), patch("a/index.html", 4)), {"/a/"})
+
+    def test_title_or_description_change_always_counts(self):
+        got = self.touched(patch("a/index.html", lines=["-<title>旧</title>", "+<title>新</title>"]),
+                           patch("b/index.html", lines=['+  <meta name="description" content="新">']))
+        self.assertEqual(got, {"/a/", "/b/"})
+
+    def test_svg_title_and_og_description_do_not_count(self):
+        got = self.touched(patch("a/index.html", lines=['+<svg><title>図</title></svg>',
+                                                        '+<meta property="og:description" content="x">']))
+        self.assertEqual(got, set())
+
+    def test_body_lines_that_look_like_headers(self):
+        got = self.touched(patch("a/index.html", lines=["--- a/z/index.html", "+++ b/z/index.html"] * 10))
+        self.assertEqual(got, {"/a/"})
+
+    def test_large_edit_in_many_page_commit_counts(self):
+        # 12ページを一度に変えても、大きく変えたページだけを数える（2026-12-27 の PR #64 の形）
+        small = [patch(f"tool{i}/index.html", 1, 1) for i in range(12)]
+        self.assertEqual(self.touched(*small, patch("blog/x/index.html", 116, 27)), {"/blog/x/"})
+
+    def test_git_log_failure_raises(self):
+        run = FakeRun({"fetch": (0, ""), "git log": (1, "")})
+        with self.assertRaises(RuntimeError):
+            ledger.touched_pages(D(2026, 11, 1), D(2026, 11, 28), runner=run)
+
+    def test_quoted_path_does_not_leak_into_previous_page(self):
+        quoted = patch("a/index.html", 20).replace("diff --git a/a/index.html b/a/index.html", 'diff --git "a/\\346/index.html" "b/\\346/index.html"')
+        self.assertEqual(self.touched(patch("a/index.html", 1), quoted), set())
+
+
+class TouchedPagesRealGitTest(unittest.TestCase):
+    """git に渡す引数の誤りは FakeRun では見つからないので、本物のリポジトリで確かめる。"""
+
+    def setUp(self):
+        self.d = tempfile.TemporaryDirectory()
+        self.root = pathlib.Path(self.d.name)
+        self.git("init", "-q", "-b", "main")
+        self.commit("2026-10-01T12:00:00", {p: "x\n" * 30 for p in ("old/index.html", "gone/index.html", "small/index.html")})
+
+    def tearDown(self):
+        self.d.cleanup()
+
+    def git(self, *args, date="2026-10-01T12:00:00"):
+        env = {**os.environ, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date,
+               "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args],
+                       cwd=self.root, env=env, check=True, capture_output=True)
+
+    def commit(self, date, files):
+        for path, text in files.items():
+            f = self.root / path
+            if text is None:
+                f.unlink()
+                continue
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(text)
+        self.git("add", "-A", date=date)
+        self.git("commit", "-q", "-m", "c", date=date)
+
+    def touched(self, cwd=None):
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+
+        def run(args, **kw):
+            if args[1] == "fetch":
+                return subprocess.CompletedProcess(args, 0, "", "")
+            return subprocess.run(args, **kw)
+        return ledger.touched_pages(D(2026, 11, 1), D(2026, 11, 28), runner=run, cwd=str(cwd or self.root))
+
+    def test_period_includes_first_and_last_day_only(self):
+        self.commit("2026-10-31T23:30:00", {"before/index.html": "a\n" * 20})
+        self.commit("2026-11-01T00:00:30", {"first/index.html": "a\n" * 20})
+        self.commit("2026-11-28T23:59:00", {"last/index.html": "a\n" * 20})
+        self.commit("2026-11-29T00:30:00", {"after/index.html": "a\n" * 20})
+        self.assertEqual(self.touched(), {"/first/", "/last/"})
+
+    def test_merge_delete_no_newline_and_small_edit(self):
+        self.git("switch", "-q", "-c", "topic")
+        self.commit("2026-10-20T12:00:00", {"merged/index.html": "a\n" * 19 + "a", "gone/index.html": None,
+                                            "small/index.html": "x\n" * 30 + "y\n" * 4})
+        self.git("switch", "-q", "main")
+        self.git("merge", "-q", "--no-ff", "-m", "m", "topic", date="2026-11-10T12:00:00")
+        self.assertEqual(self.touched(), {"/merged/", "/gone/"})
+
+    def test_same_result_from_subdirectory(self):
+        self.commit("2026-11-10T12:00:00", {"new/index.html": "a\n" * 20})
+        self.assertEqual(self.touched(cwd=self.root / "old"), {"/new/"})
