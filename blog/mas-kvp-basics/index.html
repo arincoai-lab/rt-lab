@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mAsとkVpの決め方｜15%ルールとグリッドでmAsが変わる理由 | RT-Lab Blog</title>
+<meta name="description" content="kVpはX線の透過力とコントラスト、mAsは線量とノイズを決めます。先にkVp、次にmAsを決める手順、kVp15%ルールが成り立つ範囲（計算では60〜80kVの厚い部位で合い、100kV以上ではmAs半分だと不足）、グリッドでmAsが増える理由を、FPDでの実測値と論文をもとに現役放射線技師が解説します。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:title" content="mAsとkVpの決め方｜15%ルールとグリッドでmAsが変わる理由">
+<meta property="og:description" content="kVpは透過力とコントラスト、mAsは線量とノイズ。15%ルールが合う範囲とずれる範囲、グリッドでmAsが増える理由を、計算とFPDでの実測値から整理します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rt-ai-lab.com/blog/mas-kvp-basics/">
+<meta property="og:image" content="https://rt-ai-lab.com/assets/og/mas-kvp-basics.png">
+<meta property="og:image:alt" content="mAsとkVpの決め方｜15%ルールとグリッドでmAsが変わる理由｜RT-Lab Blog">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="RT-Lab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="mAsとkVpの決め方｜15%ルールとグリッドでmAsが変わる理由">
+<meta name="twitter:description" content="kVpは透過力とコントラスト、mAsは線量とノイズ。15%ルールが合う範囲とずれる範囲、グリッドでmAsが増える理由を、計算とFPDでの実測値から整理します。">
+<meta name="twitter:image" content="https://rt-ai-lab.com/assets/og/mas-kvp-basics.png">
+<meta name="twitter:image:alt" content="mAsとkVpの決め方｜15%ルールとグリッドでmAsが変わる理由｜RT-Lab Blog">
+<link rel="canonical" href="https://rt-ai-lab.com/blog/mas-kvp-basics/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "mAsとkVpの決め方｜15%ルールとグリッドでmAsが変わる理由",
+  "description": "kVpはX線の透過力とコントラスト、mAsは線量とノイズを決めます。先にkVp、次にmAsを決める手順、kVp15%ルールが成り立つ範囲（計算では60〜80kVの厚い部位で合い、100kV以上ではmAs半分だと不足）、グリッドでmAsが増える理由を、FPDでの実測値と論文をもとに現役放射線技師が解説します。",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Person",
+    "name": "RT-Lab運営者",
+    "jobTitle": "診療放射線技師",
+    "url": "https://rt-ai-lab.com/about/",
+    "sameAs": [
+      "https://note.com/ri_ai_lab"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "RT-Lab",
+    "url": "https://rt-ai-lab.com/"
+  },
+  "mainEntityOfPage": "https://rt-ai-lab.com/blog/mas-kvp-basics/",
+  "image": "https://rt-ai-lab.com/assets/og/mas-kvp-basics.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "RT-Lab",
+      "item": "https://rt-ai-lab.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://rt-ai-lab.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "mAsとkVpの決め方",
+      "item": "https://rt-ai-lab.com/blog/mas-kvp-basics/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "kVpとmAsは、どちらを先に決めますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "kVpを先に決めます。kVpは、X線がその厚さを通り抜けられるかどうかと、写る差（コントラスト）を決めます。mAsを増やしても、透過力は変わりません。kVpを決めたあとに、検出器に届く線量が目標になるようにmAsを合わせます。自動露出制御（AEC）を使う撮影では、mAsは装置が決めます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "mAsを2倍にすると、画質はどう変わりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "検出器に届くX線の量が2倍になり、X線の数のゆらぎによるノイズは、信号に対する割合で約0.71倍（1/√2）に減ります。X線の質は変わらないので、骨と軟部組織の透過の差は変わりません。患者さんの入射線量は2倍になります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "kVp15%ルールは、どの管電圧でも使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "目安としては使えますが、ずれます。一次X線だけの計算では、水20cmの場合、kVpを15%上げたときに必要なmAsは、60kVからで元の47%、80kVからで57%、120kVからで70%でした。高い管電圧や薄い部位でmAsを半分にすると、検出器に届く線量が不足しやすくなります。変えたあとにEIやDIで確かめてください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "グリッドを外すときは、mAsをどれだけ減らせますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "検出器に届く線量をそろえるなら、露出倍数で割ります。ただし露出倍数は、厚さと管電圧で変わります。FPDでの実測では、グリッド比10:1の露出倍数は、アクリル5cm・60kVで約2.7、アクリル20cm・90kVで約4.3でした。外すと散乱線が増えてコントラストが下がるため、線量がそろっても画質は同じになりません。"
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/site.css">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="blog-header">
+  <div class="blog-header-inner">
+    <a class="blog-brand" href="/">RT-Lab</a>
+    <nav class="blog-subnav">
+      <a href="/#tools">ツール一覧</a>
+      <a href="/blog/">ブログ</a>
+      <a href="/about/">サイトについて</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="blog-main">
+  <article class="blog-article">
+    <div class="blog-article-meta">
+      <span>公開: 2026-12-28</span>
+      <span>更新: 2026-12-28</span>
+      <span>カテゴリ: 一般撮影</span>
+    </div>
+    <h1>mAsとkVpの決め方｜15%ルールとグリッドでmAsが変わる理由</h1>
+    <p class="blog-lead">
+      撮影条件は、<strong>先にkVp、次にmAs</strong>の順で決めます。kVpはX線の透過力とコントラストを、mAsは線量とノイズを決めるからです。この記事では、その理由と、条件を変えるときに使う「kVp15%ルール」と「グリッドの露出倍数」がどこまで当てはまるかを、計算とFPD（フラットパネル検出器）での実測値から整理します。
+    </p>
+
+    <nav class="blog-toc">
+      <div class="blog-toc-title">目次</div>
+      <ol>
+        <li><a href="#basics">mAsとkVpの違い（30秒版）</a></li>
+        <li><a href="#steps">撮影条件を決める順番</a></li>
+        <li><a href="#mas">mAsが変えるもの：線量とノイズ</a></li>
+        <li><a href="#kvp">kVpが変えるもの：透過力とコントラスト</a></li>
+        <li><a href="#rule15">kVp15%ルールの理由と、成り立つ範囲</a></li>
+        <li><a href="#grid">グリッドでmAsが増える理由</a></li>
+        <li><a href="#check">決めた条件をEI・DIとDRLで確かめる</a></li>
+        <li><a href="#summary">まとめ</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="basics">mAsとkVpの違い（30秒版）</h2>
+    <p>
+      kVpは管電圧、mAsは管電流と撮影時間の積です。上げたときに何が変わるかを並べます。
+    </p>
+    <div class="blog-table-wrap">
+      <table>
+        <thead><tr><th></th><th>kVpを上げる</th><th>mAsを上げる</th></tr></thead>
+        <tbody>
+          <tr><td style="white-space:nowrap;">X線</td><td>エネルギーと量が増える</td><td>量だけ増える</td></tr>
+          <tr><td style="white-space:nowrap;">画像</td><td>透過しやすくなり、コントラストは下がる</td><td>ノイズが減る</td></tr>
+          <tr><td style="white-space:nowrap;">線量</td><td>mAsが同じなら増える。mAsを下げて検出器の線量をそろえると減る</td><td>比例して増える</td></tr>
+          <tr><td style="white-space:nowrap;">決め手</td><td>部位の厚さと、見たいもの</td><td>検出器に届く線量の目標</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      フィルムの時代は、mAsが足りないと画像が白くなり、多すぎると黒くなりました。デジタルでは画像処理が明るさを整えるので、線量の過不足が見た目の濃度に出にくくなります。不足はノイズ（ざらつき）として現れ、過剰は気づかれないまま残ります。
+    </p>
+
+    <h2 id="steps">撮影条件を決める順番</h2>
+    <ol>
+      <li><strong>kVpを決める。</strong>厚い部位を通り抜けられて、見たい構造の差が残る管電圧を選びます。</li>
+      <li><strong>距離（SID）とグリッドを決める。</strong>どちらも必要なmAsを変えるので、mAsより先に固定します。</li>
+      <li><strong>mAsを決める。</strong>自動露出制御（AEC）を使うなら装置に任せます。手動なら、検出器に届く線量が施設の目標に合う値にします。</li>
+      <li><strong>条件を変えたら、mAsを補正する。</strong>kVpは15%ルール、グリッドは露出倍数、距離は逆二乗則で見積もります。</li>
+      <li><strong>結果を確かめる。</strong>EI・DIと画像のノイズを見て、線量はDRL（診断参考レベル）と比べます。</li>
+    </ol>
+    <p>
+      部位ごとの出発点になる値と、4番の補正計算は、下のツールで確認できます。
+    </p>
+    <a class="blog-cta" href="/exposure-reference/">
+      <span class="blog-cta-label">関連ツール</span>
+      <div class="blog-cta-title">一般撮影条件参照ツール</div>
+      <div class="blog-cta-desc">部位別のkVp・mAs・SID・グリッドの早見表。自施設の値に書き換えて保存できます。mAs値の計算と、距離・kVp・グリッドを変えたときのmAs補正にも対応。ブラウザ完結・無料。</div>
+    </a>
+
+    <h2 id="mas">mAsが変えるもの：線量とノイズ</h2>
+    <p>
+      mAsは、管電流（mA）と撮影時間（秒）の積です。2倍にすると、X線の数も患者さんの入射線量も2倍になります。X線のエネルギーは変わらないので、骨と軟部組織の透過の差は変わりません。
+    </p>
+    <p>
+      変わるのはノイズです。X線の数はばらつくので、信号に対するノイズの割合は、線量の平方根に反比例します。
+    </p>
+    <p class="blog-formula">ノイズの割合 ∝ 1 ÷ √(検出器に届く線量)</p>
+    <p>
+      mAsを2倍にしてもノイズは約0.71倍にしか減りません。半分にするには4倍のmAsが必要です。ざらつきをmAsだけで消そうとすると、線量が先に膨らみます。
+    </p>
+    <p>
+      同じmAsなら、mAを上げて時間を短くするほうが、体動や呼吸のぶれに強くなります。上限は、管球の容量と焦点サイズで決まります。
+    </p>
+
+    <h2 id="kvp">kVpが変えるもの：透過力とコントラスト</h2>
+    <p>
+      kVpを上げると、X線は体を通り抜けやすくなります。同じ検出器の線量を、少ない入射線量で得られるので、患者線量を下げる方向に働きます。
+    </p>
+    <p>
+      代わりに、組織による透過の差は縮みます。水20cmのうち1cmを緻密骨に置き換えて計算すると、信号の差は70kVで42%、100kVで32%でした（<a href="#calc-note">計算の前提</a>）。kVpを上げるほど骨のコントラストは下がります。
+    </p>
+    <p>
+      どこまで上げられるかは、部位と装置によります。骨盤ファントムを8台のデジタル装置で撮った研究では、標準の条件から5kVp上げると面積線量が12〜20%減り、CNR（コントラスト対ノイズ比）の低下は2〜10%でした。85〜90kVまで上げても、観察者が見た画質は変わらなかったと報告されています（Jreije ら, 2024）。装置による差が大きいため、著者らは装置ごとに最適化すべきだとしています。
+    </p>
+    <ul>
+      <li><strong>高めのkVpが向く場面:</strong> 腹部や腰椎など厚い部位、撮影時間を短くしたいとき、骨の影を薄くしたい胸部。</li>
+      <li><strong>低めのkVpが向く場面:</strong> 手足など薄い部位、わずかな差を見たいとき。</li>
+    </ul>
+
+    <h2 id="rule15">kVp15%ルールの理由と、成り立つ範囲</h2>
+    <p>
+      <strong>kVpを15%上げたら、mAsを半分にする</strong>。検出器に届く線量をほぼ保つための経験則です。たとえば80kV・20mAsを92kVに変えるなら、10mAsにします。
+    </p>
+    <p>
+      15%で約2倍になる理由は2つあります。管電圧を上げると管球から出るX線が増えることと、増えたX線が体を通り抜けやすいことです。2つ目の効き方は、体の厚さと元の管電圧で変わります。つまり、15%で2倍という関係は一定ではありません。
+    </p>
+    <p>
+      どのくらいずれるかを計算しました。図は、kVpを15%上げたとき、検出器の信号を保つのに必要なmAsです。破線より上では、mAsを半分にすると線量が足りません。
+    </p>
+    <figure style="margin:1.6em auto;max-width:600px;">
+<svg viewBox="0 0 410 350" role="img" aria-labelledby="kvp-chart-title" style="display:block;width:100%;height:auto;background:#fff;border:1px solid #dbe4ee;border-radius:8px;font-family:inherit;">
+<title id="kvp-chart-title">kVpを15%上げたときに必要なmAs。水20cmでは60kVからで47%、120kVからで70%。水5cmでは59%から75%</title>
+<line x1="50" x2="340" y1="290.0" y2="290.0" stroke="#e6ebf1"/><text x="44" y="295.0" text-anchor="end" font-size="15" fill="#5b6b7d">40%</text>
+<line x1="50" x2="340" y1="227.5" y2="227.5" stroke="#e6ebf1"/><text x="44" y="232.5" text-anchor="end" font-size="15" fill="#5b6b7d">50%</text>
+<line x1="50" x2="340" y1="165.0" y2="165.0" stroke="#e6ebf1"/><text x="44" y="170.0" text-anchor="end" font-size="15" fill="#5b6b7d">60%</text>
+<line x1="50" x2="340" y1="102.5" y2="102.5" stroke="#e6ebf1"/><text x="44" y="107.5" text-anchor="end" font-size="15" fill="#5b6b7d">70%</text>
+<line x1="50" x2="340" y1="40.0" y2="40.0" stroke="#e6ebf1"/><text x="44" y="45.0" text-anchor="end" font-size="15" fill="#5b6b7d">80%</text>
+<text x="50.0" y="312" text-anchor="middle" font-size="15" fill="#5b6b7d">60</text><text x="98.3" y="312" text-anchor="middle" font-size="15" fill="#5b6b7d">70</text><text x="146.7" y="312" text-anchor="middle" font-size="15" fill="#5b6b7d">80</text><text x="195.0" y="312" text-anchor="middle" font-size="15" fill="#5b6b7d">90</text><text x="243.3" y="312" text-anchor="middle" font-size="15" fill="#5b6b7d">100</text><text x="291.7" y="312" text-anchor="middle" font-size="15" fill="#5b6b7d">110</text><text x="340.0" y="312" text-anchor="middle" font-size="15" fill="#5b6b7d">120</text>
+<text x="195" y="338" text-anchor="middle" font-size="15" fill="#5b6b7d">変更前の管電圧（kV）</text><text x="12" y="22" font-size="15" fill="#5b6b7d">必要なmAs（変更前を100%とする）</text>
+<line x1="50" x2="340" y1="227.5" y2="227.5" stroke="#243447" stroke-width="2" stroke-dasharray="6 5"/><text x="340" y="248.5" text-anchor="end" font-size="15" fill="#243447">15%ルール（半分）</text>
+<polyline points="50.0,173.1 98.3,153.1 146.7,133.1 195.0,113.7 243.3,98.1 291.7,80.6 340.0,71.9" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50.0" cy="173.1" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/><circle cx="98.3" cy="153.1" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/><circle cx="146.7" cy="133.1" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/><circle cx="195.0" cy="113.7" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/><circle cx="243.3" cy="98.1" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/><circle cx="291.7" cy="80.6" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/><circle cx="340.0" cy="71.9" r="4.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<polyline points="50.0,244.4 98.3,215.0 146.7,183.8 195.0,156.2 243.3,135.0 291.7,113.1 340.0,101.9" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50.0" cy="244.4" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/><circle cx="98.3" cy="215.0" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/><circle cx="146.7" cy="183.8" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/><circle cx="195.0" cy="156.2" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/><circle cx="243.3" cy="135.0" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/><circle cx="291.7" cy="113.1" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/><circle cx="340.0" cy="101.9" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="350" y="76.9" font-size="15" fill="#243447">水5cm</text><text x="350" y="106.9" font-size="15" fill="#243447">水20cm</text>
+</svg>
+      <figcaption style="font-size:0.88rem;color:#5b6b7d;margin-top:0.5em;">一次X線だけの計算値（RT-Lab）。実際の装置で測った値ではありません。</figcaption>
+    </figure>
+    <div class="blog-table-wrap">
+      <table>
+        <thead><tr><th>kV</th><th>水5cm</th><th>水10cm</th><th>水20cm</th></tr></thead>
+        <tbody>
+<tr><td>60→69</td><td>59%</td><td>54%</td><td>47%</td></tr>
+<tr><td>70→80</td><td>62%</td><td>58%</td><td>52%</td></tr>
+<tr><td>80→92</td><td>65%</td><td>62%</td><td>57%</td></tr>
+<tr><td>100→115</td><td>71%</td><td>68%</td><td>65%</td></tr>
+<tr><td>120→138</td><td>75%</td><td>73%</td><td>70%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>60〜80kVの厚い部位:</strong> 水20cmで47〜57%。15%ルールの「半分」に近く、目安として使えます。</li>
+      <li><strong>100kV以上:</strong> 65〜75%が必要です。120kVから上げてmAsを半分にすると、水20cmでも検出器の信号は約7割に落ちます。</li>
+      <li><strong>薄い部位:</strong> 水5cmでは、計算した60〜120kVのどこでも、半分では足りません。</li>
+    </ul>
+    <p>
+      kVpを一度に大きく変えると、ずれも大きくなります。80kV・20mAsを100kVに変える場合、15%ルールの式では6.3mAs、水20cmの計算では8.5mAsでした。<a href="/exposure-reference/">補正計算ツール</a>が出すのも15%ルールの値です。高い管電圧や大きな変更では、試し撮りとEIの確認を前提にしてください。
+    </p>
+    <p>
+      小規模ですが、実験の報告もあります。手・膝・肩のファントムをデジタル装置で撮った研究では、15%ルールで条件を変えても、装置の線量指標は適正範囲に収まりました（Coffey ら, 2020）。腰椎正面のファントムでは、75kVpから96kVpに上げてmAsを下げると、入射表面線量が約60%減っています（Shanahan, 2017）。
+    </p>
+    <div class="blog-note" id="calc-note">
+      <p><strong>計算の前提:</strong> X線スペクトルはSpekPy 2.5.4（タングステン、ターゲット角12°、総ろ過3.0mm Al）、被写体は水、検出器はCsI 0.6mmのエネルギー積分型。散乱線、グリッド、電気ノイズは入れていません。実際の装置では、ろ過や検出器の違いで値が変わります。</p>
+    </div>
+
+    <h2 id="grid">グリッドでmAsが増える理由</h2>
+    <p>
+      グリッドは、斜めに進む散乱線を鉛の箔で止めます。同時に、画像を作る一次X線の一部も箔や中間物質で止まります。検出器に届く線量は、散乱線と一次線の両方が減ったぶん下がります。それを元に戻すための倍率が<strong>露出倍数（Bucky factor）</strong>です。
+    </p>
+    <p class="blog-formula">露出倍数 = グリッドなしで届く線量 ÷ グリッドありで届く線量</p>
+    <p>
+      露出倍数はグリッド比だけでは決まりません。体が厚いほど散乱線の割合が増え、グリッドで止まる分も増えるからです。FPDで測った報告（Mizuta ら, 2012）の値を、当サイトのツールの代表値と並べます。
+    </p>
+    <div class="blog-table-wrap">
+      <table>
+        <thead><tr><th>比</th><th>代表値</th><th>5cm<br>60kV</th><th>20cm<br>90kV</th><th>25cm<br>90kV</th></tr></thead>
+        <tbody>
+          <tr><td>8:1</td><td>3.5</td><td>2.7</td><td>3.7</td><td>4.4</td></tr>
+          <tr><td>10:1</td><td>4.5</td><td>2.7</td><td>4.3</td><td>5.3</td></tr>
+          <tr><td>12:1</td><td>5.5</td><td>3.0</td><td>5.0</td><td>6.4</td></tr>
+          <tr><td>16:1</td><td>6.0</td><td>3.4</td><td>6.1</td><td>7.8</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      「比」はグリッド比、「代表値」が当サイトのツールの値、ほかの3列が実測値です。厚さはアクリルの厚さです（60本/cm、中間物質はアルミニウム、直接変換型FPD）。代表値は、厚さ20cm前後の実測に近い値でした。薄い部位では大きすぎ、25cmでは小さすぎます。
+    </p>
+    <h3>FPDでは、必ず倍数どおりに上げるのか</h3>
+    <p>
+      露出倍数は、検出器の線量をグリッドなしと同じに戻すための数字です。フィルムでは濃度をそろえるために必要でした。デジタルでは明るさを画像処理で整えられるので、グリッドの効果は、同じ入射線量でSNR（信号対ノイズ比）がどれだけ良くなるかで評価します。Fetterlyらも、露出倍数とコントラスト改善比は、デジタルでのグリッドの評価には適さないと述べています（2009）。
+    </p>
+    <p>
+      上の実測でSNRの比を見ると、20cm・90kVの10:1では1.29倍に改善しました。一方、5cmではどのグリッド比でも1を下回り、グリッドを入れるとかえって不利でした。
+    </p>
+    <ul>
+      <li><strong>厚い部位:</strong> グリッドの利点が大きくなります。mAsをどこまで上げるかは、露出倍数を上限の目安に、目標EIと画質で決めます。</li>
+      <li><strong>薄い部位:</strong> グリッドを外すほうが、線量でも画質でも有利になりえます。</li>
+    </ul>
+    <p>
+      散乱線補正処理（バーチャルグリッドなど）は物理的なグリッドではないので、露出倍数は使えません。メーカーの推奨条件から始めてください。
+    </p>
+
+    <h2 id="check">決めた条件をEI・DIとDRLで確かめる</h2>
+    <p>
+      デジタルでは、画像の明るさから線量の過不足を判断できません。代わりに見るのが<strong>EI</strong>（線量指標）と<strong>DI</strong>（偏差指標）です。EIは検出器に届いた線量に比例し、DIは施設が決めた目標値（EI<sub>T</sub>）からのずれを表します。
+    </p>
+    <p class="blog-formula">DI = 10 × log<sub>10</sub>(EI ÷ EI<sub>T</sub>)</p>
+    <p>
+      DIが0なら目標どおりです。＋1は目標の約125%、−1は約80%、＋3は約2倍、−3は約半分にあたります。
+    </p>
+    <ul>
+      <li><strong>目標値は施設で決めます。</strong>EIは装置のメーカーや部位でも変わるため、他施設の値をそのまま使えません。</li>
+      <li><strong>許容幅は一つに決まっていません。</strong>AAPMの報告書（TG116, 2009）は−0.5〜＋0.5を目標範囲としました。2026年の論文（Tsalafoutas ら）は、少なくとも±2の変動は許容するよう提案しています。</li>
+      <li><strong>DIが良くても、kVpが適切とは限りません。</strong>低すぎるkVpでも、mAsを増やせばDIは目標に合い、患者線量だけが増えます。</li>
+    </ul>
+    <p>
+      EIは検出器側の指標で、患者さんの線量ではありません。患者線量は、入射表面線量をDRLと比べて確かめます。比べ方は<a href="/blog/drl-facility-comparison/">自施設の線量代表値の出し方</a>にまとめています。
+    </p>
+
+    <h2 id="summary">まとめ</h2>
+    <ul>
+      <li>先にkVp、次に距離とグリッド、最後に<strong>mAs</strong>を決める</li>
+      <li>mAsは線量とノイズを変える。2倍にしてもノイズは約0.71倍</li>
+      <li>kVpは透過力とコントラストを変える。上げてmAsを下げれば、患者線量は減る</li>
+      <li><strong>15%ルール</strong>は60〜80kVの厚い部位でよく合う。100kV以上や薄い部位では、mAs半分だと不足しやすい</li>
+      <li>グリッドの<strong>露出倍数</strong>は、体の厚さと管電圧で変わる。薄い部位ではグリッドが不利になりうる</li>
+      <li>最後はEI・DIと画像で確かめ、線量はDRLと比べる</li>
+    </ul>
+    <a class="blog-cta" href="/exposure-reference/">
+      <span class="blog-cta-label">関連ツール</span>
+      <div class="blog-cta-title">一般撮影条件参照ツール</div>
+      <div class="blog-cta-desc">この記事で説明した補正を、数値を入れて計算できます。kVp15%ルール、グリッドの倍数、距離（逆二乗則）、mAs値の計算に対応。</div>
+    </a>
+
+    <h2 id="faq">よくある質問</h2>
+    <h3>Q. kVpとmAsは、どちらを先に決めますか？</h3>
+    <p>
+      kVpを先に決めます。kVpは、X線がその厚さを通り抜けられるかどうかと、写る差（コントラスト）を決めます。mAsを増やしても、透過力は変わりません。kVpを決めたあとに、検出器に届く線量が目標になるようにmAsを合わせます。自動露出制御（AEC）を使う撮影では、mAsは装置が決めます。
+    </p>
+    <h3>Q. mAsを2倍にすると、画質はどう変わりますか？</h3>
+    <p>
+      検出器に届くX線の量が2倍になり、X線の数のゆらぎによるノイズは、信号に対する割合で約0.71倍（1/√2）に減ります。X線の質は変わらないので、骨と軟部組織の透過の差は変わりません。患者さんの入射線量は2倍になります。
+    </p>
+    <h3>Q. kVp15%ルールは、どの管電圧でも使えますか？</h3>
+    <p>
+      目安としては使えますが、ずれます。一次X線だけの計算では、水20cmの場合、kVpを15%上げたときに必要なmAsは、60kVからで元の47%、80kVからで57%、120kVからで70%でした。高い管電圧や薄い部位でmAsを半分にすると、検出器に届く線量が不足しやすくなります。変えたあとにEIやDIで確かめてください。
+    </p>
+    <h3>Q. グリッドを外すときは、mAsをどれだけ減らせますか？</h3>
+    <p>
+      検出器に届く線量をそろえるなら、露出倍数で割ります。ただし露出倍数は、厚さと管電圧で変わります。FPDでの実測では、グリッド比10:1の露出倍数は、アクリル5cm・60kVで約2.7、アクリル20cm・90kVで約4.3でした。外すと散乱線が増えてコントラストが下がるため、線量がそろっても画質は同じになりません。
+    </p>
+
+    <aside class="blog-related" aria-label="関連記事">
+      <div class="blog-related-title">関連記事</div>
+      <ul>
+        <li>
+          <span class="blog-related-tag">CT・線量管理</span><a href="/blog/drl-facility-comparison/">自施設の線量代表値の出し方｜DRLと比べるのは中央値、超えたときの見直し手順</a>
+          <p class="blog-related-desc">DRLと比べる自施設の値は中央値。代表値の集め方と、超えたときの見直し手順。</p>
+        </li>
+        <li>
+          <span class="blog-related-tag">CT・線量管理</span><a href="/blog/ssde-guide/">実効径と水等価径の違いとは｜SSDEの使い分けと線量管理の実務</a>
+          <p class="blog-related-desc">CTで体格を線量評価に入れる方法。実効径（Deff）と水等価径（Dw）の違い。</p>
+        </li>
+      </ul>
+    </aside>
+
+    <div class="blog-author">
+      <div class="blog-author-icon" aria-hidden="true">👨‍⚕️</div>
+      <div>
+        <div class="blog-author-name">この記事を書いた人</div>
+        <p>現役16年目の診療放射線技師。CT・MRIを中心に臨床業務のかたわら、放射線技師向けの無料Webツール集 <a href="/about/">RT-Lab</a> を個人で企画・開発・運営しています。医療AI・画像診断まわりの記事は <a href="https://note.com/ri_ai_lab" target="_blank" rel="noopener">note</a> でも書いています。</p>
+      </div>
+    </div>
+
+    <div class="blog-disclaimer">
+      本記事は放射線技師・医療従事者向けの教育目的の解説です。計算値と文献値は、特定の装置や患者さんに対する推奨条件ではありません。実際の撮影条件は、装置・検出器・体格・撮影目的と各施設のプロトコルに基づき、診療放射線技師・医師の判断で決めてください。
+    </div>
+
+    <div class="blog-refs">
+      <div class="blog-refs-title">出典・参考文献</div>
+      <ol>
+        <li>Jreije A, et al. Evaluation of the performance of digital x-ray systems in pelvis radiography. J Radiol Prot. 2024;44(3). <a href="https://doi.org/10.1088/1361-6498/ad5d79" target="_blank" rel="noopener">doi:10.1088/1361-6498/ad5d79</a></li>
+        <li>Coffey H, et al. Comparing 10 kVp and 15% Rules in Extremity Radiography. Radiol Technol. 2020;91(6):516-524. <a href="https://pubmed.ncbi.nlm.nih.gov/32606229/" target="_blank" rel="noopener">PubMed</a></li>
+        <li>Shanahan MC. A pilot study investigating two dose reduction techniques for AP lumbar spine radiography using direct dosimetry and Projection VR. Radiography (Lond). 2017;23(3):222-228. <a href="https://doi.org/10.1016/j.radi.2017.03.015" target="_blank" rel="noopener">doi:10.1016/j.radi.2017.03.015</a></li>
+        <li>Mizuta M, et al. Comparison of anti-scatter grids for digital imaging with use of a direct-conversion flat-panel detector. Radiol Phys Technol. 2012;5(1):46-52. <a href="https://doi.org/10.1007/s12194-011-0134-1" target="_blank" rel="noopener">doi:10.1007/s12194-011-0134-1</a></li>
+        <li>Fetterly KA, Schueler BA. Physical evaluation of prototype high-performance anti-scatter grids: potential for improved digital radiographic image quality. Phys Med Biol. 2009;54(2):N37-42. <a href="https://doi.org/10.1088/0031-9155/54/2/N02" target="_blank" rel="noopener">doi:10.1088/0031-9155/54/2/N02</a></li>
+        <li>An exposure indicator for digital radiography: AAPM Task Group 116 (Executive Summary). Med Phys. 2009. <a href="https://doi.org/10.1118/1.3121505" target="_blank" rel="noopener">doi:10.1118/1.3121505</a></li>
+        <li>Tsalafoutas IA, et al. Exposure index in digital radiography and its dependence on acquisition parameters, anatomy, and manufacturer. J Appl Clin Med Phys. 2026;27(1):e70331. <a href="https://doi.org/10.1002/acm2.70331" target="_blank" rel="noopener">doi:10.1002/acm2.70331</a></li>
+      </ol>
+    </div>
+  </article>
+</main>
+
+<footer class="blog-footer">
+  <div class="blog-footer-links">
+    <a href="/">トップ</a>
+    <a href="/blog/">ブログ一覧</a>
+    <a href="/privacy/">プライバシーポリシー</a>
+    <a href="/contact/">お問い合わせ</a>
+  </div>
+  <div>&copy; 2025 RT-Lab</div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

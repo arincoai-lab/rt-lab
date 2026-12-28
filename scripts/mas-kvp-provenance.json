@@ -1,0 +1,25 @@
+{
+ "_about": "blog/mas-kvp-basics/ の数値の出どころ（2026-12-28）。",
+ "calculated": {
+  "script": "scripts/calc-kvp-rule.py",
+  "items": "15%ルールで必要なmAsの表と図、80kV→100kVの例（8.5mAs）、骨1cmの信号差（70kV 42%、100kV 32%）",
+  "limits": "一次X線だけ。散乱線・グリッド・電気ノイズは含まない。実測との比較はしていない"
+ },
+ "literature": {
+  "Mizuta2012": {
+   "url": "https://doi.org/10.1007/s12194-011-0134-1",
+   "read_from": "https://kanazawa-u.repo.nii.ac.jp/record/14531/files/ME-PR-MIZUTA-M-46.pdf （本文PDFの表2・表3を自動抽出で読んだ値。紙面の目視は未実施）",
+   "bucky_factor": {
+    "ratio": ["8:1", "10:1", "12:1", "16:1"],
+    "5cm_60kV": [2.663, 2.745, 3.047, 3.426],
+    "20cm_90kV": [3.735, 4.301, 4.992, 6.065],
+    "25cm_90kV": [4.411, 5.303, 6.367, 7.834]
+   },
+   "SIF_20cm_90kV_10to1": 1.286,
+   "check": "掲載した値は、同じ論文の Tp・Tt・SIF と B=1/Tt、SIF=Tp×√B で整合。6:1 の 25cm・90kV は抽出値が整合しない（3.474、計算では約3.75）ため、6:1 の行は載せていない"
+  },
+  "abstract_only": ["Jreije 2024", "Coffey 2020", "Shanahan 2017", "Fetterly 2009"],
+  "body_via_automatic_summary": ["AAPM TG116 2009（DI の式・±1の意味・目標範囲）", "Tsalafoutas 2026（EI・DI の式、±2）"]
+ },
+ "tool_values": "exposure-reference の Bucky factor の代表値（8:1 3.5、10:1 4.5、12:1 5.5、16:1 6.0）"
+}
