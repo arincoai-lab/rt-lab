@@ -7,7 +7,7 @@
  * 記号: {c} = 病変と反対側、{i} = 病変と同じ側（表示するときに「右」「左」へ置き換える）
  *   s: 症状の文 / r: 根拠（REFS の鍵。G は一般的な神経解剖で、個別の論文とは照合していない）
  *   only: 'L' なら左の病変だけ、'R' なら右の病変だけに出す（右利き＝左半球が言語優位の人を想定）
- *   tags: 画面のタイル・人の図・逆引きに使う症状。「TAGS の鍵:側(c|i|なし) 目立ち方(1=主な症状 2=起こることがある) 出る病変の側(L|R|なし)=表示名」
+ *   tags: 画面のタイル・人の図と、記事の「症状から見た場所」の表に使う症状。「TAGS の鍵:側(c|i|なし) 目立ち方(1=主な症状 2=起こることがある) 出る病変の側(L|R|なし)=表示名」
  *   grp: 症状が似ていてクイズの選択肢に並べられない部位どうしを同じ名前にする
  */
 (function (root, make) {
@@ -419,18 +419,6 @@
   /** 病変の側を決めたときの症状。side は症状が出る側（左右の無い症状は ''） */
   const tagsOf = (r, lesion) => r.tags.filter(t => !t.only || t.only === lesion)
     .map(t => Object.assign({}, t, { side: t.rel === 'c' ? other(lesion) : t.rel === 'i' ? lesion : '' })).sort((a, b) => a.lv - b.lv);
-  const sidedTag = id => REGIONS.some(r => r.tags.some(t => (TAGS[t.id].as || t.id) === id && t.rel));
-
-  /** 症状から場所を引く。picks = [{ id, side: 'L'|'R'|'' }]。順位や確率は付けず、当てはまる症状の数だけを返す */
-  function reverse(picks) {
-    const out = [];
-    if (picks.length) for (const r of REGIONS) for (const lesion of r.noside ? ['L'] : ['R', 'L']) {
-      const tags = tagsOf(r, lesion), hit = [];
-      for (const p of picks) { const t = tags.find(x => (TAGS[x.id].as || x.id) === p.id && x.side === p.side); if (t) hit.push(t); }
-      if (hit.length) out.push({ id: r.id, side: lesion, hit, all: hit.length === picks.length, main: hit.filter(t => t.lv === 1).length });
-    }
-    return out.sort((a, b) => b.hit.length - a.hit.length || b.main - a.main);
-  }
   const pitfallsOf = r => (r.pit || []).concat(r.neg ? [NEG] : []);
   /** 病変が一方の側にあるとき、症状が左右どちらに出るかで答えが変わる部位か */
   const sided = r => typeof r.key !== 'string' || /\{[ci]\}/.test(r.key);
@@ -464,5 +452,5 @@
     return shuffle(REGIONS, rnd).slice(0, n).map((r, i) => makeQuestion(r, rnd() < 0.5 ? 'L' : 'R', i % 2 ? 'loc' : 'sx', rnd));
   }
 
-  return { REFS, SLICES, TAGS, GROUPS, REGIONS, NEG, JP, other, fill, fillGeneric, byId, keyOf, rawKey, symptomsOf, tagsOf, sidedTag, reverse, pitfallsOf, sided, conflict, makeQuestion, makeQuiz };
+  return { REFS, SLICES, TAGS, GROUPS, REGIONS, NEG, JP, other, fill, fillGeneric, byId, keyOf, rawKey, symptomsOf, tagsOf, pitfallsOf, sided, conflict, makeQuestion, makeQuiz };
 });

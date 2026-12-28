@@ -47,7 +47,6 @@ for (const r of D.REGIONS) {
     const src = r.sx.filter(x => T.re.test(x.s) && (!x.only || x.only === t.only));
     ok(src.length, `${m}: 詳しい文に無い症状`);
     if (t.rel) ok(src.some(x => x.s.includes(`{${t.rel}}`)) || r.noside, `${m}: 詳しい文に側の指定が無い`);
-    ok(!t.rel || D.sidedTag(T.as || t.id), `${m}: 側の無い症状に側がある`);
     if (LIMB.includes(t.id) && t.rel) ok(t.rel === 'c', `${m}: 手足・視野の症状が病変と同じ側`);
     if (SAME.includes(t.id) && t.rel) ok(t.rel === 'i', `${m}: 失調・目・耳の症状が病変と反対側`);
   }
@@ -58,24 +57,16 @@ const side = (id, tag, lesion) => (D.tagsOf(D.byId(id), lesion).find(t => t.id =
 ok(side('medMed', 'tongue', 'L') === 'L' && side('medMed', 'm-arm', 'L') === 'R', '延髄内側は舌が同じ側、手足が反対側');
 ok(side('genu', 'tongue', 'L') === 'R', '内包膝部の舌は反対側');
 
-// 逆引き: 部位の症状を全部選べば、その部位が「全部当てはまる」に入る。余計な部位は入らない
-for (const r of D.REGIONS) for (const s of ['L', 'R']) {
-  const picks = D.tagsOf(r, s).map(t => ({ id: D.TAGS[t.id].as || t.id, side: t.side }));
-  const res = D.reverse(picks), me = res.find(c => c.id === r.id && (r.noside || c.side === s));
-  ok(me && me.all, `${r.id}/${s}: 自分の症状で逆引きできない`);
-  for (const c of res) {
-    const has = p => D.tagsOf(D.byId(c.id), c.side).some(t => (D.TAGS[t.id].as || t.id) === p.id && (!p.side || !t.side || t.side === p.side));
-    ok(c.all === picks.every(has), `${r.id}/${s}: ${c.id} の「全部当てはまる」が違う`);
-  }
-}
-const names = (...p) => D.reverse(p.map(([id, side]) => ({ id, side }))).filter(c => c.all).map(c => c.id + c.side).join();
-ok(names(['s-face', 'L'], ['s-limb', 'R']) === 'medLatL', '左の顔と右の手足の感覚は左の延髄外側');
-ok(D.reverse([]).length === 0, '何も選ばなければ候補なし');
-
-// 逆引きと画面に、疾患名の候補・確率・順位を出さない（教育用の線引き）
+// 症状を選んで場所を絞り込む機能は、疾病候補の提示とみなされるおそれがあるため、ツールに置かない（Hiroki の判断 2026-12-28）。
+// 記事には、読むだけの表として載せる
 const page = require('fs').readFileSync(require('path').join(__dirname, '../dwi-brain-map/index.html'), 'utf8');
-ok(/学習用です。診断には使えません/.test(page) && /症状だけで場所は決められません/.test(page), '学習用の断り書きが無い');
+ok(/学習用です。診断には使えません/.test(page), '学習用の断り書きが無い');
 ok(!/type="file"|FileReader|確率[0-9]/.test(page), '画像の読み込みや確率の表示がある');
+ok(!/逆引き|症状を選ぶ|data-m="rev"/.test(page) && !D.reverse, 'ツールに症状からの逆引きがある');
+const art = require('fs').readFileSync(require('path').join(__dirname, '../blog/dwi-high-signal-symptoms/index.html'), 'utf8');
+const tbl = art.slice(art.indexOf('DWI-SYMPTOM:START'), art.indexOf('DWI-SYMPTOM:END'));
+for (const id of Object.keys(D.TAGS)) if (!D.TAGS[id].as) ok(tbl.includes(D.TAGS[id].name), `記事の表に無い症状 ${id}`);
+ok(!/<(input|select|button)|onclick/.test(tbl) && art.includes('症状だけで場所を決めることはできません'), '記事の表は読むだけで、断り書きがあること');
 
 const key = (id, s) => D.keyOf(D.byId(id), s);
 ok(key('plic', 'L').startsWith('右の顔'), '左の内包後脚は右のまひ');

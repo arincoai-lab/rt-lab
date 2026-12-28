@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DWI高信号と脳の症状マップ｜場所から症状・症状から場所を引く | RT-Lab</title>
-  <meta name="description" content="頭部MRIのDWI（拡散強調画像）で光った場所をクリックすると、起こりうる症状と出る側が、人の図と大きな文字で分かる学習用ツール。まひ・失語・めまいなどの症状から、場所を逆引きすることもできます。6断面30か所、クイズ付き。">
-  <meta property="og:title" content="DWI高信号と脳の症状マップ｜場所から症状・症状から場所を引く | RT-Lab">
-  <meta property="og:description" content="DWIで光った場所を選ぶと、起こりうる症状と出る側がひと目で分かります。症状からの逆引きとクイズ付き。学習用で、患者さんの画像は使いません。">
+  <title>DWI高信号と脳の症状マップ｜光る場所から起こりうる症状を学ぶ | RT-Lab</title>
+  <meta name="description" content="頭部MRIのDWI（拡散強調画像）で光った場所をクリックすると、起こりうる症状と出る側が、人の図と大きな文字で分かる学習用ツール。6断面30か所、クイズ付き。">
+  <meta property="og:title" content="DWI高信号と脳の症状マップ｜光る場所から起こりうる症状を学ぶ | RT-Lab">
+  <meta property="og:description" content="DWIで光った場所を選ぶと、起こりうる症状と出る側がひと目で分かります。10問のクイズ付き。学習用で、患者さんの画像は使いません。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rt-ai-lab.com/dwi-brain-map/">
   <meta property="og:image" content="https://rt-ai-lab.com/assets/og/og-default.png">
@@ -16,8 +16,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="RT-Lab">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="DWI高信号と脳の症状マップ｜場所から症状・症状から場所を引く | RT-Lab">
-  <meta name="twitter:description" content="DWIで光った場所を選ぶと、起こりうる症状と出る側がひと目で分かります。症状からの逆引きとクイズ付き。学習用で、患者さんの画像は使いません。">
+  <meta name="twitter:title" content="DWI高信号と脳の症状マップ｜光る場所から起こりうる症状を学ぶ | RT-Lab">
+  <meta name="twitter:description" content="DWIで光った場所を選ぶと、起こりうる症状と出る側がひと目で分かります。10問のクイズ付き。学習用で、患者さんの画像は使いません。">
   <meta name="twitter:image" content="https://rt-ai-lab.com/assets/og/og-default.png">
   <meta name="twitter:image:alt" content="RT-Lab｜放射線技師のためのWebツール集">
   <link rel="canonical" href="https://rt-ai-lab.com/dwi-brain-map/">
@@ -28,7 +28,7 @@
     "@type": "WebApplication",
     "name": "DWI高信号と脳の症状マップ",
     "url": "https://rt-ai-lab.com/dwi-brain-map/",
-    "description": "DWIで光った場所を選ぶと、起こりうる症状と出る側がひと目で分かります。症状からの逆引きとクイズ付き。学習用で、患者さんの画像は使いません。",
+    "description": "DWIで光った場所を選ぶと、起こりうる症状と出る側がひと目で分かります。10問のクイズ付き。学習用で、患者さんの画像は使いません。",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Any",
     "offers": {
@@ -68,15 +68,7 @@
         "name": "DWI高信号と脳の症状マップは何ができるツールですか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "頭部MRIの6つの断面の模式図で場所を選ぶと、そこがDWIで光ったときに起こりうる症状を、出る側と一緒に表示します。病変の左右を切り替えると、症状の側や、失語・無視などの違いが分かります。症状から場所を探す逆引きと、10問のクイズもあります。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "症状から場所を逆引きできますか？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "できます。「症状から」を選び、右の腕・手のまひ、失語、めまいなどを選ぶと、当てはまる場所が6つの断面で光ります。複数の症状を選ぶと、すべてが当てはまる場所に絞り込みます。確率や順位は出しません。同じ症状はほかの場所や脳梗塞以外の病気でも起こるため、症状だけで場所は決められません。"
+          "text": "頭部MRIの6つの断面の模式図で場所を選ぶと、そこがDWIで光ったときに起こりうる症状を、出る側と一緒に表示します。病変の左右を切り替えると、症状の側や、失語・無視などの違いが分かります。10問のクイズもあります。"
         }
       },
       {
@@ -122,7 +114,7 @@
     .seg button:focus-visible { outline: 2px solid #90cdf4; outline-offset: -3px; }
     #mode { scroll-margin-top: 76px; }
     #mode button { padding: 9px 18px; }
-    :is(.chips button, .btn, .slices button, summary, .opts button, input, .pick button, .cand):focus-visible { outline: 2px solid #3182ce; outline-offset: 2px; }
+    :is(.chips button, .btn, .slices button, summary, .opts button):focus-visible { outline: 2px solid #3182ce; outline-offset: 2px; }
 
     .app { display: grid; grid-template-columns: minmax(0, 430px) minmax(0, 1fr); grid-template-areas: "pic det" "more det"; grid-template-rows: auto 1fr; gap: 12px 14px; align-items: start; }
     .pic { grid-area: pic; } .more { grid-area: more; } .det { grid-area: det; }
@@ -183,37 +175,6 @@
     .det a, .foot a { color: #1a56db; overflow-wrap: anywhere; }
     sup { font-size: 0.68em; color: #5b6b7d; margin-left: 2px; line-height: 0; }
 
-    .rev { display: grid; grid-template-columns: minmax(0, 430px) minmax(0, 1fr); gap: 14px; align-items: start; }
-    .pick h3 { font-size: 0.8rem; color: #4a5568; margin: 12px 0 5px; }
-    .pick .hint { margin-top: 2px; }
-    .rows { display: grid; gap: 5px; }
-    .row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; border: 1px solid #cbd5e0; border-radius: 8px; overflow: hidden; align-items: stretch; }
-    .row > * { font: inherit; font-size: 0.86rem; border: 0; background: #fff; color: #2d3748; padding: 7px 6px; }
-    .row span { text-align: center; border: solid #cbd5e0; border-width: 0 1px; background: #f7fafc; }
-    .row button, .one { cursor: pointer; font-weight: 700; }
-    .row button:hover, .one:hover { background: #ebf8ff; }
-    .ones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .one { font: inherit; font-size: 0.86rem; font-weight: 500; padding: 7px 12px; border: 1px solid #a0aec0; border-radius: 8px; background: #fff; color: #2d3748; }
-    .pick button[aria-pressed="true"] { background: #1a56db; color: #fff; border-color: #1a56db; }
-    .sel { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 34px; }
-    .sel button { font: inherit; font-size: 0.82rem; font-weight: 700; background: #1a56db; color: #fff; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
-    .sel button.clr { background: none; color: #1a56db; text-decoration: underline; font-weight: 500; }
-    .six { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 10px 0; }
-    .six figure { text-align: center; font-size: 0.74rem; color: #4a5568; }
-    .six figure.off { opacity: 0.35; }
-    .six canvas { display: block; width: 100%; background: #000; border-radius: 6px; }
-    .cands { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-    .cand { font: inherit; text-align: left; border: 1px solid #a0aec0; border-radius: 10px; background: #fff; padding: 9px 12px; cursor: pointer; color: #2d3748; }
-    .cand:hover { border-color: #1a56db; background: #ebf8ff; }
-    .cand b { display: block; font-size: 1rem; color: #1a365d; }
-    .cand small { display: block; font-size: 0.78rem; color: #4a5568; }
-    .cand em { font-style: normal; font-size: 0.72rem; font-weight: 700; border-radius: 4px; padding: 1px 6px; background: #edf2f7; color: #4a5568; }
-    .cand em.m { background: #c6f6d5; color: #22543d; }
-    .empty { color: #5b6b7d; padding: 26px 4px; text-align: center; font-size: 0.92rem; }
-    .caution { font-size: 0.78rem; color: #744210; background: #fffaf0; border: 1px solid #f6e05e; border-radius: 8px; padding: 7px 10px; margin-top: 12px; }
-    .part { margin-top: 12px; }
-    #jump { display: none; }
-
     .q-top { display: flex; justify-content: space-between; font-size: 0.82rem; color: #4a5568; font-weight: 700; margin-bottom: 6px; }
     .q-text { font-size: 1.05rem; font-weight: 700; color: #1a365d; margin-bottom: 10px; }
     .opts { display: grid; gap: 7px; }
@@ -231,10 +192,8 @@
 
     @media (max-width: 860px) {
       .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "pic" "det" "more"; grid-template-rows: none; }
-      .rev { grid-template-columns: minmax(0, 1fr); }
       .stage { max-width: 420px; }
     }
-    @media (max-width: 860px) { #jump { display: block; position: sticky; bottom: 10px; width: 100%; margin-top: 12px; font: inherit; font-weight: 700; padding: 11px; border: 0; border-radius: 10px; background: #1a56db; color: #fff; cursor: pointer; box-shadow: 0 3px 12px rgba(0,0,0,0.3); } #result { scroll-margin-top: 66px; } }
     @media (max-width: 480px) {
       header { padding: 10px 14px; } header .tagline { display: none; }
       main { padding: 10px 10px 32px; }
@@ -247,7 +206,6 @@
       .key { font-size: 1.2rem; margin: 6px 0 8px; }
       .see { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
       .tiles.a li { font-size: 0.95rem; padding: 6px 8px; gap: 7px; border-left-width: 4px; } .tiles { gap: 5px; }
-      .six { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 300px; margin-inline: auto; } .cands { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -264,8 +222,7 @@
     <div class="top">
       <h1>DWI高信号と脳の症状マップ</h1>
       <div class="seg" id="mode" role="group" aria-label="使い方">
-        <button type="button" data-m="map" aria-pressed="true">場所から</button>
-        <button type="button" data-m="rev" aria-pressed="false">症状から</button>
+        <button type="button" data-m="map" aria-pressed="true">学ぶ</button>
         <button type="button" data-m="quiz" aria-pressed="false">クイズ</button>
       </div>
     </div>
@@ -293,11 +250,6 @@
       </section>
     </div>
 
-    <div class="rev hidden" id="rev">
-      <section class="panel pick" id="pick" aria-label="症状を選ぶ"></section>
-      <section class="panel" id="result" aria-label="当てはまる場所"></section>
-    </div>
-
     <div class="foot">
       <p class="read">📖 より詳しい解説：<a href="/blog/dwi-high-signal-symptoms/">DWIの高信号は脳梗塞だけではない｜ADCとの見比べ方と、光る場所ごとの症状早見表</a>（RT-Lab Blog）</p>
       <p>症状に気づいたとき、気になる所見があるときは、施設の手順に沿って、すぐに医師へ伝えてください。</p>
@@ -307,9 +259,7 @@
   <section class="rt-faq" aria-labelledby="rt-faq-title">
     <h2 class="rt-faq-title" id="rt-faq-title">よくある質問</h2>
     <h3 class="rt-faq-q">DWI高信号と脳の症状マップは何ができるツールですか？</h3>
-    <p class="rt-faq-a">頭部MRIの6つの断面の模式図で場所を選ぶと、そこがDWIで光ったときに起こりうる症状を、出る側と一緒に表示します。病変の左右を切り替えると、症状の側や、失語・無視などの違いが分かります。症状から場所を探す逆引きと、10問のクイズもあります。</p>
-    <h3 class="rt-faq-q">症状から場所を逆引きできますか？</h3>
-    <p class="rt-faq-a">できます。「症状から」を選び、右の腕・手のまひ、失語、めまいなどを選ぶと、当てはまる場所が6つの断面で光ります。複数の症状を選ぶと、すべてが当てはまる場所に絞り込みます。確率や順位は出しません。同じ症状はほかの場所や脳梗塞以外の病気でも起こるため、症状だけで場所は決められません。</p>
+    <p class="rt-faq-a">頭部MRIの6つの断面の模式図で場所を選ぶと、そこがDWIで光ったときに起こりうる症状を、出る側と一緒に表示します。病変の左右を切り替えると、症状の側や、失語・無視などの違いが分かります。10問のクイズもあります。</p>
     <h3 class="rt-faq-q">光った場所と症状は必ず一致しますか？</h3>
     <p class="rt-faq-a">必ずは一致しません。同じ場所でも症状は病変の大きさや個人差で変わり、別の場所の病変が同じ症状を起こすこともあります。血管の支配や、言葉を担う側にも個人差があります。このツールは、右利きの人に多い左半球が言葉を担う場合を示しています。</p>
     <h3 class="rt-faq-q">患者さんの画像を読み込めますか？診断に使えますか？</h3>
@@ -339,7 +289,7 @@
     const D = window.DwiData, S = window.DwiShapes, draw = window.DwiDraw, $ = id => document.getElementById(id);
     const NS = 'http://www.w3.org/2000/svg';
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const st = { mode: 'map', slice: 'ganglia', id: 'plic', side: 'L', seq: 'dwi', quiz: null, picks: [], open: false };
+    const st = { mode: 'map', slice: 'ganglia', id: 'plic', side: 'L', seq: 'dwi', quiz: null, open: false };
     const sideName = (r, side) => (r.noside ? '' : D.JP[side] + 'の') + r.name;
     const sliceOf = r => D.SLICES.find(s => s.id === r.slice);
 
@@ -430,40 +380,12 @@
         <details class="full" ${st.open ? 'open' : ''}><summary>くわしく（見つけ方・注意・出典）</summary><h3>症状の詳細</h3><ul>${sx}</ul><h3>断面での見つけ方</h3><p>${esc(r.find)}</p>${tip}${pit ? `<h3>画像を見るときの注意</h3><ul>${pit}</ul>` : ''}<h3>出典</h3><ol>${list}</ol></details>`;
     }
     function render() {
-      const rev = st.mode === 'rev';
-      $('app').classList.toggle('hidden', rev); $('rev').classList.toggle('hidden', !rev); $('float').classList.add('hidden');
+      $('float').classList.add('hidden');
       for (const b of $('mode').children) b.setAttribute('aria-pressed', b.dataset.m === st.mode);
-      if (rev) { renderPick(); renderResult(); return; }
       renderStage();
-      if (st.mode === 'map') $('detail').innerHTML = (st.picks.length && st.back ? '<p style="margin-bottom:8px"><button type="button" class="btn" id="back">← 症状からの結果に戻る</button></p>' : '') + detailHtml(D.byId(st.id), st.side); else renderQuiz();
+      if (st.mode === 'map') $('detail').innerHTML = detailHtml(D.byId(st.id), st.side); else renderQuiz();
     }
     function select(id, side) { st.id = id; if (side) st.side = side; setSlice(D.byId(id).slice); render(); }
-
-    // ---------- 症状から
-    const isOn = (id, side) => st.picks.some(p => p.id === id && p.side === side);
-    const press = (id, side, text, cls, label) => `<button type="button" class="${cls}" data-t="${id}" data-side="${side}" aria-pressed="${isOn(id, side)}" ${label ? `aria-label="${label}"` : ''}>${text}</button>`;
-    function renderPick() {
-      $('pick').innerHTML = '<h2>症状を選ぶ</h2><p class="hint">複数選べます。左右は、症状が出ている側（患者さんの右・左）です。</p>' + D.GROUPS.map(([g, name]) => {
-        const ids = Object.keys(D.TAGS).filter(id => D.TAGS[id].g === g && !D.TAGS[id].as);
-        const rows = ids.filter(D.sidedTag).map(id => `<div class="row">${press(id, 'R', '右', '', '右の' + D.TAGS[id].name)}<span>${esc(D.TAGS[id].name)}</span>${press(id, 'L', '左', '', '左の' + D.TAGS[id].name)}</div>`).join('');
-        const ones = ids.filter(id => !D.sidedTag(id)).map(id => press(id, '', esc(D.TAGS[id].name), 'one')).join('');
-        return `<h3>${name}</h3>${rows ? `<div class="rows">${rows}</div>` : ''}${ones ? `<div class="ones">${ones}</div>` : ''}`;
-      }).join('') + (st.picks.length ? `<button type="button" id="jump">当てはまる場所：${D.reverse(st.picks).filter(c => c.all).length}か所を見る ↓</button>` : '');
-    }
-    const candHtml = c => { const r = D.byId(c.id); return `<button type="button" class="cand" data-id="${c.id}" data-side="${c.side}"><b>${esc(sideName(r, c.side))}</b><small>${sliceOf(r).name}の断面　${c.all ? `<em class="${c.main === c.hit.length ? 'm' : ''}">${c.main === c.hit.length ? '主な症状' : '起こることがある'}</em>` : `<em>${st.picks.length}つ中${c.hit.length}つ：${esc(c.hit.map(t => (t.side ? D.JP[t.side] + 'の' : '') + D.TAGS[D.TAGS[t.id].as || t.id].name.replace(/（.*/, '')).join('、'))}</em>`}</small><small>${esc(D.keyOf(r, c.side))}</small></button>`; };
-    function renderResult() {
-      const picked = st.picks.map((p, i) => `<button type="button" data-x="${i}" aria-label="${(p.side ? D.JP[p.side] + 'の' : '') + D.TAGS[p.id].name}を外す">${p.side ? D.JP[p.side] + '：' : ''}${esc(D.TAGS[p.id].name)} ×</button>`).join('');
-      if (!st.picks.length) { $('result').innerHTML = '<h2>当てはまる場所</h2><p class="empty">症状を選ぶと、その症状が起こりうる場所が6つの断面で光ります。<br>例：<button type="button" class="btn" id="ex">左の顔と右の手足の感覚が鈍い</button></p>'; return; }
-      const res = D.reverse(st.picks), full = res.filter(c => c.all), some = res.filter(c => !c.all), show = full.length ? full : [];
-      $('result').innerHTML = `<div class="sel">${picked}<button type="button" class="clr" id="clear">すべて外す</button></div>
-        <h2 aria-live="polite" style="margin-top:8px">${full.length ? `選んだ症状が当てはまる場所：${full.length}か所` : '1か所ですべて当てはまる場所は、このツールにはありません'}</h2>
-        <div class="six">${D.SLICES.map(s => `<figure data-s="${s.id}" class="${show.some(c => D.byId(c.id).slice === s.id) ? '' : 'off'}"><canvas></canvas>${s.name}</figure>`).join('')}</div>
-        ${full.length ? `<p class="hint">画像の左が患者さんの右です。明るい場所は「主な症状」、灰色は「起こることがある」場所です。</p><div class="cands">${full.map(candHtml).join('')}</div>` : ''}
-        ${some.length ? `<details class="part" ${full.length ? '' : 'open'}><summary>一部の症状が当てはまる場所（${some.length}か所）</summary><div class="cands">${some.slice(0, 12).map(candHtml).join('')}</div>${some.length > 12 ? `<p class="hint" style="margin-top:6px">当てはまる数の多い順に12か所を表示しています。</p>` : ''}</details>` : ''}
-        <p class="caution">同じ症状は、ここに無い場所や脳梗塞以外の病気でも起こります。症状だけで場所は決められません。</p>`;
-      for (const f of $('result').querySelectorAll('.six figure')) draw(f.firstChild, f.dataset.s, 'dwi', show.filter(c => D.byId(c.id).slice === f.dataset.s).map(c => ({ id: c.id, side: c.side, level: c.main === c.hit.length ? 250 : 165 })).reverse(), 130, 300);
-    }
-    function toggle(id, side) { const i = st.picks.findIndex(p => p.id === id && p.side === side); if (i < 0) st.picks.push({ id, side }); else st.picks.splice(i, 1); render(); }
 
     // ---------- クイズ
     function startQuiz() { st.quiz = { list: D.makeQuiz(10, Math.random), at: 0, ok: 0, miss: [] }; openQ(); }
@@ -493,26 +415,16 @@
     $('slices').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.s !== st.slice) { const l = S[b.dataset.s].regions; select(l[l.length - 1][0]); } });
     $('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { select(b.dataset.id); $('chips').querySelector(`[data-id="${b.dataset.id}"]`).focus(); } });
     $('seq').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.seq = b.dataset.s; renderStage(); } });
-    $('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.m === st.mode) return; st.mode = b.dataset.m; st.back = false; if (st.mode === 'quiz') startQuiz(); else render(); });
+    $('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.m === st.mode) return; st.mode = b.dataset.m; if (st.mode === 'quiz') startQuiz(); else render(); });
     $('detail').addEventListener('toggle', e => { if (e.target.matches('details.full')) st.open = e.target.open; }, true);
     $('detail').addEventListener('click', e => {
       const b = e.target.closest('button'), z = st.quiz; if (!b) return;
       if (b.dataset.i != null) { if (z.picked != null) return; z.picked = +b.dataset.i; if (z.q.options[z.picked].ok) z.ok++; else z.miss.push(z.q); render(); $('next').focus({ preventScroll: true }); }
       else if (b.id === 'next') { z.at++; if (z.at < z.list.length) openQ(); else { z.q = null; z.picked = null; render(); } $('q-focus').focus({ preventScroll: true }); $('mode').scrollIntoView({ block: 'nearest' }); }
       else if (b.id === 'again') { startQuiz(); $('q-focus').focus({ preventScroll: true }); }
-      else if (b.id === 'back') { st.mode = 'rev'; render(); }
       else if (b.dataset.id) { st.mode = 'map'; select(b.dataset.id, b.dataset.side); }
       else if (b.dataset.side) { st.side = b.dataset.side; render(); $('side').querySelector(`[data-side="${st.side}"]`).focus(); }
     });
-    $('pick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'jump') { $('result').scrollIntoView(); return; } const { t, side } = b.dataset; toggle(t, side); $('pick').querySelector(`[data-t="${t}"][data-side="${side}"]`).focus({ preventScroll: true }); });
-    $('result').addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b) return;
-      if (b.id === 'clear') { st.picks = []; render(); }
-      else if (b.id === 'ex') { st.picks = [{ id: 's-face', side: 'L' }, { id: 's-limb', side: 'R' }]; render(); }
-      else if (b.dataset.x) { st.picks.splice(+b.dataset.x, 1); render(); }
-      else if (b.dataset.id) { st.mode = 'map'; st.back = true; select(b.dataset.id, b.dataset.side); $('mode').scrollIntoView({ block: 'nearest' }); }
-    });
-
     setSlice(st.slice); render();
   })();
   </script>

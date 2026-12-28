@@ -60,7 +60,7 @@
 | MRIシミュレータ（教育用） | ✅ 公開中 | `mri-simulator/index.html` |
 | 散乱線シミュレータ（教育用） | ✅ 公開中 | `scatter-simulator/index.html`（計算は `scatter-core.js`、係数の照合表は `scripts/scatter-provenance.json`） |
 | MRI日常点検ツール（SNR・均一性・ゴースト） | ✅ 公開中 | `mri-qa/index.html`（計算は `mri-qa-core.js`、DICOM の読み取りは `mri-dicom.js`、記録と CSV は `mri-qa-log.js`、原典の照合表は `scripts/mri-qa-provenance.json`、テストは `scripts/test-mri-qa.js`。JIS Z 4952 は未入手のため触れない。規格に「適合」と書かず、ACR の許容値を結果に並べない） |
-| DWI高信号と脳の症状マップ（教育用） | ✅ 公開中 | `dwi-brain-map/index.html`（症状の文とタイル・逆引きの `tags` は `dwi-data.js` だけを直し、`node scripts/generate-dwi-table.js` で記事 `blog/dwi-high-signal-symptoms/` の早見表を再生成。断面の形は `dwi-shapes.js`、描画は `dwi-draw.js`。解説は記事に置き、ツールには足さない。逆引きに疾患名・確率・順位は出さない。論文との照合表は `scripts/dwi-brain-map-provenance.json`、テストは `scripts/test-dwi-brain-map.js`。患者画像の読み込み・自動判定は入れない。医師の監修は未実施） |
+| DWI高信号と脳の症状マップ（教育用） | ✅ 公開中 | `dwi-brain-map/index.html`（症状の文とタイルの `tags` は `dwi-data.js` だけを直し、`node scripts/generate-dwi-table.js` で記事 `blog/dwi-high-signal-symptoms/` の2つの表（場所→症状、症状→場所）を再生成。断面の形は `dwi-shapes.js`、描画は `dwi-draw.js`。解説は記事に置き、ツールには足さない。症状を選んで場所を絞り込む機能はツールに置かず、記事に読むだけの表で載せる（医療機器プログラムとみなされるおそれを避ける。Hiroki の判断 2026-12-28）。論文との照合表は `scripts/dwi-brain-map-provenance.json`、テストは `scripts/test-dwi-brain-map.js`。患者画像の読み込み・自動判定は入れない。医師の監修は未実施） |
 | 造影検査 腎機能チェッカー（eGFR/CT・MRI） | ✅ 公開中 | `egfr-checker/index.html` |
 | Task-based IQ評価ツール | 🔬 研究公開 | `task-based-iq/index.html` |
 | Subtractionツール（脳CT/MRI差分）デモ | 🔬 研究公開 | `subtraction-demo/index.html`（サンプルは `samples/`） |

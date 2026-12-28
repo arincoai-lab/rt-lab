@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * dwi-brain-map/dwi-data.js から、可視の「部位と症状の早見表」を生成して記事 blog/dwi-high-signal-symptoms/ に差し込む。
+ * dwi-brain-map/dwi-data.js から、「部位と症状の早見表」と「症状から見た場所の表」を生成して記事 blog/dwi-high-signal-symptoms/ に差し込む。
  *
  *   node scripts/generate-dwi-table.js          … 生成して書き戻す
  *   node scripts/generate-dwi-table.js --check  … 差分があれば exit 1
@@ -35,10 +35,38 @@ ${rows}
 ${END}`;
 }
 
+const START2 = '<!-- DWI-SYMPTOM:START 自動生成。手で編集しない（scripts/generate-dwi-table.js） -->';
+const END2 = '<!-- DWI-SYMPTOM:END -->';
+
+/** 症状ごとに場所を並べる（tags を裏返す）。選んで絞り込む形にはせず、読むだけの表にする */
+function renderBySymptom() {
+  const LABEL = { c: '<strong>反対側</strong>の病変：', i: '<strong>同じ側</strong>の病変：', '': '' };
+  const places = (id, lv) => ['c', 'i', ''].map(rel => {
+    const names = D.REGIONS.flatMap(r => r.tags
+      .filter(t => (D.TAGS[t.id].as || t.id) === id && t.lv === lv && t.rel === rel)
+      .map(t => (t.only ? D.JP[t.only] + 'の' : '') + r.name.replace(/（左は.*?）/, '')));
+    return names.length ? LABEL[rel] + esc(names.join('、')) : '';
+  }).filter(Boolean).join('<br>') || '—';
+  const rows = D.GROUPS.map(([g, name]) => `          <tr><th colspan="3" scope="colgroup">${esc(name)}</th></tr>\n` +
+    Object.keys(D.TAGS).filter(id => D.TAGS[id].g === g && !D.TAGS[id].as)
+      .map(id => `          <tr><th scope="row" style="white-space:normal">${esc(D.TAGS[id].name)}</th><td>${places(id, 1)}</td><td>${places(id, 2)}</td></tr>`).join('\n')).join('\n');
+  return `${START2}
+        <div class="blog-table-wrap"><table>
+          <thead><tr><th style="width:24%">症状</th><th>主な症状として出る場所</th><th style="width:36%">起こることがある場所</th></tr></thead>
+          <tbody>
+${rows}
+          </tbody>
+        </table></div>
+${END2}`;
+}
+
 const html = fs.readFileSync(PAGE, 'utf8');
-const a = html.indexOf(START), b = html.indexOf(END);
-if (a < 0 || b < 0) { console.error('マーカーが見つからない'); process.exit(1); }
-const next = html.slice(0, a) + render() + html.slice(b + END.length);
+let next = html;
+for (const [start, end, body] of [[START, END, render()], [START2, END2, renderBySymptom()]]) {
+  const a = next.indexOf(start), b = next.indexOf(end);
+  if (a < 0 || b < 0) { console.error('マーカーが見つからない: ' + start); process.exit(1); }
+  next = next.slice(0, a) + body + next.slice(b + end.length);
+}
 if (process.argv.includes('--check')) {
   if (next !== html) { console.error('早見表が dwi-data.js と一致しない。node scripts/generate-dwi-table.js を実行する'); process.exit(1); }
   console.log('OK: 早見表は dwi-data.js と一致');
