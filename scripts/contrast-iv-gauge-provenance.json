@@ -1,0 +1,76 @@
+{
+ "_about": "blog/contrast-iv-gauge/ の数値の出どころ（2026-12-30）。PDFの開き方の制約で、製品資料は自動読み取り。公開後に直すときは紙面で確かめる",
+ "product_limits_mL_per_s": {
+  "Surflo Midela": {
+   "url": "https://www.pmda.go.jp/PmdaSearch/kikiDetail/ResultDataSetPDF/470034_30600BZX00261000_A_01_01",
+   "quote": [
+    "18G 7mL/sec",
+    "20G 5mL/sec",
+    "22G 2mL/sec",
+    "325psi(2.24MPa)以下の圧力で使用すること。",
+    "造影剤注入装置の圧力制限機能は封止されたカテーテルのオーバー加圧を防げない可能性があるため、カテーテルが破損する恐れがある。"
+   ],
+   "condition": "ビジパーク320、37℃、11.4mPa・s。24Gの記載なし",
+   "read": "WebFetch（自動読み取り）で2回以上、別の質問で読み、値が一致。PDFの紙面の目視は未実施"
+  },
+  "BD Nexiva single port (MSS0576 07/14)": {
+   "22G": 3.0,
+   "20G": {
+    "Isovue300": 5.5,
+    "Optiray320": 5.5,
+    "Omnipaque300": 5.5,
+    "Optiray350": 4.5,
+    "Isovue370": 4.5,
+    "Omnipaque350": 4.0,
+    "Visipaque320": 4.0
+   },
+   "18G": "4.0-7.0（1.25/1.75 in）",
+   "24G": "should not be used with power injectors",
+   "condition": "22℃, 300psi",
+   "read": "WebFetch（自動読み取り）で2回以上、別の質問で読み、値が一致。PDFの紙面の目視は未実施（18Gと、20Gのうち2種の造影剤は1回）"
+  },
+  "BD Insyte Autoguard BC (BD-15644 03/24)": {
+   "rows": "22 G 6.0 6.5 3.5 3.5 / 20 G 7.5 7.5 4.0 4.0 / 18 G 8.5 9.0 5.0 5.0（各造影剤の1列目がBC）",
+   "condition": "Isovue 300 と Visipaque 320、室温、300psi",
+   "read": "WebFetch（自動読み取り）で2回以上、別の質問で読み、値が一致。PDFの紙面の目視は未実施"
+  },
+  "BD Nexiva Diffusics (BD-8139, BD-46316)": {
+   "24G": 3.0,
+   "22G": 6.5,
+   "20G": 10.0,
+   "18G": 15.0,
+   "condition": "27.5 cP, 325psi",
+   "read": "WebFetch（自動読み取り）で2回以上、別の質問で読み、値が一致。PDFの紙面の目視は未実施"
+  },
+  "トップ 注入針 CT用": {
+   "quote": "本品の耐圧性能は、1.47MPa（213psi）です。",
+   "read": "自動読み取り1回"
+  }
+ },
+ "ACR_v10.3_2017_p16": [
+  "a 20-gauge or larger catheter is preferable for flow rates of 3 ml/sec or higher",
+  "22-gauge catheters may be able to tolerate flow rates up to 5 ml/sec",
+  "An antecubital or large forearm vein is the preferred venous access site for power injection.",
+  "a flow rate of no greater than 1.5 ml/sec may be more appropriate（hand or wrist）"
+ ],
+ "ACR_note": "最新版は取得できなかった。記事には2017年版と明記。UCSFの2026年のページにも20Gの同じ文がある",
+ "gunma_u": "『20Gもしくは22Gの太さの留置針で静脈に注射します』自動読み取り1回",
+ "pubmed_abstract": {
+  "24625598": "n=1000; final 20G 56%, 22G 34%, 18G 6%, 24G 3%; mean 5.3/3.5/2.3/1.7 mL/s; >=3 mL/s 100/71/11/0%",
+  "20858804": "n=4457; 1.2%; 22G 2.2%; 20G hand 1.8% vs antecubital 0.8%",
+  "39410914": "n=143556; 0.27%; rate, gauge, anticancer drugs, existing catheters",
+  "24848812": "n=205; 5.58 vs 5.74 mL/s; 230.5 vs 215.6 psi",
+  "32511272": "n=74",
+  "22106356": "iopamidol 370: 0.27% → 0.87%, P=.05; 300: 0.30% vs 0.23%"
+ },
+ "fulltext": {
+  "PMC9038843": "ESUR 総説。太さ・部位・予防策（表4）",
+  "PMC5265191": "図3a: 18Gで5.4mL/s設定、300psiに到達し2.8mL/sに低下"
+ },
+ "viscosity": "イオパミロン注シリンジ 4.4 / 9.1 mPa・s（37℃）。2014年7月改訂の添付文書PDFの本文で確認し、contrast-dose-guide の値と一致",
+ "calculated": {
+  "圧の比": "(1/0.8)^4 = 2.44",
+  "注入速度": "600 mgI/kg × 体重 ÷ 濃度 ÷ 30 s。50kg: 3.33 / 2.70、60kg: 4.00 / 3.24",
+  "psi": "300 psi = 2.07 MPa、325 psi = 2.24 MPa"
+ }
+}
