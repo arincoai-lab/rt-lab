@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>造影CTのルートはなぜ20G？｜留置針の太さ（ゲージ）と注入速度・圧の関係 | RT-Lab Blog</title>
+<meta name="description" content="造影CTで20Gの留置針がよく選ばれるのは、3mL/s以上の注入に対応しやすく、18Gより細いからです。22Gとの違い、ゲージごとの最大流量が製品で変わる理由、300psi・325psiという耐圧の読み方、血管外漏出との関係を、添付文書と論文をもとに現役放射線技師が解説します。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:title" content="造影CTのルートはなぜ20G？｜留置針の太さ（ゲージ）と注入速度・圧の関係">
+<meta property="og:description" content="20Gは、3mL/s以上の注入に対応しやすく、18Gより細い針です。22Gとの違い、最大流量と耐圧の読み方、血管外漏出との関係を添付文書と論文から整理します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rt-ai-lab.com/blog/contrast-iv-gauge/">
+<meta property="og:image" content="https://rt-ai-lab.com/assets/og/contrast-iv-gauge.png">
+<meta property="og:image:alt" content="造影CTのルートはなぜ20G？｜留置針の太さ（ゲージ）と注入速度・圧の関係｜RT-Lab Blog">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="RT-Lab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="造影CTのルートはなぜ20G？｜留置針の太さ（ゲージ）と注入速度・圧の関係">
+<meta name="twitter:description" content="20Gは、3mL/s以上の注入に対応しやすく、18Gより細い針です。22Gとの違い、最大流量と耐圧の読み方、血管外漏出との関係を添付文書と論文から整理します。">
+<meta name="twitter:image" content="https://rt-ai-lab.com/assets/og/contrast-iv-gauge.png">
+<meta name="twitter:image:alt" content="造影CTのルートはなぜ20G？｜留置針の太さ（ゲージ）と注入速度・圧の関係｜RT-Lab Blog">
+<link rel="canonical" href="https://rt-ai-lab.com/blog/contrast-iv-gauge/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "造影CTのルートはなぜ20G？｜留置針の太さ（ゲージ）と注入速度・圧の関係",
+  "description": "造影CTで20Gの留置針がよく選ばれるのは、3mL/s以上の注入に対応しやすく、18Gより細いからです。22Gとの違い、ゲージごとの最大流量が製品で変わる理由、300psi・325psiという耐圧の読み方、血管外漏出との関係を、添付文書と論文をもとに現役放射線技師が解説します。",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Person",
+    "name": "RT-Lab運営者",
+    "jobTitle": "診療放射線技師",
+    "url": "https://rt-ai-lab.com/about/",
+    "sameAs": [
+      "https://note.com/ri_ai_lab"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "RT-Lab",
+    "url": "https://rt-ai-lab.com/"
+  },
+  "mainEntityOfPage": "https://rt-ai-lab.com/blog/contrast-iv-gauge/",
+  "image": "https://rt-ai-lab.com/assets/og/contrast-iv-gauge.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "RT-Lab",
+      "item": "https://rt-ai-lab.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://rt-ai-lab.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "造影CTの留置針の太さ",
+      "item": "https://rt-ai-lab.com/blog/contrast-iv-gauge/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "造影CTは22Gの留置針ではできませんか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "注入速度が針の上限に収まれば、22Gでも行えます。ただし上限は製品で大きく違います。サーフローMidelaの22Gは、粘度11.4mPa・sの造影剤で2mL/sまでです。22Gしか取れないときは、使う製品の上限を確かめ、必要な速度に届かなければ、注入時間や撮影のしかたを医師と相談します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "太い18Gのほうが、20Gよりよいのですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "5mL/sを超えるような速い注入では、18Gに余裕があります。一方で太い針は、入れられる血管が限られます。欧州泌尿生殖器放射線学会（ESUR）の総説では、18Gと20Gで血管外漏出の頻度に有意な差はないとされています。3〜4mL/s程度の検査では、18Gを選ぶ理由は小さくなります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "24Gから造影剤をインジェクタで注入できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "製品によります。BD Nexivaの米国向け資料は、24Gをインジェクタに使わないよう求めています。一方、側孔のあるBD Nexiva Diffusicsの24Gには、3.0mL/sという最大流量が示されています。添付文書に高圧注入の記載がない針には使わないでください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "インジェクタの圧力リミットは何psiにすればよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "針、延長チューブ、三方活栓など、つなぐ部品のうち最も低い耐圧を超えない値にします。針だけを見ても、300psiや325psiと製品で違います。施設の手順と、各部品の添付文書で確かめてください。圧力リミットをかけても、カテーテルが詰まっていれば破損するおそれがあります。"
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/site.css">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="blog-header">
+  <div class="blog-header-inner">
+    <a class="blog-brand" href="/">RT-Lab</a>
+    <nav class="blog-subnav">
+      <a href="/#tools">ツール一覧</a>
+      <a href="/blog/">ブログ</a>
+      <a href="/about/">サイトについて</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="blog-main">
+  <article class="blog-article">
+    <div class="blog-article-meta">
+      <span>公開: 2026-12-30</span>
+      <span>更新: 2026-12-30</span>
+      <span>カテゴリ: 造影検査</span>
+    </div>
+    <h1>造影CTのルートはなぜ20G？｜留置針の太さ（ゲージ）と注入速度・圧の関係</h1>
+    <p class="blog-lead">
+      造影CTで20Gの留置針がよく選ばれるのは、<strong>3mL/s以上の注入に対応しやすく、それでいて18Gより細い</strong>からです。ただし「20Gなら何mL/sまで」という共通の数字はありません。上限は針の製品と造影剤の粘りで変わります。この記事では、22Gとの違い、最大流量と耐圧（psi）の読み方、血管外漏出との関係を、添付文書と論文から整理します。
+    </p>
+
+    <nav class="blog-toc">
+      <div class="blog-toc-title">目次</div>
+      <ol>
+        <li><a href="#why">20Gが選ばれる理由（30秒版）</a></li>
+        <li><a href="#rate">造影CTに必要な注入速度は何mL/sか</a></li>
+        <li><a href="#pressure">細い針で圧が上がる理由</a></li>
+        <li><a href="#limits">ゲージ別の最大流量は製品で違う</a></li>
+        <li><a href="#psi">耐圧300psi・325psiの読み方</a></li>
+        <li><a href="#extravasation">針の太さと血管外漏出</a></li>
+        <li><a href="#cannot">20Gが取れないときの考え方</a></li>
+        <li><a href="#summary">まとめ</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="why">20Gが選ばれる理由（30秒版）</h2>
+    <p>
+      ゲージ（G）は針の太さの番号で、<strong>数字が小さいほど太い</strong>針です。造影CTで使う太さを並べると、次のようになります。
+    </p>
+    <div class="blog-table-wrap">
+      <table>
+        <thead><tr><th>太さ</th><th>造影CTでの位置づけ</th></tr></thead>
+        <tbody>
+          <tr><td style="white-space:nowrap;">18G</td><td>速い注入に余裕がある。太いので、入れられる血管が限られる</td></tr>
+          <tr><td style="white-space:nowrap;"><strong>20G</strong></td><td>3mL/s以上の注入に対応しやすい。標準としてよく使われる</td></tr>
+          <tr><td style="white-space:nowrap;">22G</td><td>細い血管に入れやすい。製品によっては3mL/sに届かない</td></tr>
+          <tr><td style="white-space:nowrap;">24G</td><td>インジェクタに使えない製品がある</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      米国放射線学会（ACR）の造影剤マニュアル（2017年版）は、22Gが5mL/sに耐える場合もあるとしたうえで、<strong>3mL/s以上で注入するなら20G以上の太さが望ましい</strong>としています。国内でも、群馬大学の研究の説明文書に、一般的な造影CTでは20Gか22Gの留置針を使うと書かれています。
+    </p>
+    <p>
+      実際の検査で差を見た報告もあります。造影CTを受けた外来患者1,000人を観察した米国の研究（Johnson ら, 2014）では、最後に使った針は20Gが56%で最も多く、22Gが34%でした。目標の3mL/s以上で注入できた割合は、太さで大きく分かれています。
+    </p>
+    <figure style="margin:1.6em auto;max-width:560px;">
+<svg viewBox="0 0 380 210" role="img" aria-labelledby="gauge-chart-title" style="display:block;width:100%;height:auto;background:#fff;border:1px solid #dbe4ee;border-radius:8px;font-family:inherit;">
+<title id="gauge-chart-title">3mL/s以上の注入速度を達成した割合。18Gは100%、20Gは71%、22Gは11%、24Gは0%</title>
+<line x1="56" x2="56" y1="12" y2="198" stroke="#9fb0c2"/><text x="44" y="39" text-anchor="end" font-size="16" fill="#243447">18G</text><path d="M56,20 h256.0 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-256.0 z" fill="#257de0"><title>18G：100%</title></path><text x="324.0" y="39" font-size="16" fill="#243447">100%</text><text x="44" y="87" text-anchor="end" font-size="16" fill="#243447">20G</text><path d="M56,68 h180.6 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-180.6 z" fill="#257de0"><title>20G：71%</title></path><text x="248.6" y="87" font-size="16" fill="#243447">71%</text><text x="44" y="135" text-anchor="end" font-size="16" fill="#243447">22G</text><path d="M56,116 h24.6 a4,4 0 0 1 4,4 v18 a4,4 0 0 1 -4,4 h-24.6 z" fill="#257de0"><title>22G：11%</title></path><text x="92.6" y="135" font-size="16" fill="#243447">11%</text><text x="44" y="183" text-anchor="end" font-size="16" fill="#243447">24G</text><text x="64.0" y="183" font-size="16" fill="#243447">0%</text>
+</svg>
+      <figcaption style="font-size:0.88rem;color:#5b6b7d;margin-top:0.5em;">3mL/s以上の注入速度を達成した割合（Johnson ら, 2014 の抄録の値から作図）。1施設の観察研究で、針の太さを無作為に割り付けた比較ではありません。</figcaption>
+    </figure>
+    <p>
+      平均の注入速度は、18Gが5.3mL/s、20Gが3.5mL/s、22Gが2.3mL/sでした。細い針には細い血管の患者さんが多く含まれるはずなので、差のすべてが針のせいとは言えません。
+    </p>
+
+    <h2 id="rate">造影CTに必要な注入速度は何mL/sか</h2>
+    <p>
+      必要な速度は、造影剤の量を注入時間で割れば出ます。肝臓のダイナミックCTを想定し、600mgI/kgを30秒で入れる場合を計算しました。
+    </p>
+    <div class="blog-table-wrap">
+      <table>
+        <thead><tr><th>体重</th><th>300mgI/mL</th><th>370mgI/mL</th></tr></thead>
+        <tbody>
+          <tr><td>50kg</td><td>3.3mL/s（100mL）</td><td>2.7mL/s（81mL）</td></tr>
+          <tr><td>60kg</td><td>4.0mL/s（120mL）</td><td>3.2mL/s（97mL）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      計算の例で、推奨条件ではありません。体重60kgでは、どちらの濃度でも3mL/sを超えます。20Gが標準になりやすいのは、この速度が日常的に必要になるためと考えられます。逆に、2mL/s程度で足りる検査なら、22Gでも条件を満たせる場合があります。
+    </p>
+    <p>
+      量と濃度の決め方は<a href="/blog/contrast-dose-guide/">CT造影剤量の計算方法と早見表</a>にまとめています。体重と濃度を入れれば、下のツールで注入速度まで計算できます。
+    </p>
+    <a class="blog-cta" href="/contrast-quick/">
+      <span class="blog-cta-label">関連ツール</span>
+      <div class="blog-cta-title">造影剤クイック計算ツール</div>
+      <div class="blog-cta-desc">体重・ヨード濃度・注入時間から、造影剤量と注入速度（mL/s）を計算します。出た速度を、使う留置針の最大流量と比べてください。ブラウザ完結・無料。</div>
+    </a>
+
+    <h2 id="pressure">細い針で圧が上がる理由</h2>
+    <p>
+      インジェクタは、設定した速度を保つように造影剤を押します。通り道が細いほど抵抗が増え、同じ速度に必要な圧が上がります。まっすぐな管を乱れなく流れる場合、関係は次の式（ハーゲン・ポアズイユの式）で表せます。
+    </p>
+    <p class="blog-formula">必要な圧 ∝ 粘度 × 長さ × 流量 ÷ 内径<sup>4</sup></p>
+    <ul>
+      <li><strong>内径:</strong> 4乗で効きます。式のうえでは、内径が2割細くなると、必要な圧は約2.4倍です。</li>
+      <li><strong>粘度:</strong> 比例します。イオパミロン注シリンジの粘稠度（37℃）は、300が4.4mPa・s、370が9.1mPa・sで、約2倍の差があります。</li>
+      <li><strong>長さ:</strong> 比例します。同じ太さなら、短い針のほうが有利です。</li>
+    </ul>
+    <p>
+      実際の差は、この式ほど大きくなりません。圧は延長チューブや接続部でも失われ、速い流れでは式の前提も崩れるからです。式は「細さと粘りが圧を上げる」という向きを知るために使い、<strong>上限は製品の表で確かめます</strong>。
+    </p>
+    <p>
+      造影剤を温めるのも、粘度を下げて圧を抑えるためです。ある施設では、体温までの加温をやめた後に、イオパミドール370の血管外漏出が0.27%から0.87%に増えました（Davenport ら, 2012。P＝0.05）。300では差がありませんでした。
+    </p>
+
+    <h2 id="limits">ゲージ別の最大流量は製品で違う</h2>
+    <p>
+      高圧注入に対応した留置針には、メーカーが最大流量を示しています。4つの製品を並べます（単位はmL/s）。
+    </p>
+    <div class="blog-table-wrap">
+      <table>
+        <thead><tr><th>製品</th><th>22G</th><th>20G</th><th>18G</th></tr></thead>
+        <tbody>
+          <tr><td>サーフローMidela（テルモ）<br><small>粘度11.4mPa・s・37℃に加温・325psi</small></td><td>2</td><td>5</td><td>7</td></tr>
+          <tr><td>BD Nexiva（米国の資料）<br><small>造影剤7種・22℃・300psi</small></td><td>3.0</td><td>4.0〜5.5</td><td>4.0〜7.0</td></tr>
+          <tr><td>BD Insyte Autoguard BC（米国の資料）<br><small>造影剤2種・室温・300psi</small></td><td>3.5〜6.0</td><td>4.0〜7.5</td><td>5.0〜8.5</td></tr>
+          <tr><td>BD Nexiva Diffusics（米国の資料・側孔つき）<br><small>粘度27.5mPa・s・325psi</small></td><td>6.5</td><td>10</td><td>15</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      試験の条件が違うので、製品の優劣は比べられません。読み取れるのは次の2つです。
+    </p>
+    <ul>
+      <li><strong>同じ22Gでも、上限は2〜6.5mL/sと開きます。</strong>「22Gは何mL/sまで」と太さだけで覚えると、別の製品で上限を超えるおそれがあります。</li>
+      <li><strong>同じ針でも、造影剤で変わります。</strong>BD Insyte Autoguard BCの20Gは、粘度の低いイオパミドール300で7.5mL/s、粘度の高いイオジキサノール320で4.0mL/sです。</li>
+    </ul>
+    <p>
+      この最大流量は、針が耐えられる速度です。患者さんの血管が耐えられる速度ではありません。BDも、試験台での結果は臨床での性能を示すとは限らないと注記しています。
+    </p>
+    <div class="blog-note">
+      <p><strong>現場で使うとき:</strong> 米国の資料の数値を、国内の製品に当てはめないでください。採用している製品の最新の添付文書で、造影剤・温度・圧力の条件まで確かめます。</p>
+    </div>
+
+    <h2 id="psi">耐圧300psi・325psiの読み方</h2>
+    <p>
+      psiは圧力の単位です。300psiは約2.07MPa、325psiは約2.24MPaにあたります。見るときの要点は3つです。
+    </p>
+    <ol>
+      <li><strong>いちばん弱い部品に合わせる。</strong>注入路には、針のほかに延長チューブや三方活栓が入ります。CT用の注入針には、耐圧1.47MPa（213psi）と記載された製品もあります（トップ、2017年改訂の添付文書）。インジェクタの圧力リミットは、つないだ部品のうち最も低い耐圧を超えない値にします。</li>
+      <li><strong>耐圧と最大流量の両方を守る。</strong>サーフローMidelaの添付文書は、325psi以下で使うことと、規格ごとの最大流量を超えないことの両方を求めています。</li>
+      <li><strong>圧力リミットを過信しない。</strong>同じ添付文書は、カテーテルが詰まっていると、インジェクタの圧力制限機能では過剰な加圧を防げず、破損するおそれがあるとしています。注入の直前に、生理食塩液で通りを確かめる意味がここにあります。</li>
+    </ol>
+    <p>
+      注入中に圧が上限に達すると、インジェクタが速度を落とすことがあります。18Gで5.4mL/sを設定した検査で、300psiに達して2.8mL/sまで下がり、肺動脈の造影が不十分になった例が報告されています（Insights Imaging, 2016）。設定した速度で入らなければ、造影のピークが低くなり、時間もずれます。撮影開始の合わせ方は<a href="/blog/contrast-timing-methods/">ボーラストラッキングとテストインジェクションの違い</a>で扱っています。
+    </p>
+
+    <h2 id="extravasation">針の太さと血管外漏出</h2>
+    <p>
+      太い針なら漏れない、とは言えません。報告を並べると、22Gで多く、18Gと20Gでは差が見えにくい、という形になります。
+    </p>
+    <ul>
+      <li><strong>ESURの総説（2022）:</strong> 漏出は22Gで、18Gや20Gより多い。18Gと20Gの間に有意な差はない。漏れた量は、太さで変わらない。</li>
+      <li><strong>4,457人の前向き研究（Wienbeck ら, 2010）:</strong> 全体の漏出は1.2%、22Gでは2.2%。20Gでは、手背が1.8%、肘窩が0.8%。注入速度と漏出の頻度に関連はなかった。</li>
+      <li><strong>広島大学病院の143,556人（Matsumoto ら, 2024）:</strong> 全体の漏出は0.27%。針の太さのほか、注入速度、抗がん剤の使用、すでに入っていた留置針を使うことが、漏出と関連した。</li>
+    </ul>
+    <p>
+      注入速度の影響は、報告によって結論が分かれています。多くは観察研究なので、細い針そのものが原因なのか、細い針しか入らない血管が原因なのかは切り分けられません。
+    </p>
+    <p>
+      場所の影響も見逃せません。ACRのマニュアル（2017年版）は、インジェクタを使う場合は<strong>肘窩か前腕の太い静脈</strong>が望ましく、手や手首の静脈では1.5mL/s以下が適切な場合があるとしています。20Gが入っていても、手背なら同じ速度でよいとは限りません。
+    </p>
+    <p>
+      ESURの総説は、予防策として、血管と予定の速度に合った太さを選ぶこと、造影剤の前に生理食塩液で試し注入をすること、粘度の高い造影剤を温めることを挙げています。注入中は刺入部と圧の波形を見て、痛みや腫れがあれば注入を止め、施設の手順に従って医師・看護師に報告します。
+    </p>
+
+    <h2 id="cannot">20Gが取れないときの考え方</h2>
+    <p>
+      血管が細い患者さんに、無理に20Gを入れる必要はありません。先に、必要な速度を確かめます。
+    </p>
+    <ol>
+      <li><strong>その検査に必要な速度を計算する。</strong>実質相が中心の検査か、動脈相が要る検査かで変わります。</li>
+      <li><strong>手元の22Gの上限と比べる。</strong>製品の添付文書で、使う造影剤に近い条件の値を見ます。</li>
+      <li><strong>届かなければ、条件を変えられるか相談する。</strong>高い濃度の製剤は、同じヨード量を遅い速度で入れられます。ただし粘度が上がるので、針の上限も下がることがあります。注入時間の延長や低管電圧での撮影は、撮影のタイミングや画質も変わるため、医師と決めます。</li>
+      <li><strong>側孔のある針を検討する。</strong>先端の近くに孔を足し、流れを分ける製品です。心臓CTの74人を後ろ向きに比べた研究（Fischer ら, 2020）では、側孔つき22Gと側孔のない18Gで、冠動脈のCT値に有意な差はありませんでした。</li>
+    </ol>
+    <p>
+      動脈相の205人を無作為に分けた試験（Johnson ら, 2014）でも、側孔つき20Gの注入速度は平均5.58mL/s、側孔のない18Gは5.74mL/sで、有意な差はありませんでした。最大圧は側孔つき20Gのほうが高く、平均230.5psi対215.6psiです。
+    </p>
+    <p>
+      どの針をどこに入れるか、検査を続けるかは、施設の手順と、医師・看護師の判断に従ってください。
+    </p>
+
+    <h2 id="summary">まとめ</h2>
+    <ul>
+      <li>20Gは、<strong>3mL/s以上</strong>の注入に対応しやすく、18Gより細い。だから標準になりやすい</li>
+      <li>必要な速度は、造影剤の量 ÷ 注入時間。60kg・600mgI/kg・30秒なら3.2〜4.0mL/s</li>
+      <li>最大流量は<strong>製品と造影剤で変わる</strong>。22Gの上限は、調べた4製品で2〜6.5mL/s</li>
+      <li>圧力リミットは、注入路で<strong>最も低い耐圧</strong>に合わせる</li>
+      <li>血管外漏出は22Gで多いという報告がある。太さのほか、入れる場所や血管の状態も関わる</li>
+    </ul>
+    <a class="blog-cta" href="/contrast-quick/">
+      <span class="blog-cta-label">関連ツール</span>
+      <div class="blog-cta-title">造影剤クイック計算ツール</div>
+      <div class="blog-cta-desc">この記事の手順1「必要な速度の計算」に使えます。相ごとの量・時間・速度を、インジェクタの設定に近い形で表示します。</div>
+    </a>
+
+    <h2 id="faq">よくある質問</h2>
+    <h3>Q. 造影CTは22Gの留置針ではできませんか？</h3>
+    <p>
+      注入速度が針の上限に収まれば、22Gでも行えます。ただし上限は製品で大きく違います。サーフローMidelaの22Gは、粘度11.4mPa・sの造影剤で2mL/sまでです。22Gしか取れないときは、使う製品の上限を確かめ、必要な速度に届かなければ、注入時間や撮影のしかたを医師と相談します。
+    </p>
+    <h3>Q. 太い18Gのほうが、20Gよりよいのですか？</h3>
+    <p>
+      5mL/sを超えるような速い注入では、18Gに余裕があります。一方で太い針は、入れられる血管が限られます。欧州泌尿生殖器放射線学会（ESUR）の総説では、18Gと20Gで血管外漏出の頻度に有意な差はないとされています。3〜4mL/s程度の検査では、18Gを選ぶ理由は小さくなります。
+    </p>
+    <h3>Q. 24Gから造影剤をインジェクタで注入できますか？</h3>
+    <p>
+      製品によります。BD Nexivaの米国向け資料は、24Gをインジェクタに使わないよう求めています。一方、側孔のあるBD Nexiva Diffusicsの24Gには、3.0mL/sという最大流量が示されています。添付文書に高圧注入の記載がない針には使わないでください。
+    </p>
+    <h3>Q. インジェクタの圧力リミットは何psiにすればよいですか？</h3>
+    <p>
+      針、延長チューブ、三方活栓など、つなぐ部品のうち最も低い耐圧を超えない値にします。針だけを見ても、300psiや325psiと製品で違います。施設の手順と、各部品の添付文書で確かめてください。圧力リミットをかけても、カテーテルが詰まっていれば破損するおそれがあります。
+    </p>
+
+    <aside class="blog-related" aria-label="関連記事">
+      <div class="blog-related-title">関連記事</div>
+      <ul>
+        <li>
+          <span class="blog-related-tag">造影検査</span><a href="/blog/contrast-dose-guide/">CT造影剤量の計算方法と早見表｜体重あたりヨード量（mgI/kg）の決め方</a>
+          <p class="blog-related-desc">体重と濃度から造影剤の量を決める計算式と早見表。注入速度を出す前の一歩。</p>
+        </li>
+        <li>
+          <span class="blog-related-tag">造影検査</span><a href="/blog/contrast-timing-methods/">ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け</a>
+          <p class="blog-related-desc">決めた速度で注入したあと、撮影開始を患者ごとに合わせる2つの方式。</p>
+        </li>
+      </ul>
+    </aside>
+
+    <div class="blog-author">
+      <div class="blog-author-icon" aria-hidden="true">👨‍⚕️</div>
+      <div>
+        <div class="blog-author-name">この記事を書いた人</div>
+        <p>現役16年目の診療放射線技師。CT・MRIを中心に臨床業務のかたわら、放射線技師向けの無料Webツール集 <a href="/about/">RT-Lab</a> を個人で企画・開発・運営しています。医療AI・画像診断まわりの記事は <a href="https://note.com/ri_ai_lab" target="_blank" rel="noopener">note</a> でも書いています。</p>
+      </div>
+    </div>
+
+    <div class="blog-disclaimer">
+      本記事は放射線技師・医療従事者向けの教育目的の解説です。最大流量と耐圧は、各製品の資料に書かれた試験条件での値で、特定の患者さんや製品の組み合わせに対する推奨条件ではありません。留置針の選択・穿刺部位・注入条件は、使用する製品の最新の添付文書と各施設の手順に従い、医師・看護師・診療放射線技師の判断で決めてください。
+    </div>
+
+    <div class="blog-refs">
+      <div class="blog-refs-title">出典・参考文献</div>
+      <ol>
+        <li>ACR Committee on Drugs and Contrast Media. ACR Manual on Contrast Media, Version 10.3. 2017. p.16. <a href="https://xray.ufl.edu/files/2008/06/ACR-Manual-on-Contrast-Media-Version-10.3-2017.pdf" target="_blank" rel="noopener">PDF</a></li>
+        <li>群馬大学. 人を対象とする生命科学・医学系研究についての情報公開文書「造影CT検査におけるCVポートを使用した造影剤の高圧注入に関する研究」. 2025年2月20日. <a href="https://ciru.dept.showa.gunma-u.ac.jp/guidance/storage-sample/pdf/2024-310.pdf" target="_blank" rel="noopener">PDF</a></li>
+        <li>Johnson PT, et al. Catheter insertion for intravenous (IV) contrast infusion in multidetector-row computed tomography (MDCT). J Comput Assist Tomogr. 2014;38(2):281-284. <a href="https://doi.org/10.1097/01.rct.0000445640.20743.73" target="_blank" rel="noopener">doi:10.1097/01.rct.0000445640.20743.73</a></li>
+        <li>イオパミロン注300シリンジ／370シリンジ 添付文書. <a href="https://www.pmda.go.jp/PmdaSearch/bookSearch/01/04987341304195" target="_blank" rel="noopener">PMDA（PDF）</a></li>
+        <li>Davenport MS, et al. Rate of contrast material extravasations and allergic-like reactions: effect of extrinsic warming of low-osmolality iodinated CT contrast material to 37°C. Radiology. 2012;262(2):475-484. <a href="https://doi.org/10.1148/radiol.11111282" target="_blank" rel="noopener">doi:10.1148/radiol.11111282</a></li>
+        <li>テルモ. サーフローMidela 添付文書（2025年7月作成 第1版）. <a href="https://www.pmda.go.jp/PmdaSearch/kikiDetail/ResultDataSetPDF/470034_30600BZX00261000_A_01_01" target="_blank" rel="noopener">PMDA（PDF）</a></li>
+        <li>BD Nexiva Closed IV Catheter System power injection guidelines（single port）. 2014. <a href="https://www.vitalitymedical.com/pub/pdf/assets-1/single-port-power-injection-guideline-nexiva-single-port.pdf" target="_blank" rel="noopener">PDF</a></li>
+        <li>BD Insyte Autoguard BC high pressure injection flow rates（white paper, BD-15644）. 2024. <a href="https://www.bd.com/content/dam/bd-assets/na/medication-delivery-solutions/documents/white-paper/bd-15644_insyte_autoguard_bc_high_pressure_injection_flow_rates_whitepaper.pdf" target="_blank" rel="noopener">PDF</a></li>
+        <li>BD Nexiva Diffusics Power Injection Tip Sheet（BD-8139）. <a href="https://www.bd.com/content/dam/bd-assets/na/medication-delivery-solutions/documents/tip-sheet/BD-8139_BD_Nexiva_Diffusics_Power_Injection_Tip_Sheet.pdf" target="_blank" rel="noopener">PDF</a></li>
+        <li>トップ. 注入針 CT用 添付文書（2017年3月改訂 第4版）. <a href="https://www.pmda.go.jp/PmdaSearch/kikiDetail/ResultDataSetPDF/480273_21500BZY00205000_A_04_01" target="_blank" rel="noopener">PMDA（PDF）</a></li>
+        <li>Contrast opacification on thoracic CT angiography: challenges and solutions. Insights Imaging. 2016. <a href="https://doi.org/10.1007/s13244-016-0524-3" target="_blank" rel="noopener">doi:10.1007/s13244-016-0524-3</a></li>
+        <li>Roditi G, et al. Intravenous contrast medium extravasation: systematic review and updated ESUR Contrast Media Safety Committee Guidelines. Eur Radiol. 2022;32(5):3056-3066. <a href="https://doi.org/10.1007/s00330-021-08433-4" target="_blank" rel="noopener">doi:10.1007/s00330-021-08433-4</a></li>
+        <li>Wienbeck S, et al. Prospective study of access site complications of automated contrast injection with peripheral venous access in MDCT. AJR Am J Roentgenol. 2010;195(4):825-829. <a href="https://doi.org/10.2214/AJR.09.3739" target="_blank" rel="noopener">doi:10.2214/AJR.09.3739</a></li>
+        <li>Matsumoto Y, et al. Feasibility of preventing massive contrast media extravasation using a sensor device in contrast-enhanced CT: an observational study. Acta Radiol. 2024;65(11):1325-1331. <a href="https://doi.org/10.1177/02841851241287314" target="_blank" rel="noopener">doi:10.1177/02841851241287314</a></li>
+        <li>Fischer AM, et al. More holes, more contrast? Comparing an 18-gauge non-fenestrated catheter with a 22-gauge fenestrated catheter for cardiac CT. PLoS One. 2020;15(6):e0234311. <a href="https://doi.org/10.1371/journal.pone.0234311" target="_blank" rel="noopener">doi:10.1371/journal.pone.0234311</a></li>
+        <li>Johnson PT, et al. I.v. contrast administration with dual source 128-MDCT: a randomized controlled study comparing 18-gauge nonfenestrated and 20-gauge fenestrated catheters. AJR Am J Roentgenol. 2014;202(6):1166-1170. <a href="https://doi.org/10.2214/AJR.13.11730" target="_blank" rel="noopener">doi:10.2214/AJR.13.11730</a></li>
+      </ol>
+    </div>
+  </article>
+</main>
+
+<footer class="blog-footer">
+  <div class="blog-footer-links">
+    <a href="/">トップ</a>
+    <a href="/blog/">ブログ一覧</a>
+    <a href="/privacy/">プライバシーポリシー</a>
+    <a href="/contact/">お問い合わせ</a>
+  </div>
+  <div>&copy; 2025 RT-Lab</div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
