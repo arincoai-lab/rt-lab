@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>サイトについて | RT-Lab</title>
-<meta name="description" content="RT-Lab の公開目的、対象ユーザー、データの扱い、運営方針をまとめたページです。">
+<title>RT-Labについて｜現役放射線技師が作るWebツール集</title>
+<meta name="description" content="RT-Lab は、現役の放射線技師が個人で作る無料のWebツール集です。目的、公開しているツールと解説記事、入力データの扱い、広告の方針、運営者と問い合わせ先をまとめています。">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:title" content="サイトについて | RT-Lab">
+<meta property="og:title" content="RT-Labについて｜現役放射線技師が作るWebツール集">
 <meta property="og:description" content="RT-Lab の公開目的、対象ユーザー、データの扱い、運営方針をまとめています。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rt-ai-lab.com/about/">
@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="RT-Lab">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="サイトについて | RT-Lab">
+<meta name="twitter:title" content="RT-Labについて｜現役放射線技師が作るWebツール集">
 <meta name="twitter:description" content="RT-Lab の公開目的、対象ユーザー、データの扱い、運営方針をまとめています。">
 <meta name="twitter:image" content="https://rt-ai-lab.com/assets/og/og-default.png">
 <meta name="twitter:image:alt" content="RT-Lab｜放射線技師のためのWebツール集">
@@ -34,6 +34,26 @@
     "name": "RT-Lab",
     "url": "https://rt-ai-lab.com/"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "RT-Lab",
+      "item": "https://rt-ai-lab.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "サイトについて",
+      "item": "https://rt-ai-lab.com/about/"
+    }
+  ]
 }
 </script>
 <style>
@@ -215,11 +235,12 @@ body {
     <article class="panel">
       <h2>提供内容</h2>
       <ul>
-        <li>DRL比較ツール</li>
-        <li>MTF計算ツール</li>
-        <li>NPS計算ツール</li>
-        <li>造影CT薬物動態シミュレータ</li>
-        <li>一般撮影条件参照ツール</li>
+        <li>造影検査: <a href="/contrast-quick/">造影剤クイック計算</a>、<a href="/contrast-simulator/">造影CTシミュレータ</a>、<a href="/egfr-checker/">腎機能チェッカー（eGFR）</a>、<a href="/cardiac-phase-optimizer/">心臓CT 最適位相決定ツール</a></li>
+        <li>線量・撮影条件: <a href="/drl-comparison/">DRLs 2025 一覧・比較ツール</a>、<a href="/ct-dose-estimator/">SSDE計算ツール</a>、<a href="/exposure-reference/">一般撮影条件参照</a>、<a href="/scatter-simulator/">散乱線シミュレータ</a></li>
+        <li>画質評価・日常点検: <a href="/mtf-calculator/">MTF計算ツール</a>、<a href="/nps-calculator/">NPS計算ツール</a>、<a href="/cnr-calculator/">CNR計測ツール</a>、<a href="/task-based-iq/">Task-based IQ評価ツール</a>、<a href="/mri-qa/">MRI日常点検ツール</a></li>
+        <li>MRI・脳画像: <a href="/mri-simulator/">MRIシミュレータ</a>、<a href="/dwi-brain-map/">DWI高信号と脳の症状マップ</a>、<a href="/brain-diff/">脳画像差分ツール</a>、<a href="/subtraction-demo/">Subtractionツール デモ</a></li>
+        <li>遊べるシミュレーション: <a href="/rousui/">1.2億分の1.2億 〜無事に老衰できるか〜</a>、<a href="/chest-xray-master/">胸部X線写真の匠（撮影体験ゲーム）</a>、<a href="/flight-dose/">その旅、何マイクロシーベルト？（機内の宇宙線）</a>、<a href="/rad-dept-sim/">放射線科の多忙な一日（放射線科の運営）</a></li>
+        <li><a href="/blog/">放射線技師の実務に役立つ解説記事</a></li>
       </ul>
     </article>
 
@@ -249,7 +270,7 @@ body {
 
     <article class="panel">
       <h2>問い合わせ窓口</h2>
-      <p>不具合報告や掲載内容に関する連絡は、<a href="https://github.com/arincoai-lab/rt-lab/issues">GitHub Issues</a> から受け付けています。院内フィルタやアクセス制限に関する問い合わせにも利用できます。</p>
+      <p>不具合や記事の誤りの報告、アクセス制限に関する連絡は <a href="https://github.com/arincoai-lab/rt-lab/issues">GitHub Issues</a> から、ほしいツールの要望はログイン不要のフォームから受け付けています。フォームの場所と書き方は<a href="/contact/">お問い合わせ</a>にまとめています。</p>
     </article>
   </section>
 </main>
@@ -257,6 +278,8 @@ body {
 <footer class="footer">
   <div class="footer-links">
     <a href="/">トップ</a>
+    <a href="/blog/">ブログ</a>
+    <a href="/support/">応援する</a>
     <a href="/privacy/">プライバシーポリシー</a>
     <a href="/contact/">お問い合わせ</a>
   </div>

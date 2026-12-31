@@ -3,9 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>その旅、何マイクロシーベルト？ 海外旅行の宇宙線被ばくを地図で見る | RT-Lab</title>
+  <title>飛行機の被ばく量を地図で見る｜その旅、何マイクロシーベルト？ | RT-Lab</title>
   <meta name="description" content="行き先を選ぶと、飛行機が地図の上を飛び、機内で受ける宇宙線の量（μSv）を線量計で表示します。直行便と乗り継ぎ便の比較、胸部X線や自然放射線との比べ方つき。JAEA の計算モデル PARMA で計算し、QST の JISCARD と比べています。">
   <link rel="canonical" href="https://rt-ai-lab.com/flight-dose/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "その旅、何マイクロシーベルト？",
+    "url": "https://rt-ai-lab.com/flight-dose/",
+    "description": "海外旅行の行き先を選ぶと、飛行機の機内で受ける宇宙線の量を世界地図の上で見積もるシミュレーション。",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ja",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RT-Lab",
+        "item": "https://rt-ai-lab.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "その旅、何マイクロシーベルト？",
+        "item": "https://rt-ai-lab.com/flight-dose/"
+      }
+    ]
+  }
+  </script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RT-Lab">
   <meta property="og:url" content="https://rt-ai-lab.com/flight-dose/">
@@ -142,6 +179,9 @@
       .lcd .big { font-size: 30px; }
     }
     @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+    .more { font-size: 13px; line-height: 1.9; color: var(--sub); }
+    .more ul { margin: 4px 0 0; padding-left: 1.2em; }
+    .more a { color: var(--text); }
   </style>
 </head>
 <body>
@@ -254,6 +294,17 @@
       <li>文献: T. Sato, PLOS ONE 10(12): e0144679 (2015); T. Sato, PLOS ONE 11(8): e0160390 (2016). 地図: Natural Earth（パブリックドメイン）。</li>
     </ul>
   </details>
+
+  <nav class="more" aria-label="ほかのシミュレーションとツール">
+    ほかのシミュレーションとツール
+    <ul>
+      <li><a href="/rousui/">1.2億分の1.2億 〜無事に老衰できるか〜</a></li>
+      <li><a href="/chest-xray-master/">胸部X線写真の匠（撮影体験ゲーム）</a></li>
+      <li><a href="/rad-dept-sim/">放射線科の多忙な一日（放射線科の運営）</a></li>
+      <li><a href="/scatter-simulator/">散乱線シミュレータ（教育用）</a></li>
+      <li><a href="/#tools">放射線技師のためのWebツール一覧</a></li>
+    </ul>
+  </nav>
 </main>
 
 <script src="flight-core.js"></script>
