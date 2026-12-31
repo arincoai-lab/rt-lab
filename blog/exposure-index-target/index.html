@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EI・DIとは？目標EIの決め方と、DIが外れたときの見直し方 | RT-Lab Blog</title>
+<meta name="description" content="EIは検出器に届いた線量の指標、DIは目標EI（EIT）からのずれです。目標EIを自施設のデータで決める5つの手順、平均DIが0からずれたときに目標と撮影条件のどちらを直すか、許容幅の考え方、1枚だけ外れたときの確認点を、AAPMの報告書と論文をもとに現役放射線技師が解説します。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:title" content="EI・DIとは？目標EIの決め方と、DIが外れたときの見直し方">
+<meta property="og:description" content="目標EIを自施設のデータで決める5つの手順と、DIが外れたときに目標・撮影条件・撮り方のどれを見直すかを、AAPMの報告書と論文から整理します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://rt-ai-lab.com/blog/exposure-index-target/">
+<meta property="og:image" content="https://rt-ai-lab.com/assets/og/exposure-index-target.png">
+<meta property="og:image:alt" content="EI・DIとは？目標EIの決め方と、DIが外れたときの見直し方｜RT-Lab Blog">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="RT-Lab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EI・DIとは？目標EIの決め方と、DIが外れたときの見直し方">
+<meta name="twitter:description" content="目標EIを自施設のデータで決める5つの手順と、DIが外れたときに目標・撮影条件・撮り方のどれを見直すかを、AAPMの報告書と論文から整理します。">
+<meta name="twitter:image" content="https://rt-ai-lab.com/assets/og/exposure-index-target.png">
+<meta name="twitter:image:alt" content="EI・DIとは？目標EIの決め方と、DIが外れたときの見直し方｜RT-Lab Blog">
+<link rel="canonical" href="https://rt-ai-lab.com/blog/exposure-index-target/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "EI・DIとは？目標EIの決め方と、DIが外れたときの見直し方",
+  "description": "EIは検出器に届いた線量の指標、DIは目標EI（EIT）からのずれです。目標EIを自施設のデータで決める5つの手順、平均DIが0からずれたときに目標と撮影条件のどちらを直すか、許容幅の考え方、1枚だけ外れたときの確認点を、AAPMの報告書と論文をもとに現役放射線技師が解説します。",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "author": {
+    "@type": "Person",
+    "name": "RT-Lab運営者",
+    "jobTitle": "診療放射線技師",
+    "url": "https://rt-ai-lab.com/about/",
+    "sameAs": [
+      "https://note.com/ri_ai_lab"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "RT-Lab",
+    "url": "https://rt-ai-lab.com/"
+  },
+  "mainEntityOfPage": "https://rt-ai-lab.com/blog/exposure-index-target/",
+  "image": "https://rt-ai-lab.com/assets/og/exposure-index-target.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "RT-Lab",
+      "item": "https://rt-ai-lab.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://rt-ai-lab.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EI・DIと目標EIの決め方",
+      "item": "https://rt-ai-lab.com/blog/exposure-index-target/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "EIの目標値は、いくつにすればよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "全施設に共通する値はありません。EIは、装置のメーカー、部位、検査プロトコル、採光野の選び方で変わるからです。装置・部位・撮影方向ごとに自施設のEIを集め、画質と患者線量に問題がないことを確かめたうえで、中央値を目標EIの候補にします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "DIがマイナスのときは、撮り直しが必要ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DIだけでは決めません。まず画像を見て、診断に必要な情報があるかを確かめます。照射野の認識の誤りや金属の写り込みで、DIが実際の線量と合わないこともあります。判断に迷うときは医師に確認します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "EIやDIから、患者さんの被ばく線量はわかりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "わかりません。EIは体を通り抜けて検出器に届いた線量の指標です。同じEIでも、体が厚いほど必要な入射線量は増えます。患者線量は、入射表面線量や面積線量で評価し、DRL（診断参考レベル）と比べます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "S値とEIは何が違いますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "S値は一部のメーカーが使ってきた指標で、検出器の線量が増えると値が小さくなります。EIはIEC規格で定義された指標で、線量が増えると値も大きくなります。増減の向きが逆なので、新旧の装置が混在する施設では読み違いに注意します。"
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/site.css">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="blog-header">
+  <div class="blog-header-inner">
+    <a class="blog-brand" href="/">RT-Lab</a>
+    <nav class="blog-subnav">
+      <a href="/#tools">ツール一覧</a>
+      <a href="/blog/">ブログ</a>
+      <a href="/about/">サイトについて</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="blog-main">
+  <article class="blog-article">
+    <div class="blog-article-meta">
+      <span>公開: 2026-12-31</span>
+      <span>更新: 2026-12-31</span>
+      <span>カテゴリ: 一般撮影</span>
+    </div>
+    <h1>EI・DIとは？目標EIの決め方と、DIが外れたときの見直し方</h1>
+    <p class="blog-lead">
+      DIが役に立つかどうかは、<strong>目標EI（EI<sub>T</sub>）</strong>で決まります。目標が実態に合っていないと、適切な撮影でもDIは外れ続けます。この記事では、目標EIを自施設のデータで決める手順と、DIが外れたときに「目標」「撮影条件」「撮り方」のどれを見直すかを、AAPM（米国医学物理学会）の報告書と論文から整理します。
+    </p>
+
+    <nav class="blog-toc">
+      <div class="blog-toc-title">目次</div>
+      <ol>
+        <li><a href="#basics">EI・EIT・DIの意味（30秒版）</a></li>
+        <li><a href="#why">目標EIを初期値のまま使えない理由</a></li>
+        <li><a href="#steps">目標EIを決める5つの手順</a></li>
+        <li><a href="#shift">平均DIが0からずれたら、目標と条件のどちらを直すか</a></li>
+        <li><a href="#limits">DIの許容幅はどう決めるか</a></li>
+        <li><a href="#outlier">1枚だけDIが外れたときの確認点</a></li>
+        <li><a href="#caution">DIが0でも確かめること</a></li>
+        <li><a href="#summary">まとめ</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="basics">EI・EI<sub>T</sub>・DIの意味（30秒版）</h2>
+    <ul>
+      <li><strong>EI（Exposure Index）:</strong> 検出器に届いた線量の指標。IEC規格の線質（RQA5）では、検出器面の空気カーマ（μGy）の100倍です。2.5μGyなら250になります。</li>
+      <li><strong>EI<sub>T</sub>（目標EI）:</strong> その撮影で目標にするEI。装置に登録しておく値です。</li>
+      <li><strong>DI（Deviation Index）:</strong> 目標からのずれ。目標どおりなら0、線量が多いとプラス、少ないとマイナスです。</li>
+    </ul>
+    <p class="blog-formula">DI = 10 × log<sub>10</sub>(EI ÷ EI<sub>T</sub>)</p>
+    <p>
+      DIは対数なので、値の差がそのまま線量の差にはなりません。倍率に直すと次のとおりです。右の列は、手動の条件で同じ撮影を目標に戻すときのmAsの倍率です。
+    </p>
+    <div class="blog-table-wrap">
+      <table>
+        <thead><tr><th>DI</th><th>EIは目標の</th><th>戻すmAs</th></tr></thead>
+        <tbody>
+          <tr><td>＋3</td><td>約2倍</td><td>約0.5倍</td></tr>
+          <tr><td>＋2</td><td>約1.6倍</td><td>約0.63倍</td></tr>
+          <tr><td>＋1</td><td>約1.25倍</td><td>約0.8倍</td></tr>
+          <tr><td>0</td><td>1倍</td><td>そのまま</td></tr>
+          <tr><td>−1</td><td>約0.8倍</td><td>約1.25倍</td></tr>
+          <tr><td>−2</td><td>約0.63倍</td><td>約1.6倍</td></tr>
+          <tr><td>−3</td><td>約0.5倍</td><td>約2倍</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      mAsの倍率は、体格・管電圧・距離・グリッドが同じで、EIが正しく計算されている場合の計算値です。
+    </p>
+
+    <h2 id="why">目標EIを初期値のまま使えない理由</h2>
+    <p>
+      EIは「検出器に届いた線量」だけで決まるわけではありません。画像のどの範囲を計算に使うかはメーカーに任されていて、部位や検査プロトコルでも変わります。
+    </p>
+    <ul>
+      <li><strong>メーカーで変わる。</strong>41台・8社を調べた研究では、均一なファントムで測ったEIに対する臨床画像のEIの比が、胸部正面（左右の採光野）でメーカー別に0.29〜1.02と開きました（Hoerner ら, 2026）。</li>
+      <li><strong>プロトコルで変わる。</strong>ある装置では、同じ胸部ファントムをほぼ同じ条件で撮っても、選んだ検査プロトコルによってEIが6〜7倍違いました（Tsalafoutas ら, 2026）。</li>
+    </ul>
+    <p>
+      そのため、他施設の目標EIや、別の装置の値は、そのまま使えません。それでも初期値のまま使われている例は多くあります。
+    </p>
+    <ul>
+      <li>アイスランドの8部門の調査では、5部門が初期値のまま、2部門は目標EIが未設定で、値を見直していたのは1部門でした。DIが±3の範囲を外れた画像は、全体の30%です（Guðjónsdóttir ら, 2021）。</li>
+      <li>サウジアラビアの1施設・約3.9万件の解析では、DIの平均が−3.1でした。装置・部位・方向で分けた45グループのうち40で、平均DIが±1を超えてずれていました（AbuAzzah ら, 2026）。</li>
+    </ul>
+    <p>
+      DIがいつも外れていると、表示を見なくなります。本当に外れた1枚も見つけられません。
+    </p>
+
+    <h2 id="steps">目標EIを決める5つの手順</h2>
+    <ol>
+      <li><strong>装置側の前提を確かめる。</strong>EIの校正と、AEC（自動露出制御）の調整が済んでいるかを、メーカーの点検記録や日常の品質管理で確認します。ここがずれていると、集めたEIの意味が変わります。</li>
+      <li><strong>装置・部位・方向ごとにEIを集める。</strong>「胸部」とまとめず、「1番撮影室・胸部・正面」のように分けます。EIはDICOMタグ（0018,1411）、目標EIは（0018,1412）、DIは（0018,1413）に入ります。件数に決まりはありませんが、上のアイスランドの調査は1部位100件を集めています。</li>
+      <li><strong>標準どおりでない撮影を除く。</strong>管電圧や採光野を手で変えた撮影、金属が大きく写る撮影、照射野の認識に失敗した画像を外します。</li>
+      <li><strong>画質と患者線量を確かめる。</strong>集めた画像が診断に足りているかを医師と確認し、入射表面線量をDRLと比べます。</li>
+      <li><strong>EIの中央値を目標EIの候補にして、登録する。</strong>決めた日、根拠にした件数、管電圧などの条件も残します。</li>
+    </ol>
+    <p>
+      4番を飛ばさないことが大切です。中央値は「いまの撮り方の真ん中」であって、「適切な線量」ではありません。過剰な線量で撮っている施設が中央値をそのまま目標にすると、DIは0に近づき、過剰が見えなくなります。AbuAzzahらも、画質の確認なしに目標を合わせ直さないよう注意しています。
+    </p>
+    <p>
+      DRLから目標EIを決める方法も提案されています。入射表面線量がDRLと同じになるときのEIを目標にする方法です。韓国の四肢撮影の研究では、DRLが改定されても目標EIを直さないと、DIに最大2.03の差が出ました（Park ら, 2022）。ただしDRLは最適な線量ではなく、見直しのきっかけにする値です。DRLに合わせること自体を目標にはしません。
+    </p>
+    <div class="blog-note">
+      <p><strong>見直すタイミング:</strong> 装置や検出器の更新、AECの再調整、画像処理や検査プロトコルの変更、DRLの改定。どれも、同じ撮り方でもEIやその評価が変わりうる場面です。</p>
+    </div>
+
+    <h2 id="shift">平均DIが0からずれたら、目標と条件のどちらを直すか</h2>
+    <p>
+      DIを1枚ずつ見ていても、原因はわかりません。装置・部位・方向ごとに集めて、分布の形を見ます。
+    </p>
+    <figure style="margin:1.6em auto;max-width:600px;">
+<svg viewBox="0 0 410 385" role="img" aria-labelledby="di-fig-title" style="display:block;width:100%;height:auto;background:#fff;border:1px solid #dbe4ee;border-radius:8px;font-family:inherit;">
+<title id="di-fig-title">DIの分布の模式図。Aは山の中心が+3にずれている。Bは中心が0だが山の幅が広い</title>
+<text x="35" y="23" font-size="16" font-weight="700" fill="#243447">A 全体が同じ向きにずれている</text><polygon points="35.0,145 35.0,145.0 39.9,145.0 44.7,145.0 49.6,145.0 54.4,145.0 59.3,145.0 64.1,145.0 69.0,145.0 73.9,145.0 78.7,145.0 83.6,145.0 88.4,145.0 93.3,145.0 98.1,145.0 103.0,145.0 107.9,145.0 112.7,145.0 117.6,145.0 122.4,145.0 127.3,145.0 132.1,145.0 137.0,145.0 141.9,145.0 146.7,145.0 151.6,145.0 156.4,145.0 161.3,145.0 166.1,144.9 171.0,144.9 175.9,144.8 180.7,144.6 185.6,144.4 190.4,143.9 195.3,143.3 200.1,142.3 205.0,140.8 209.9,138.8 214.7,135.9 219.6,132.1 224.4,127.3 229.3,121.3 234.1,114.2 239.0,105.9 243.9,96.9 248.7,87.4 253.6,77.9 258.4,68.9 263.3,61.2 268.1,55.1 273.0,51.3 277.9,50.0 282.7,51.3 287.6,55.1 292.4,61.2 297.3,68.9 302.1,77.9 307.0,87.4 311.9,96.9 316.7,105.9 321.6,114.2 326.4,121.3 331.3,127.3 336.1,132.1 341.0,135.9 345.9,138.8 350.7,140.8 355.6,142.3 360.4,143.3 365.3,143.9 370.1,144.4 375.0,144.6 375.0,145" fill="#f47230" fill-opacity="0.18" stroke="none"/><polyline points="35.0,145.0 39.9,145.0 44.7,145.0 49.6,145.0 54.4,145.0 59.3,145.0 64.1,145.0 69.0,145.0 73.9,145.0 78.7,145.0 83.6,145.0 88.4,145.0 93.3,145.0 98.1,145.0 103.0,145.0 107.9,145.0 112.7,145.0 117.6,145.0 122.4,145.0 127.3,145.0 132.1,145.0 137.0,145.0 141.9,145.0 146.7,145.0 151.6,145.0 156.4,145.0 161.3,145.0 166.1,144.9 171.0,144.9 175.9,144.8 180.7,144.6 185.6,144.4 190.4,143.9 195.3,143.3 200.1,142.3 205.0,140.8 209.9,138.8 214.7,135.9 219.6,132.1 224.4,127.3 229.3,121.3 234.1,114.2 239.0,105.9 243.9,96.9 248.7,87.4 253.6,77.9 258.4,68.9 263.3,61.2 268.1,55.1 273.0,51.3 277.9,50.0 282.7,51.3 287.6,55.1 292.4,61.2 297.3,68.9 302.1,77.9 307.0,87.4 311.9,96.9 316.7,105.9 321.6,114.2 326.4,121.3 331.3,127.3 336.1,132.1 341.0,135.9 345.9,138.8 350.7,140.8 355.6,142.3 360.4,143.3 365.3,143.9 370.1,144.4 375.0,144.6" fill="none" stroke="#f47230" stroke-width="2.5"/><line x1="35" x2="375" y1="145" y2="145" stroke="#5b6b7d"/><line x1="205.0" x2="205.0" y1="37" y2="145" stroke="#243447" stroke-width="2" stroke-dasharray="6 5"/><text x="59.3" y="165" text-anchor="middle" font-size="15" fill="#5b6b7d">−6</text><text x="132.1" y="165" text-anchor="middle" font-size="15" fill="#5b6b7d">−3</text><text x="205.0" y="165" text-anchor="middle" font-size="15" fill="#5b6b7d">0</text><text x="277.9" y="165" text-anchor="middle" font-size="15" fill="#5b6b7d">+3</text><text x="350.7" y="165" text-anchor="middle" font-size="15" fill="#5b6b7d">+6</text>
+<text x="35" y="213" font-size="16" font-weight="700" fill="#243447">B 中心は0だが、ばらつきが大きい</text><polygon points="35.0,335 35.0,333.4 39.9,333.0 44.7,332.6 49.6,332.1 54.4,331.5 59.3,330.8 64.1,330.0 69.0,329.1 73.9,328.1 78.7,326.9 83.6,325.6 88.4,324.1 93.3,322.5 98.1,320.7 103.0,318.7 107.9,316.6 112.7,314.4 117.6,312.0 122.4,309.5 127.3,306.9 132.1,304.2 137.0,301.4 141.9,298.6 146.7,295.8 151.6,293.1 156.4,290.4 161.3,287.8 166.1,285.4 171.0,283.1 175.9,281.1 180.7,279.3 185.6,277.8 190.4,276.6 195.3,275.7 200.1,275.2 205.0,275.0 209.9,275.2 214.7,275.7 219.6,276.6 224.4,277.8 229.3,279.3 234.1,281.1 239.0,283.1 243.9,285.4 248.7,287.8 253.6,290.4 258.4,293.1 263.3,295.8 268.1,298.6 273.0,301.4 277.9,304.2 282.7,306.9 287.6,309.5 292.4,312.0 297.3,314.4 302.1,316.6 307.0,318.7 311.9,320.7 316.7,322.5 321.6,324.1 326.4,325.6 331.3,326.9 336.1,328.1 341.0,329.1 345.9,330.0 350.7,330.8 355.6,331.5 360.4,332.1 365.3,332.6 370.1,333.0 375.0,333.4 375.0,335" fill="#257de0" fill-opacity="0.18" stroke="none"/><polyline points="35.0,333.4 39.9,333.0 44.7,332.6 49.6,332.1 54.4,331.5 59.3,330.8 64.1,330.0 69.0,329.1 73.9,328.1 78.7,326.9 83.6,325.6 88.4,324.1 93.3,322.5 98.1,320.7 103.0,318.7 107.9,316.6 112.7,314.4 117.6,312.0 122.4,309.5 127.3,306.9 132.1,304.2 137.0,301.4 141.9,298.6 146.7,295.8 151.6,293.1 156.4,290.4 161.3,287.8 166.1,285.4 171.0,283.1 175.9,281.1 180.7,279.3 185.6,277.8 190.4,276.6 195.3,275.7 200.1,275.2 205.0,275.0 209.9,275.2 214.7,275.7 219.6,276.6 224.4,277.8 229.3,279.3 234.1,281.1 239.0,283.1 243.9,285.4 248.7,287.8 253.6,290.4 258.4,293.1 263.3,295.8 268.1,298.6 273.0,301.4 277.9,304.2 282.7,306.9 287.6,309.5 292.4,312.0 297.3,314.4 302.1,316.6 307.0,318.7 311.9,320.7 316.7,322.5 321.6,324.1 326.4,325.6 331.3,326.9 336.1,328.1 341.0,329.1 345.9,330.0 350.7,330.8 355.6,331.5 360.4,332.1 365.3,332.6 370.1,333.0 375.0,333.4" fill="none" stroke="#257de0" stroke-width="2.5"/><line x1="35" x2="375" y1="335" y2="335" stroke="#5b6b7d"/><line x1="205.0" x2="205.0" y1="227" y2="335" stroke="#243447" stroke-width="2" stroke-dasharray="6 5"/><text x="59.3" y="355" text-anchor="middle" font-size="15" fill="#5b6b7d">−6</text><text x="132.1" y="355" text-anchor="middle" font-size="15" fill="#5b6b7d">−3</text><text x="205.0" y="355" text-anchor="middle" font-size="15" fill="#5b6b7d">0</text><text x="277.9" y="355" text-anchor="middle" font-size="15" fill="#5b6b7d">+3</text><text x="350.7" y="355" text-anchor="middle" font-size="15" fill="#5b6b7d">+6</text>
+<text x="205" y="376" text-anchor="middle" font-size="15" fill="#5b6b7d">DI（破線が目標どおりの0）</text>
+</svg>
+      <figcaption style="font-size:0.88rem;color:#5b6b7d;margin-top:0.5em;">説明用の模式図です。実測データではありません。</figcaption>
+    </figure>
+    <p>
+      <strong>Aの形</strong>なら、目標EIか標準の撮影条件が合っていません。どちらを直すかは、画質と患者線量で分けます。
+    </p>
+    <div class="blog-table-wrap">
+      <table>
+        <thead><tr><th>平均DI</th><th>画質と患者線量</th><th>直すもの</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="2">＋</td><td>画質に余裕があり、線量が高め</td><td><strong>撮影条件</strong>を下げる</td></tr>
+          <tr><td>どちらも妥当</td><td><strong>目標EI</strong>を上げる</td></tr>
+          <tr><td rowspan="2">−</td><td>ノイズで診断に支障がある</td><td><strong>撮影条件</strong>を上げる</td></tr>
+          <tr><td>どちらも妥当</td><td><strong>目標EI</strong>を下げる</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      撮影条件を直した例では、英国の病院が6台の装置のDIを集め、外れやすい5つの検査で標準のmAsを22〜50%下げました。メーカーの推奨範囲（−3〜＋2）を外れた撮影は、36.0%から28.4%に減っています（Creeden ら, 2020）。
+    </p>
+    <p>
+      目標EIを直す場合は、次の式で平均DIを0に合わせられます。
+    </p>
+    <p class="blog-formula">新しい目標EI = 今の目標EI × 10<sup>（平均DI ÷ 10）</sup></p>
+    <p>
+      たとえば目標EIが250で平均DIが＋2なら、250 × 1.58 = 約396です。集計した期間に、目標EIを変えていないことが前提です。
+    </p>
+    <p>
+      <strong>Bの形</strong>なら、目標を動かしても解決しません。体格に合わせた条件の選び方、ポジショニング、採光野、照射野の絞り方のばらつきを見直します。国内の大学病院の研究では、ICUのポータブル胸部撮影で、前回のmAsとDIから次のmAsを自動で計算したところ、DIが±1に入る割合が42%から81%に増えました（Takaki ら, 2019）。同じ患者さんを繰り返し撮る場面では、前回のDIが次の条件の手がかりになります。
+    </p>
+    <a class="blog-cta" href="/exposure-reference/">
+      <span class="blog-cta-label">関連ツール</span>
+      <div class="blog-cta-title">一般撮影条件参照ツール</div>
+      <div class="blog-cta-desc">部位別のkVp・mAs・距離・グリッドの早見表。標準のmAsを見直すときの出発点に。距離・kVp・グリッドを変えたときのmAs補正も計算できます。ブラウザ完結・無料。</div>
+    </a>
+
+    <h2 id="limits">DIの許容幅はどう決めるか</h2>
+    <p>
+      決まった1つの幅はありません。代表的な考え方は3つです。
+    </p>
+    <div class="blog-table-wrap">
+      <table>
+        <thead><tr><th>出典</th><th>考え方</th></tr></thead>
+        <tbody>
+          <tr><td>AAPM TG116<br>（2009）</td><td>−0.5〜＋0.5を目標範囲とし、±1と±3を対応の区切りにする</td></tr>
+          <tr><td>AAPM TG232<br>（2018）</td><td>平均DIを0に近づけ、自施設のDIの標準偏差（SD）の±1倍と±2倍を区切りにする</td></tr>
+          <tr><td>Tsalafoutas ら<br>（2026）</td><td>少なくとも±2の変動は許容する</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      TG116の幅は、実際の撮影には厳しすぎると指摘されました。TG232が集めたデータでは、DIのSDは1.3〜3.6で、±1に入った撮影は半分未満です。
+    </p>
+    <p>
+      これから始めるなら、TG232の考え方が使いやすいです。順番は、<strong>先に平均を0に合わせ、次に幅を決める</strong>。平均がずれたまま幅を決めると、正常な撮影まで外れと判定されます。運用が落ち着いたら、SDを小さくしていくことを改善の目標にします。
+    </p>
+
+    <h2 id="outlier">1枚だけDIが外れたときの確認点</h2>
+    <p>
+      ふだんは0付近なのに1枚だけ大きく外れたら、線量を疑う前に、EIの計算が正しいかを見ます。
+    </p>
+    <ol>
+      <li><strong>照射野の認識:</strong> 照射野の絞りが認識されていないと、計算に使う範囲がずれます。照射野が広すぎても、DIが高く出ることがあります。</li>
+      <li><strong>金属や防護具:</strong> 人工関節や生殖腺防護具があると、計算範囲の判定に失敗することがあります。</li>
+      <li><strong>検査プロトコルの選び間違い:</strong> 別の部位を選ぶと、目標EIも、装置によってはEIの計算も変わります。</li>
+      <li><strong>AECの採光野:</strong> 胸部で中央だけを使うと、椎体の後ろで線量を測ることになります。ある装置のファントム実験では、左右を使った場合に比べてmAsが3.1倍、EIが3.4倍になりました（Tsalafoutas ら, 2026）。</li>
+      <li><strong>mAs・管電圧・距離・グリッド:</strong> 上の4つに問題がなければ、撮影条件と体格の組み合わせを見直します。</li>
+    </ol>
+    <p>
+      DIだけで撮り直しは決めません。マイナスでも、診断に必要な情報が写っていれば使えることがあります。プラスのときに撮り直すと、患者さんの線量はさらに増えます。
+    </p>
+
+    <h2 id="caution">DIが0でも確かめること</h2>
+    <ul>
+      <li><strong>管電圧は適切か。</strong>TG116は、腰椎正面は65kVでも85kVでも同じように良いDIにできると指摘しています。管電圧が低すぎても、mAsを増やせばDIは0になり、患者線量だけが増えます。条件の決め方は<a href="/blog/mas-kvp-basics/">mAsとkVpの決め方</a>にまとめています。</li>
+      <li><strong>患者線量はどうか。</strong>EIは検出器側の指標です。患者線量は、入射表面線量を<a href="/blog/drl-facility-comparison/">自施設の代表値</a>としてDRLと比べます。</li>
+      <li><strong>ポジショニングは適切か。</strong>DIは、写っている範囲や体位の良し悪しを評価しません。</li>
+    </ul>
+
+    <h2 id="summary">まとめ</h2>
+    <ul>
+      <li>DIの意味は<strong>目標EI</strong>で決まる。初期値や他施設の値をそのまま使わない</li>
+      <li>目標EIは、装置・部位・方向ごとに集めたEIの<strong>中央値</strong>を候補にする。登録の前に、画質と患者線量を確かめる</li>
+      <li>平均DIがずれていたら、画質と線量を見て「目標EI」か「撮影条件」を直す</li>
+      <li>中心は0でばらつきが大きいなら、撮り方をそろえる</li>
+      <li>許容幅は、平均を0に合わせてから、自施設のSDで決める</li>
+      <li>1枚だけの外れは、照射野・金属・プロトコル・採光野から確かめる</li>
+    </ul>
+    <a class="blog-cta" href="/exposure-reference/">
+      <span class="blog-cta-label">関連ツール</span>
+      <div class="blog-cta-title">一般撮影条件参照ツール</div>
+      <div class="blog-cta-desc">mAsを見直すときに、部位別の目安と、距離・kVp・グリッドの補正を確認できます。自施設の値に書き換えて保存もできます。</div>
+    </a>
+
+    <h2 id="faq">よくある質問</h2>
+    <h3>Q. EIの目標値は、いくつにすればよいですか？</h3>
+    <p>
+      全施設に共通する値はありません。EIは、装置のメーカー、部位、検査プロトコル、採光野の選び方で変わるからです。装置・部位・撮影方向ごとに自施設のEIを集め、画質と患者線量に問題がないことを確かめたうえで、中央値を目標EIの候補にします。
+    </p>
+    <h3>Q. DIがマイナスのときは、撮り直しが必要ですか？</h3>
+    <p>
+      DIだけでは決めません。まず画像を見て、診断に必要な情報があるかを確かめます。照射野の認識の誤りや金属の写り込みで、DIが実際の線量と合わないこともあります。判断に迷うときは医師に確認します。
+    </p>
+    <h3>Q. EIやDIから、患者さんの被ばく線量はわかりますか？</h3>
+    <p>
+      わかりません。EIは体を通り抜けて検出器に届いた線量の指標です。同じEIでも、体が厚いほど必要な入射線量は増えます。患者線量は、入射表面線量や面積線量で評価し、DRL（診断参考レベル）と比べます。
+    </p>
+    <h3>Q. S値とEIは何が違いますか？</h3>
+    <p>
+      S値は一部のメーカーが使ってきた指標で、検出器の線量が増えると値が小さくなります。EIはIEC規格で定義された指標で、線量が増えると値も大きくなります。増減の向きが逆なので、新旧の装置が混在する施設では読み違いに注意します。
+    </p>
+
+    <aside class="blog-related" aria-label="関連記事">
+      <div class="blog-related-title">関連記事</div>
+      <ul>
+        <li>
+          <span class="blog-related-tag">一般撮影</span><a href="/blog/mas-kvp-basics/">mAsとkVpの決め方｜15%ルールとグリッドでmAsが変わる理由</a>
+          <p class="blog-related-desc">先にkVp、次にmAsを決める理由と、15%ルール・露出倍数が当てはまる範囲。</p>
+        </li>
+        <li>
+          <span class="blog-related-tag">CT・線量管理</span><a href="/blog/drl-facility-comparison/">自施設の線量代表値の出し方｜DRLと比べるのは中央値、超えたときの見直し手順</a>
+          <p class="blog-related-desc">DRLと比べる自施設の値は中央値。代表値の集め方と、超えたときの見直し手順。</p>
+        </li>
+      </ul>
+    </aside>
+
+    <div class="blog-author">
+      <div class="blog-author-icon" aria-hidden="true">👨‍⚕️</div>
+      <div>
+        <div class="blog-author-name">この記事を書いた人</div>
+        <p>現役16年目の診療放射線技師。CT・MRIを中心に臨床業務のかたわら、放射線技師向けの無料Webツール集 <a href="/about/">RT-Lab</a> を個人で企画・開発・運営しています。医療AI・画像診断まわりの記事は <a href="https://note.com/ri_ai_lab" target="_blank" rel="noopener">note</a> でも書いています。</p>
+      </div>
+    </div>
+
+    <div class="blog-disclaimer">
+      本記事は放射線技師・医療従事者向けの教育目的の解説です。計算値と文献値は、特定の装置や患者さんに対する推奨値ではありません。実際の目標EI・許容幅・撮影条件は、装置・検出器・体格・撮影目的と各施設のプロトコルに基づき、診療放射線技師・医師の判断で決めてください。
+    </div>
+
+    <div class="blog-refs">
+      <div class="blog-refs-title">出典・参考文献</div>
+      <ol>
+        <li>An exposure indicator for digital radiography: AAPM Task Group 116 (Executive Summary). Med Phys. 2009. <a href="https://doi.org/10.1118/1.3121505" target="_blank" rel="noopener">doi:10.1118/1.3121505</a></li>
+        <li>Dave JK, et al. Current state of practice regarding digital radiography exposure indicators and deviation indices: Report of AAPM Imaging Physics Committee Task Group 232. Med Phys. 2018;45(11):e1146-e1160. <a href="https://doi.org/10.1002/mp.13212" target="_blank" rel="noopener">doi:10.1002/mp.13212</a></li>
+        <li>Tsalafoutas IA, et al. Exposure index in digital radiography and its dependence on acquisition parameters, anatomy, and manufacturer. J Appl Clin Med Phys. 2026;27(1):e70331. <a href="https://doi.org/10.1002/acm2.70331" target="_blank" rel="noopener">doi:10.1002/acm2.70331</a></li>
+        <li>Hoerner M, et al. Deriving target exposure indices for common radiography exams based on automatic exposures of flat-field phantoms. J Appl Clin Med Phys. 2026;27(5):e70562. <a href="https://doi.org/10.1002/acm2.70562" target="_blank" rel="noopener">doi:10.1002/acm2.70562</a></li>
+        <li>AbuAzzah E, et al. Bridging TG-116 and TG-232: A retrospective multi-vendor evaluation of deviation index re-centering and process control in digital radiography. J Appl Clin Med Phys. 2026;27(10):e70820. <a href="https://doi.org/10.1002/acm2.70820" target="_blank" rel="noopener">doi:10.1002/acm2.70820</a></li>
+        <li>Guðjónsdóttir J, et al. Are the target exposure index and deviation index used efficiently? Radiography (Lond). 2021;27(3):903-907. <a href="https://doi.org/10.1016/j.radi.2021.02.012" target="_blank" rel="noopener">doi:10.1016/j.radi.2021.02.012</a></li>
+        <li>Creeden A, Curtis M. Optimising default radiographic exposure factors using Deviation Index. Radiography (Lond). 2020;26(4):308-313. <a href="https://doi.org/10.1016/j.radi.2020.02.009" target="_blank" rel="noopener">doi:10.1016/j.radi.2020.02.009</a></li>
+        <li>Park H, et al. Monitoring clinical exposure index and deviation index for dose optimization based on national diagnostic reference level: Focusing on general radiography of extremities. J Xray Sci Technol. 2022;30(3):419-432. <a href="https://doi.org/10.3233/XST-211084" target="_blank" rel="noopener">doi:10.3233/XST-211084</a></li>
+        <li>Takaki T, et al. The clinical significance of modifying X-ray tube current-time product based on prior image deviation index for digital radiography. Phys Med. 2019;63:35-40. <a href="https://doi.org/10.1016/j.ejmp.2019.05.011" target="_blank" rel="noopener">doi:10.1016/j.ejmp.2019.05.011</a></li>
+        <li>Seibert JA, Morin RL. The standardized exposure index for digital radiography: an opportunity for optimization of radiation dose to the pediatric population. Pediatr Radiol. 2011;41(5):573-581. <a href="https://doi.org/10.1007/s00247-010-1954-6" target="_blank" rel="noopener">doi:10.1007/s00247-010-1954-6</a></li>
+      </ol>
+      <p style="margin-top:0.8em;">文献は PubMed で検索しました。3・4・5・10は全文、1は公開PDFの自動読み取り、ほかは抄録で確認しています。IEC 62494-1の規格本文は参照していないため、EIの定義は3の記載によります。</p>
+    </div>
+  </article>
+</main>
+
+<footer class="blog-footer">
+  <div class="blog-footer-links">
+    <a href="/">トップ</a>
+    <a href="/blog/">ブログ一覧</a>
+    <a href="/privacy/">プライバシーポリシー</a>
+    <a href="/contact/">お問い合わせ</a>
+  </div>
+  <div>&copy; 2025 RT-Lab</div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

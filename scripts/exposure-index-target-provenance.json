@@ -1,0 +1,101 @@
+{
+ "_about": "blog/exposure-index-target/ の数値の出どころ（2026-12-31）。",
+ "calculated": {
+  "DIの倍率表": "10^(DI/10)。+1=1.259, +2=1.585, +3=1.995。戻すmAsは 10^(-DI/10)",
+  "新しい目標EIの例": "250×10^(2/10)=396.2",
+  "図": "正規分布の模式図（A 平均+3・SD1.2、B 平均0・SD2.6）。実測ではない"
+ },
+ "editorial": [
+  "平均DIのずれを『目標EI』と『撮影条件』のどちらで直すかの表は編集者の整理。根拠は AbuAzzah 2026 の注意（画質・線量を確かめずに再調整しない）と Creeden 2020 の実例",
+  "TG232 の順番（平均を0に、次にSDで幅）を勧めるのは編集者の判断。AbuAzzah 2026 が同じ順番を述べている"
+ ],
+ "literature": {
+  "TG116 2009": {
+   "doi": "10.1118/1.3121505",
+   "read": "公開PDF（law.resource.org）の自動読み取り。紙面は未確認",
+   "items": {
+    "目標範囲 -0.5〜+0.5、区切り ±1・±3": "Table 2（抽出が崩れており、読み取りによる）",
+    "+1は約125%、-1は約80%": "+1 is approximately 125% of the intended exposure, −1 is 80% of the intended exposure",
+    "腰椎 65kVと85kV": "One can just as readily achieve an acceptable DI for an AP L-Spine view with 65 kVP as with 85 kVP",
+    "人工関節・防護具": "the presence of prostheses or gonadal shielding",
+    "照射野が広いとDIが高く出うる": "自動読み取りの要約（undercollimation may raise it）"
+   }
+  },
+  "TG232 2018": {
+   "doi": "10.1002/mp.13212",
+   "read": "抄録（PubMed）",
+   "items": {
+    "SD 1.3〜3.6、±1に入るのは半分未満": "standard deviation (SD) of 1.3-3.6 ... less than 50% of DI values fell within ... (-1.0 ≤ DI ≤ 1.0)",
+    "推奨": "targeting a mean DI value of 0.0 and action limits at ±1 and ±2 SD of the DI based on actual DI data of an individual site",
+    "TG116は厳しすぎる": "too strict and did not accurately reflect clinical practice"
+   }
+  },
+  "Tsalafoutas 2026": {
+   "doi": "10.1002/acm2.70331",
+   "read": "全文（PMC）",
+   "items": {
+    "EIの定義": "100 times the IAK value in µGy on the image receptor when the RQA‐5 x‐ray beam quality is used",
+    "プロトコルで6〜7倍": "the EI values appear to be six to seven times smaller（1社の装置）",
+    "中央だけの採光野": "the EI value is 3.4 times larger with the C than the LR sensors activated (because of a respective 3.1 times increase in mAs)",
+    "中央値を目標に": "reviewing a large number of images to determine the median EI value and use it as EI_T_",
+    "±2": "a DI variation of at least ±2 should be allowed"
+   }
+  },
+  "Hoerner 2026": {
+   "doi": "10.1002/acm2.70562",
+   "read": "全文（PMC）",
+   "items": {
+    "41台・8社": "41 x-ray units spanning seven institutions、Table 1 に8社",
+    "0.29〜1.02": "Table 2 Chest PA—LR（Canon 0.29、Philips 1.02）",
+    "標準外の撮影を除く": "exclude cases where the default/official protocol had been manually altered"
+   }
+  },
+  "AbuAzzah 2026": {
+   "doi": "10.1002/acm2.70820",
+   "read": "全文（PMC）",
+   "items": {
+    "38,916件・平均DI -3.1・45群中40群": "The baseline DI = -3.1 (SD 3.7) ... Forty of 45 vendor-region-projection groups (88.9%) had an absolute group DI greater than 1.0",
+    "新しい目標EIの式": "Equation 3。グループの幾何平均EIに等しい",
+    "注意": "re‐centering the DI would simply normalize an undesirable exposure practice"
+   }
+  },
+  "Guðjónsdóttir 2021": {
+   "doi": "10.1016/j.radi.2021.02.012",
+   "read": "抄録（PubMed）",
+   "items": {
+    "8部門・未設定2・初期値5・見直し1、30%": "Two departments (25%) had not set EI_T_, five (62.5%) used default values and only one had revised ... 30% of images ... outside the range of -3.0 < DI < +3.0"
+   }
+  },
+  "Creeden 2020": {
+   "doi": "10.1016/j.radi.2020.02.009",
+   "read": "抄録（PubMed）",
+   "items": {
+    "36.0%→28.4%、mAs 22〜50%減": "reduced by between 22% and 50%"
+   }
+  },
+  "Park 2022": {
+   "doi": "10.3233/XST-211084",
+   "read": "抄録（PubMed）",
+   "items": {
+    "最大2.03": "a difference of up to 2.03 in the DI value"
+   }
+  },
+  "Takaki 2019": {
+   "doi": "10.1016/j.ejmp.2019.05.011",
+   "read": "抄録（PubMed）",
+   "items": {
+    "42%→81%": "42% of cases had a DI range of -1 to 1 without using the software; this increased to 81%"
+   }
+  },
+  "Seibert 2011": {
+   "doi": "10.1007/s00247-010-1954-6",
+   "read": "全文（PMC）",
+   "items": {
+    "EIは患者線量ではない": "it is not possible to directly calculate the patient dose from the exposure index value",
+    "S値は線量と逆向き": "Table 2 Fuji, Konica S 400/200/100 at 5/10/20 μGy"
+   }
+  }
+ },
+ "dicom_tags": "(0018,1411) Exposure Index、(0018,1412) Target Exposure Index、(0018,1413) Deviation Index。pydicom の辞書で確認",
+ "not_obtained": "IEC 62494-1 の規格本文"
+}
