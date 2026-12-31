@@ -87,6 +87,30 @@ for (const p of pages) {
   check((body.match(/<h1\b/gi) || []).length === 1, p.url + ': h1 が1つではない');
 }
 
+// 2b. 題名の長さ・パンくず・h1 の中身
+// Google の検索結果（PC）は題名を約640px（全角30字ほど）で切り、長い題名は「｜」の後ろ側だけを出すことがある
+// （2026-12-31 に確認: 「病院の選び方」「がん検診の効果は…」など題名の主題が消えていた）。末尾の「| RT-Lab」は数えない。
+const TITLE_MAX = 640;
+// 効果の確認中・別PRで編集中のため、まだ直していないページ。直したら外す。
+const TITLE_LONG_OK = new Set(['/blog/rousui-simulation-explained/', '/blog/contrast-dose-guide/', '/blog/contrast-timing-methods/']);
+const titleWidth = t => [...t].reduce((w, c) => w + (c.charCodeAt(0) < 256 ? 11.2 : 21.2), 0);
+for (const p of pages) {
+  const t = decodeEntities((p.html.match(/<title>([^<]*)<\/title>/) || [])[1] || '').replace(/\s*\|\s*RT-Lab( Blog)?$/, '');
+  if (!TITLE_LONG_OK.has(p.url)) {
+    check(titleWidth(t) <= TITLE_MAX, p.url + ': 題名が長い（概算 ' + Math.round(titleWidth(t)) + 'px、上限 ' + TITLE_MAX + 'px）。h1 は長くてよいので title だけ短くする');
+  }
+  const h1 = (stripNonContent(p.html).match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '';
+  check(h1.replace(/<[^>]+>/g, '').trim().length > 0, p.url + ': h1 が空（スクリプトで入れる場合も、初期の文字を HTML に書く）');
+  // /rousui/ は外部の原本から作る生成物、/ は起点なのでパンくずを持たない
+  if (p.url !== '/' && p.url !== '/rousui/' && !UNLISTED.has(p.url)) {
+    check(/"@type"\s*:\s*"BreadcrumbList"/.test(p.html), p.url + ': パンくず（BreadcrumbList）の構造化データが無い');
+  }
+}
+for (const p of pages) for (const m of p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+  let ok = true; try { JSON.parse(m[1]); } catch (e) { ok = false; }
+  check(ok, p.url + ': 構造化データ（JSON-LD）が JSON として読めない');
+}
+
 // 3. ツールの登録漏れ（ツール集合は sitemap から独立に導く）
 const toolSlugs = sitemapUrls
   .filter(u => !NON_TOOL.has(u) && !u.startsWith('/blog/'))

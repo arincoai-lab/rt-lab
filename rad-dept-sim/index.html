@@ -6,6 +6,43 @@
   <title>放射線科の多忙な一日 〜放射線科運営シミュレータ〜 | RT-Lab</title>
   <meta name="description" content="救急、入院、外来の患者さんが次々に来る放射線科を、リーダー技師としてさばくブラウザゲーム。一般撮影・CT・MRI の部屋へ患者さんをドラッグし、救急に備え、全体の待ち時間を短くして12時までに終わらせよう。おしゃべり好きのおばあちゃんなど、くせのある患者さんも登場します。">
   <link rel="canonical" href="https://rt-ai-lab.com/rad-dept-sim/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "放射線科の多忙な一日 〜放射線科運営シミュレータ〜",
+    "url": "https://rt-ai-lab.com/rad-dept-sim/",
+    "description": "外来・入院・救急の患者さんを、一般撮影・CT・MRIの部屋へ振り分けるブラウザゲーム。",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ja",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RT-Lab",
+        "item": "https://rt-ai-lab.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "放射線科の多忙な一日",
+        "item": "https://rt-ai-lab.com/rad-dept-sim/"
+      }
+    ]
+  }
+  </script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RT-Lab">
   <meta property="og:url" content="https://rt-ai-lab.com/rad-dept-sim/">
@@ -146,6 +183,9 @@
     .btn.x { background: #e8edf2; color: #0f1318; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     button:focus-visible, a:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+    .more { font-size: 13px; line-height: 1.9; color: var(--sub); }
+    .more ul { margin: 4px 0 0; padding-left: 1.2em; }
+    .more a { color: var(--text); }
   </style>
 </head>
 <body>
@@ -178,6 +218,16 @@
   </div>
   <div class="log" id="log" aria-live="polite"></div>
   <p class="note">検査時間・待てる時間・患者さんの来方は、ゲーム用の目安です。実際の病院の診療時間や待ち時間を表すものではありません。登場する人物は架空です。</p>
+
+  <nav class="more" aria-label="ほかのシミュレーションとツール">
+    ほかのシミュレーションとツール
+    <ul>
+      <li><a href="/rousui/">1.2億分の1.2億 〜無事に老衰できるか〜</a></li>
+      <li><a href="/chest-xray-master/">胸部X線写真の匠（撮影体験ゲーム）</a></li>
+      <li><a href="/flight-dose/">その旅、何マイクロシーベルト？（機内の宇宙線）</a></li>
+      <li><a href="/#tools">放射線技師のためのWebツール一覧</a></li>
+    </ul>
+  </nav>
 </main>
 
 <div class="modal" id="start">
