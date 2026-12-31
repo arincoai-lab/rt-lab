@@ -1,0 +1,92 @@
+{
+ "_about": "blog/contrast-timing-methods/ に2026-12-31に足した節の数値の出どころ。それ以前の記載（ガイドライン2021、Cademartiri 2004）は公開時に照合済み",
+ "studies": {
+  "Cademartiri 2004": {
+   "pmid": "15516601",
+   "read": "PubMed抄録",
+   "quote": [
+    "328.2 HU +/- 58.6 (P > .05) in ROI 1（group 2=bolus tracking）",
+    "20-mL test bolus with 100-mL main bolus",
+    "additional 4-second delay for patient instruction"
+   ]
+  },
+  "Henzler 2012": {
+   "pmid": "20621430",
+   "read": "PubMed抄録",
+   "quote": [
+    "60 consecutive patients ... randomized",
+    "more than 400 Hounsfield units (HU)",
+    "No statistically significant difference between test bolus and bolus tracking was found regarding vessel attenuation or overall image quality",
+    "additional 20 ml Iomeprol 400"
+   ]
+  },
+  "Sun 2013": {
+   "pmid": "23294588",
+   "read": "PubMed抄録",
+   "quote": [
+    "One hundred and eighty-four consecutive patients with mean heart rate ≤65",
+    "483.18±59.07 HU vs. 498.7±83.51 HU, P=0.183（A=bolus tracking）",
+    "15 mL less contrast material volume was administered in the group A"
+   ]
+  },
+  "Yoshida 2020": {
+   "pmid": "32565515",
+   "read": "PubMed抄録（割り付け方法の記載なし。無作為と書かない）",
+   "quote": [
+    "437.6±68.9 HU in group BT and 438.9±69.7 HU in group TB",
+    "5-second after contrast enhancement exceeded a predefined threshold of 150 Hounsfield units",
+    "TB peak attenuation plus 2-second was used as a delay",
+    "Total iodine dose in group TB was significantly higher",
+    "total DLP was not statistically significant (p=0.197)"
+   ]
+  },
+  "Murphy 2024": {
+   "pmcid": "PMC10920937",
+   "read": "PMC全文",
+   "quote": [
+    "Pulmonary artery average 358 ± SD 129.2 / 394 ± SD 133.9 / 0.050",
+    "Aorta average 235 ± SD 82.8 / 319 ± SD 91.8",
+    "peak enhancement plus an additional scan delay time of 7 sec",
+    "injected at 3.5 mL/sec via a 20-gauge cannula",
+    "patient weight was not recorded",
+    "The bolus track protocol used Siemens CARE bolus software",
+    "Platt et al. stated the test injection was not a useful predictor of time to reach peak enhancement in the aorta when using lower flow rates (3 mL/sec) ... only when using a faster injection rate of minimum 4 mL/sec",
+    "Kamr et al.: 600 patients, main pulmonary artery 260.5 HU in the bolus track group and 320 HU in the test bolus group; 18-gauge, 5-6 mL/sec for the test bolus protocol"
+   ],
+   "note": "Platt と Kamr は孫引き。原著は未確認で、記事にも紹介元を書いた"
+  }
+ },
+ "terms": {
+  "TBT": {
+   "doi": "10.6009/jjrt.65.1032",
+   "read": "J-STAGEの抄録を画面で確認",
+   "quote": [
+    "continuously performs the test bolus injection and the main bolus injection",
+    "different of two seconds or more by the case with 43%"
+   ]
+  },
+  "BT/TIの欠点": {
+   "url": "https://www.innervision.co.jp/01inner/2012/pdf/iv201211_039.pdf",
+   "read": "自動読み取り。紙面は未確認",
+   "quote": [
+    "息止め＋心拍安定までの時間設定によっては，撮影に寄与しない造影剤の割合が増加する。",
+    "手技が煩雑で時間がかかる。",
+    "test時と本scan時での還流環境の違いによって造影不良となる場合がある（TDCがずれる）。"
+   ]
+  },
+  "TEC": {
+   "doi": "10.6009/jjrt.26-1599",
+   "read": "自動読み取り",
+   "quote": [
+    "時間–造影効果曲線（time enhancement curve: TEC）を監視し"
+   ]
+  },
+  "リアルプレップ": {
+   "url": "https://iwatect.sakura.ne.jp/yougo.pdf",
+   "read": "自動読み取り。メーカーの一次資料は見つからず",
+   "quote": [
+    "造影剤注入とスキャン開始タイミングを最適化する。基本技術はCT透視。"
+   ]
+  }
+ }
+}
