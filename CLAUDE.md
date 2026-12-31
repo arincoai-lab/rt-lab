@@ -26,6 +26,7 @@
   5. 既存記事の `.blog-related` に新記事を足して**相互リンク**にする
   6. 誘導先ツールページに「📖 より詳しい解説」の逆リンクを追加（**PR記事＝アフィリエイトリンクを含む記事は例外で、ツールページから逆リンクを張らない**。「ツールのページに広告はありません」の表示と矛盾するため）
   7. `sitemap.xml` に新記事の `<url>` を追加。**既存URLの `lastmod` は可視の内容が変わったときだけ動かす**（metaだけの変更で更新すると lastmod の信頼性が落ちる）。記事を足すと一覧の中身も変わるので、**`/blog/` の `lastmod` も新記事の日付にする**（古いままだと `test-onpage.js` が落ちる）
+- **題名（`<title>`）は全角30字ほど（概算640px）まで、検索される語を前半に置く**。末尾は `| RT-Lab`。Google は長い題名を「｜」で分け、後ろ側だけを出すことがある（2026-12-31 に確認）。記事の h1・一覧・JSON-LD の `headline` は長くてよく、`<title>`・`og:title`・`twitter:title` だけ短くする。長さ・パンくず・空の h1 は `test-onpage.js` が検査する。効果の確認中で題名を変えないページは `TITLE_LONG_OK` に入れてある
 - トップ（`index.html`）は `assets/blog.css` を読み込まない。blog.css は `*` リセット・`body`・`:root`（`--bg`/`--text`）をグローバルに定義しており、トップのインライン`<style>`より後に来ると配色が変わる。`.post-*` のスタイルはトップのインライン`<style>`側にある。
 - **favicon と 404 ページ**: 全ページの `<head>` に favicon の `<link>` 3行（`/favicon.ico`・`/assets/icon-192.png`・`/apple-touch-icon.png`）を置く。新しいページを作るときは既存ページからコピーする（`/rousui/` は生成物なので例外）。画像は `python3 scripts/generate-favicon.py` で作り直せる。`404.html`（ルート直下・noindex・リンクは `/` 始まりだけ）は GitHub Pages が存在しないURLに返すページで、**ツールを足したら 404.html のツール一覧にも1行足す**。どちらも抜けると `test-onpage.js` が落ちる。
 - 外部CDN（Chart.js / PapaParse）は SRI（`integrity` + `crossorigin`）付きで読み込む。

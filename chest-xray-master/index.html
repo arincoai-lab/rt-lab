@@ -3,9 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>息を吸って止めてください！胸部X線写真の匠 | RT-Lab</title>
+  <title>息を吸って止めてください！胸部X線写真の匠｜撮影体験ゲーム | RT-Lab</title>
   <meta name="description" content="検診の胸部X線を撮るブラウザゲーム。患者さん5人の立ち位置・体のひねり・肘、パネルの高さを手で合わせ、「吸って、止めて」で曝射。欧州の画質基準（EUR 16260）に沿って100点満点で採点し、撮影までの時間も測ります。日本語・英語対応。">
   <link rel="canonical" href="https://rt-ai-lab.com/chest-xray-master/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "息を吸って止めてください！胸部X線写真の匠",
+    "url": "https://rt-ai-lab.com/chest-xray-master/",
+    "description": "検診の胸部X線の撮影を体験するブラウザゲーム。患者さんの位置と体の向きを合わせて曝射し、欧州の画質基準に沿って採点します。",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "inLanguage": [
+      "ja",
+      "en"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RT-Lab",
+        "item": "https://rt-ai-lab.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "息を吸って止めてください！胸部X線写真の匠",
+        "item": "https://rt-ai-lab.com/chest-xray-master/"
+      }
+    ]
+  }
+  </script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RT-Lab">
   <meta property="og:url" content="https://rt-ai-lab.com/chest-xray-master/">
@@ -93,6 +133,9 @@
     .stat .v { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .stat .v small { font-size: 13px; color: var(--sub); font-weight: 500; margin-left: 3px; }
     #finalList td:last-child, #finalList td:nth-child(2) { text-align: right; font-family: var(--mono); white-space: nowrap; }
+    .more { font-size: 13px; line-height: 1.9; color: var(--sub); }
+    .more ul { margin: 4px 0 0; padding-left: 1.2em; }
+    .more a { color: var(--text); }
   </style>
 </head>
 <body>
@@ -107,7 +150,7 @@
 
   <section id="title">
     <div class="eyebrow">CHEST PA · STANDING</div>
-    <h1 id="tTitle"></h1>
+    <h1 id="tTitle">息を吸って止めてください！<small>胸部X線写真の匠</small></h1>
     <p class="lead" id="tLead"></p>
     <button class="primary" id="btnStart" type="button"></button>
     <button class="ghost" id="btnPractice" type="button"></button>
@@ -154,6 +197,17 @@
     <button class="primary" id="btnAgain" type="button"></button>
     <button class="ghost" id="btnTitle2" type="button"></button>
   </section>
+
+  <nav class="more" aria-label="ほかのシミュレーションとツール">
+    ほかのシミュレーションとツール
+    <ul>
+      <li><a href="/rousui/">1.2億分の1.2億 〜無事に老衰できるか〜</a></li>
+      <li><a href="/flight-dose/">その旅、何マイクロシーベルト？（機内の宇宙線）</a></li>
+      <li><a href="/rad-dept-sim/">放射線科の多忙な一日（放射線科の運営）</a></li>
+      <li><a href="/exposure-reference/">一般撮影条件参照ツール</a></li>
+      <li><a href="/#tools">放射線技師のためのWebツール一覧</a></li>
+    </ul>
+  </nav>
 </div>
 
 <script src="chest-core.js"></script>
