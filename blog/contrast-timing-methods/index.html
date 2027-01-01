@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け | RT-Lab Blog</title>
-<meta name="description" content="造影CTの撮影開始を患者ごとに合わせる方法には、ボーラストラッキング法とテストインジェクション法があります。2つの方式のしくみ、肝ダイナミックCTでの「大動脈のCT値の上昇が100 HUに達してから20〜25秒後」という目安、冠動脈CTで2方式を比べた研究の結果を、画像診断ガイドライン2021と原著論文をもとに現役放射線技師が整理します。">
+<meta name="description" content="ボーラストラッキング法は本番の造影剤を見張って撮影を始め、テストインジェクション法は少量を先に注入して到達時間を測ります。それぞれのメリット・デメリット、2方式を比べた5つの研究、テストボーラストラッキング法やTDC・TECなど用語の違いを、画像診断ガイドライン2021と原著論文から現役放射線技師が整理します。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:title" content="ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け">
-<meta property="og:description" content="造影CTの撮影開始を合わせる2つの方式のしくみと使い分けを、画像診断ガイドライン2021と比較研究から整理。">
+<meta property="og:description" content="造影CTの撮影開始を合わせる2つの方式のしくみ、メリット・デメリット、使い分けを、画像診断ガイドライン2021と5つの比較研究から整理。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://rt-ai-lab.com/blog/contrast-timing-methods/">
 <meta property="og:image" content="https://rt-ai-lab.com/assets/og/contrast-timing-methods.png">
@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="RT-Lab">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け">
-<meta name="twitter:description" content="造影CTの撮影開始を合わせる2つの方式のしくみと使い分けを、画像診断ガイドライン2021と比較研究から整理。">
+<meta name="twitter:description" content="造影CTの撮影開始を合わせる2つの方式のしくみ、メリット・デメリット、使い分けを、画像診断ガイドライン2021と5つの比較研究から整理。">
 <meta name="twitter:image" content="https://rt-ai-lab.com/assets/og/contrast-timing-methods.png">
 <meta name="twitter:image:alt" content="ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け｜RT-Lab Blog">
 <link rel="canonical" href="https://rt-ai-lab.com/blog/contrast-timing-methods/">
@@ -27,9 +27,9 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け",
-  "description": "造影CTの撮影開始を患者ごとに合わせるボーラストラッキング法とテストインジェクション法のしくみと使い分けを解説。肝ダイナミックCTの後期動脈相の目安（大動脈のCT値の上昇が100 HUに達してから20〜25秒後）と、16列CTの冠動脈CTで2方式を比べた無作為化研究の結果を、画像診断ガイドライン2021と原著論文で整理。",
+  "description": "造影CTの撮影開始を患者ごとに合わせるボーラストラッキング法とテストインジェクション法のしくみ、メリット・デメリット、使い分けを解説。冠動脈CTと肺動脈CTで2方式を比べた5つの研究、テストボーラストラッキング法やTDC・TECなどの用語も、画像診断ガイドライン2021と原著論文で整理。",
   "datePublished": "2026-12-08",
-  "dateModified": "2026-12-08",
+  "dateModified": "2027-01-01",
   "author": {
     "@type": "Person",
     "name": "RT-Lab運営者",
@@ -91,7 +91,31 @@
       "name": "どちらの方式を選べばよいですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "検査の目的と施設の方針で決まります。肝臓の多相性造影CTについて、ガイドラインは到達時間の個人差を調節するためにボーラストラッキング法を推奨しています。16列CTの冠動脈CTで2方式を無作為に比べた研究（38例）では、ボーラストラッキングのほうが均一な造影が得られたと結論していますが、古い装置での小規模な研究です。造影剤の追加を避けたいか、到達とピークの時間を事前に知りたいか、といった観点で施設のプロトコルを確認してください。"
+        "text": "検査の目的と施設の方針で決まります。肝臓の多相性造影CTについて、ガイドラインは到達時間の個人差を調節するためにボーラストラッキング法を推奨しています。冠動脈CTでは、2004年の16列CTの研究（38例）でボーラストラッキングのほうが均一でしたが、2013年（184例）と2020年（300例）の研究では上行大動脈のCT値に差がありませんでした。造影剤の追加を避けたいか、到達とピークの時間を事前に知りたいか、といった観点で施設のプロトコルを確認してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ボーラストラッキングとテストインジェクションのデメリットは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ボーラストラッキング法は、目標のCT値に達してから息止めの合図などの待ち時間が要り、その長さによっては撮影に使われない造影剤の割合が増えます。ピークがいつ来るかも撮影の前には分かりません。テストインジェクション法は、テスト分の造影剤が加わり、注入が2回になって手技が煩雑で時間がかかります。テストと本番で循環の状態が変わると、タイミングがずれることもあります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "テストボーラストラッキング法とは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "テスト用の注入と本番の注入を1回の注入で続けて行い、先に届くテスト分のピークをモニタリングで確認して撮影のタイミングを決める方法です。TBT法とも呼ばれ、ボーラストラッキング法とテストインジェクション法を組み合わせた方式です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "TDCとTECの違いは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TDCは time-density curve（時間濃度曲線）、TECは time-enhancement curve（時間造影効果曲線）の略で、造影CTではほぼ同じ意味で使われています。どちらも造影剤によるCT値の変化を時間に沿って描いた曲線です。縦軸がCT値そのものか、造影前からの上昇分かは資料によって違うので、数値を読む前に確かめてください。"
       }
     }
   ]
@@ -124,11 +148,12 @@
   <article class="blog-article">
     <div class="blog-article-meta">
       <span>公開: 2026-12-08</span>
+      <span>更新: 2027-01-01</span>
       <span>カテゴリ: 造影検査</span>
     </div>
     <h1>ボーラストラッキングとテストインジェクションの違い｜造影CTで撮影開始を合わせる2つの方式の使い分け</h1>
     <p class="blog-lead">
-      造影剤が目的の血管に届くまでの時間は、患者ごとに違います。注入開始から決まった秒数で撮る方法だと、心臓の働きが弱い患者では撮影が早すぎることがあります。そのずれを患者ごとに埋めるのが<strong>ボーラストラッキング法</strong>と<strong>テストインジェクション法</strong>です。この記事では、2つの方式がそれぞれ何を測っているのかを確認したうえで、肝臓と冠動脈の例から使い分けの考え方を整理します。
+      造影剤が目的の血管に届くまでの時間は、患者ごとに違います。注入開始から決まった秒数で撮る方法だと、心臓の働きが弱い患者では撮影が早すぎることがあります。そのずれを患者ごとに埋めるのが<strong>ボーラストラッキング法</strong>と<strong>テストインジェクション法</strong>です。この記事では、2つの方式がそれぞれ何を測っているのか、メリットとデメリットは何かを確認したうえで、肝臓・冠動脈・肺動脈の例から使い分けの考え方を整理します。
     </p>
 
     <nav class="blog-toc">
@@ -138,8 +163,10 @@
         <li><a href="#why">撮影開始を固定するとずれる理由</a></li>
         <li><a href="#tracking">ボーラストラッキング法：本番の造影剤を見張る</a></li>
         <li><a href="#test">テストインジェクション法：少量で先に測る</a></li>
-        <li><a href="#evidence">冠動脈CTで2方式を比べた研究</a></li>
+        <li><a href="#pros-cons">2方式のメリットとデメリット</a></li>
+        <li><a href="#evidence">2方式を比べた研究</a></li>
         <li><a href="#choice">使い分けの考え方</a></li>
+        <li><a href="#terms">用語の整理：テストボーラストラッキング法、リアルプレップ、TDCとTEC</a></li>
         <li><a href="#tool">ツールで到達とピークの動きを見る</a></li>
         <li><a href="#summary">まとめ</a></li>
         <li><a href="#faq">よくある質問</a></li>
@@ -212,10 +239,68 @@
     <p>
       測った時間から本番の撮影開始をどう決めるか（ピークの時間をそのまま使うのか、何秒か足すのか）は、ガイドラインには書かれていません。本番の注入はテストより長く続くので、曲線の形もテストとは同じになりません（下の<a href="#tool">ツールの節</a>）。換算のしかたは施設のプロトコルに従ってください。
     </p>
-
-    <h2 id="evidence">冠動脈CTで2方式を比べた研究</h2>
     <p>
-      2方式を直接比べた研究として、Cademartiri らの報告（Radiology, 2004）があります。16列CTの冠動脈CT（検出器12列・コリメーション0.75 mm・回転時間420 ms）で、38例を無作為に2群に分けています。
+      研究で使われた決め方もそろっていません。冠動脈CTでは、テストのピークの時間をそのまま使った報告（Cademartiri 2004）と、ピークに2秒を足した報告（Yoshida 2020）があり、肺動脈CTではピークに7秒を足した報告（Murphy 2024）があります。どれもその施設の装置と注入条件での設定です。
+    </p>
+
+    <h2 id="pros-cons">2方式のメリットとデメリット</h2>
+    <div class="blog-table-wrap">
+      <table>
+        <thead>
+          <tr><th></th><th>ボーラストラッキング法</th><th>テストインジェクション法</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="white-space:nowrap">メリット</td>
+            <td>・テスト分の造影剤が要らない<br>・注入が1回で済む<br>・本番の造影剤の到達をその場で見て開始できる</td>
+            <td>・到達時間とピークの時間が本番の前に分かる<br>・息止めや、心拍が落ち着くまでの時間を設定しやすい</td>
+          </tr>
+          <tr>
+            <td style="white-space:nowrap">デメリット</td>
+            <td>・目標のCT値に達してから、息止めの合図などの待ち時間が要る。その長さによっては、撮影に使われない造影剤の割合が増える<br>・ピークがいつ来るかは、撮影の前には分からない</td>
+            <td>・テスト分の造影剤が加わる<br>・注入が2回になり、手技が煩雑で時間がかかる<br>・テストと本番で循環の状態が変わると、タイミングがずれて造影不良になることがある</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="blog-note">
+      ※ その場で見て開始できること、待ち時間と造影剤の割合、心拍が落ち着くまでの時間の設定、手技の煩雑さ、循環の変化によるずれは、山口（INNERVISION, 2012）の整理によります。ほかの項目は、ガイドラインが説明する方式のしくみから導いた整理です。
+    </p>
+    <p>
+      待ち時間の例として、冠動脈CTの研究では、トリガーから撮影開始までを4秒（Cademartiri 2004）や5秒（Yoshida 2020）としていました。この間も造影剤は流れ続けるので、待ち時間は注入時間と合わせて決める必要があります。
+    </p>
+    <p>
+      テストインジェクション法には、注入速度についての注意もあります。Murphyらの論文は、テスト注入から本番の大動脈のピーク時間を予測できたのは4 mL/s以上で注入したときで、3 mL/sでは役に立たなかったとする先行研究（Plattら）を紹介しています。注入速度を上げられない患者では、テストの結果が本番とずれる可能性を見込んでおく必要があります。
+    </p>
+
+    <h2 id="evidence">2方式を比べた研究</h2>
+    <p>
+      2方式を直接比べた研究を5つ並べます。血管のCT値で見ると、<strong>ボーラストラッキングのほうが高い、または均一だった報告が2つ、差がなかった報告が3つ</strong>です。ただし、網羅的に集めた5つではありません。Murphyらの論文は、肺動脈CTの600例で<strong>テストインジェクションのほうが肺動脈のCT値が高かった</strong>とする別の報告（Kamrら）も紹介しています。その研究のテスト群は、18Gの針で5〜6 mL/sと速く注入していました。
+    </p>
+    <div class="blog-table-wrap">
+      <table>
+        <thead>
+          <tr><th>研究</th><th style="min-width:11em">対象</th><th>血管のCT値（トラッキング／テスト）</th><th>造影剤など</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cademartiri 2004</td><td>冠動脈CT 38例・無作為（16列CT）</td><td>上行大動脈 328／307 HUで有意差なし。均一さはトラッキングが上</td><td>テスト群は20 mL多い</td></tr>
+          <tr><td>Henzler 2012</td><td>肺動脈のデュアルエナジーCT 60例・無作為</td><td>有意差なし（両群とも400 HU超）</td><td>テスト群は20 mL多い</td></tr>
+          <tr><td>Sun 2013</td><td>冠動脈CT 184例・無作為（平均心拍数65以下、高ピッチ撮影、トラッキング群は息止めの合図を短縮）</td><td>上行大動脈 483／499 HUで有意差なし</td><td>トラッキング群が15 mL少ない。線量は有意差なし</td></tr>
+          <tr><td>Yoshida 2020</td><td>冠動脈CT 300例（国内）</td><td>上行大動脈 438／439 HUで同等</td><td>総ヨード量はテスト群が有意に多い。DLPは有意差なし</td></tr>
+          <tr><td>Murphy 2024</td><td>肺動脈CT 200件・後ろ向き</td><td>大動脈 319／235 HUでトラッキングが高い。肺動脈は 394／358 HU（P=0.050で境界）</td><td>実効線量は有意差なし</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      冠動脈CTでは、2013年と2020年の報告はどちらも、上行大動脈のCT値に差がなかったとしています。一方で、テスト分の造影剤はどの研究でも上乗せになります。つまり<strong>造影の濃さだけでは方式の優劣は決めにくく、造影剤の量と手順の違いが選ぶ理由になりやすい</strong>と読めます。
+    </p>
+    <p class="blog-note">
+      ※ Murphy 2024以外は抄録で確認した内容です。Murphy 2024は無作為化されておらず、患者の体重が記録されていません。注入速度は3.5 mL/sで、著者らはテスト群のCT値が低かった理由の一つに挙げています。
+    </p>
+
+    <h3>16列CTの研究（2004年）の中身</h3>
+    <p>
+      Cademartiri らの報告（Radiology, 2004）は、均一さまで調べています。16列CTの冠動脈CT（検出器12列・コリメーション0.75 mm・回転時間420 ms）で、38例を無作為に2群に分けています。
     </p>
     <ul>
       <li><strong>テスト群</strong>：20 mLのテストボーラス＋本注入100 mL。テストボーラスのピークを撮影の遅延時間に使用</li>
@@ -243,7 +328,7 @@
       著者らは、<strong>ボーラストラッキングのほうがテストボーラス法より均一な造影が得られる</strong>と結論しています。勾配は撮影範囲に沿ったCT値の変化を表す指標で、トラッキング群の上行大動脈ではほぼ0（−0.8）でした。一方、肺動脈幹ではトラッキング群の勾配のほうが大きく（テスト群−1.0、トラッキング群−13.3、有意）、すべての血管でトラッキング群が均一だったわけではありません。
     </p>
     <p class="blog-note">
-      ※ 2004年の16列CT・38例の研究で、テスト群はテストのピークをそのまま遅延時間に使っています。撮影時間がずっと短い現在の装置や、テストの結果を補正して使うプロトコルにそのまま当てはめることはできません。
+      ※ 2004年の16列CT・38例の研究で、テスト群はテストのピークをそのまま遅延時間に使っています。撮影時間がずっと短い現在の装置や、テストの結果を補正して使うプロトコルにそのまま当てはめることはできません。上の表のとおり、新しい冠動脈CTの研究では差が出ていません。
     </p>
 
     <h2 id="choice">使い分けの考え方</h2>
@@ -259,12 +344,38 @@
           <tr><td>造影剤の総量を増やしたくない</td><td>上乗せなし</td><td>テスト分（10〜20 mL）が加わる</td></tr>
           <tr><td>到達とピークの時間を本番前に知りたい</td><td>分かるのは目標のCT値に達した時点まで</td><td>到達時間とピーク時間が分かる</td></tr>
           <tr><td>肝臓の多相性造影CT</td><td>ガイドラインが推奨（100 HU上昇から20〜25秒後が一般的）</td><td>到達時間は同じように測れる（ガイドライン）</td></tr>
-          <tr><td>冠動脈CTの造影の均一さ</td><td>16列CTの比較研究でより均一</td><td>同研究ではテストのピークを遅延に使用</td></tr>
+          <tr><td>冠動脈CTの造影の濃さ</td><td colspan="2">2013年・2020年の研究では差なし（2004年の16列CTではトラッキングがより均一）</td></tr>
+          <tr><td>手順を短くしたい</td><td>注入は1回</td><td>注入が2回で、時間がかかる</td></tr>
+          <tr><td>注入速度を上げられない</td><td>本番の到達を直接見る</td><td>3 mL/sではテストが本番の予測に役立たなかったとする報告がある</td></tr>
         </tbody>
       </table>
     </div>
     <p>
       共通して言えるのは、どちらも「造影剤が届く時間の個人差」を測るための方法だということです。注入開始からの固定秒数では、心疾患などで到達が遅い患者を取りこぼすおそれがあります。どちらの方式を使っていても、閾値・遅延時間・テストの換算のしかたが自施設のプロトコルでどう決められているかを把握しておくと、撮影がうまくいかなかったときに原因を追いやすくなります。
+    </p>
+
+    <h2 id="terms">用語の整理：テストボーラストラッキング法、リアルプレップ、TDCとTEC</h2>
+    <h3>テストボーラス法・試験注入法</h3>
+    <p>
+      どちらもテストインジェクション法と同じ方式を指す言葉です。英語の論文では test bolus と書かれ、ガイドラインの肝臓の項では「試験注入法」と書かれています。
+    </p>
+    <h3>テストボーラストラッキング法（TBT法）</h3>
+    <p>
+      名前は似ていますが、2方式を組み合わせた<strong>別の方法</strong>です。テスト用の注入と本番の注入を1回の注入で続けて行い、先に届くテスト分のピークをモニタリングで確認して、それを撮影のタイミングに使います。開発した山口らの冠動脈CTの報告（2009）では、テストインジェクション法より冠動脈のCT値が高く、ばらつきも小さかったとしています。2つの方法で予想した撮影タイミングは、43%の例で2秒以上違いました。
+    </p>
+    <h3>リアルプレップ・CARE Bolus</h3>
+    <p>
+      装置メーカーの機能の名前です。リアルプレップ（Real Prep.）は東芝（現キヤノン）のCTの機能で、CT透視の技術をもとに、造影剤の注入とスキャン開始のタイミングを合わせます。シーメンスのCTでは、CARE Bolusがボーラストラッキングに使われます。メーカーが違うと、名前だけでなくトリガーから撮影開始までの動作や最短の待ち時間も変わりうるので、装置を替えたときは設定を確かめ直してください。
+    </p>
+    <h3>TDCとTECの違い</h3>
+    <p>
+      TDCは time-density curve（時間濃度曲線）、TECは time-enhancement curve（時間造影効果曲線）の略です。<strong>どちらも、造影剤が届いてから抜けていくまでのCT値の変化を時間に沿って描いた曲線</strong>で、造影CTではほぼ同じ意味で使われています。実際、テスト注入で得られる曲線を、TDCと書いている資料（山口 2012）も、TECと書いている論文（鷹尾 2026）もあります。
+    </p>
+    <p>
+      名前より大事なのは<strong>縦軸</strong>です。CT値そのものなのか、造影前からの上昇分なのかで、同じ「100 HU」でも意味が変わります。造影前の血液のCT値を仮に40 HUとすると、上昇分で100 HUはCT値で140 HUです。トリガーの閾値を読むときと同じ注意が要ります。
+    </p>
+    <p class="blog-note">
+      ※ TDCとTECを明確に区別する定義は、今回調べた範囲では見つかりませんでした。文献によって使い分けている場合は、その文献の定義に従ってください。
     </p>
 
     <h2 id="tool">ツールで到達とピークの動きを見る</h2>
@@ -285,7 +396,9 @@
       <li><strong>ボーラストラッキング法</strong>：1スライスの撮影で大動脈のCT値を見張り、目標のCT値に達したことをトリガーに撮影を始める</li>
       <li><strong>テストインジェクション法</strong>：少量（10〜20 mL）を先に注入して到達時間とピーク時間を測り、本番のタイミングを決める</li>
       <li>肝臓の多相性造影CTでは、ガイドラインはボーラストラッキングを推奨。<strong>大動脈のCT値の上昇が100 HUに達してから20〜25秒後</strong>が一般的</li>
-      <li>16列CTの冠動脈CTで比べた研究（38例）では、ボーラストラッキングのほうが均一な造影だった。ただし古い装置での小規模な研究</li>
+      <li>ボーラストラッキング法のメリットは造影剤の追加がなく注入が1回で済むこと、テストインジェクション法のメリットは<strong>到達とピークの時間が本番の前に分かる</strong>こと</li>
+      <li>2方式を比べた5つの研究では、血管のCT値はトラッキングが上か、差なし。冠動脈CTの2013年・2020年の研究では差がなかった</li>
+      <li>テストボーラストラッキング法は、テストと本番を1回の注入で続けて行う別の方法。TDCとTECはほぼ同じ意味で使われる</li>
       <li>閾値（上昇分かCT値そのものか）・遅延時間・テストの換算は<strong>施設のプロトコル</strong>で確かめる</li>
     </ul>
 
@@ -310,7 +423,19 @@
     </p>
     <h3>Q. どちらの方式を選べばよいですか？</h3>
     <p>
-      検査の目的と施設の方針で決まります。肝臓の多相性造影CTについて、ガイドラインは到達時間の個人差を調節するためにボーラストラッキング法を推奨しています。16列CTの冠動脈CTで2方式を無作為に比べた研究（38例）では、ボーラストラッキングのほうが均一な造影が得られたと結論していますが、古い装置での小規模な研究です。造影剤の追加を避けたいか、到達とピークの時間を事前に知りたいか、といった観点で施設のプロトコルを確認してください。
+      検査の目的と施設の方針で決まります。肝臓の多相性造影CTについて、ガイドラインは到達時間の個人差を調節するためにボーラストラッキング法を推奨しています。冠動脈CTでは、2004年の16列CTの研究（38例）でボーラストラッキングのほうが均一でしたが、2013年（184例）と2020年（300例）の研究では上行大動脈のCT値に差がありませんでした。造影剤の追加を避けたいか、到達とピークの時間を事前に知りたいか、といった観点で施設のプロトコルを確認してください。
+    </p>
+    <h3>Q. ボーラストラッキングとテストインジェクションのデメリットは何ですか？</h3>
+    <p>
+      ボーラストラッキング法は、目標のCT値に達してから息止めの合図などの待ち時間が要り、その長さによっては撮影に使われない造影剤の割合が増えます。ピークがいつ来るかも撮影の前には分かりません。テストインジェクション法は、テスト分の造影剤が加わり、注入が2回になって手技が煩雑で時間がかかります。テストと本番で循環の状態が変わると、タイミングがずれることもあります。
+    </p>
+    <h3>Q. テストボーラストラッキング法とは何ですか？</h3>
+    <p>
+      テスト用の注入と本番の注入を1回の注入で続けて行い、先に届くテスト分のピークをモニタリングで確認して撮影のタイミングを決める方法です。TBT法とも呼ばれ、ボーラストラッキング法とテストインジェクション法を組み合わせた方式です。
+    </p>
+    <h3>Q. TDCとTECの違いは何ですか？</h3>
+    <p>
+      TDCは time-density curve（時間濃度曲線）、TECは time-enhancement curve（時間造影効果曲線）の略で、造影CTではほぼ同じ意味で使われています。どちらも造影剤によるCT値の変化を時間に沿って描いた曲線です。縦軸がCT値そのものか、造影前からの上昇分かは資料によって違うので、数値を読む前に確かめてください。
     </p>
 
     <aside class="blog-related" aria-label="関連記事">
@@ -350,6 +475,14 @@
         <li>日本医学放射線学会 編. 画像診断ガイドライン 2021年版「5 消化器」消化器領域の標準的撮像法（肝臓 CT：p.210–212、胆嚢・胆道 CT 表2：p.219）. <a href="https://www.radiology.jp/content/files/gl2021/gl_2021_05.pdf" target="_blank" rel="noopener">PDF</a></li>
         <li>Cademartiri F, Nieman K, van der Lugt A, et al. Intravenous contrast material administration at 16-detector row helical CT coronary angiography: test bolus versus bolus-tracking technique. Radiology. 2004;233(3):817-823. doi:10.1148/radiol.2333030668. <a href="https://pubmed.ncbi.nlm.nih.gov/15516601/" target="_blank" rel="noopener">PubMed</a></li>
         <li>Bae KT. Intravenous contrast medium administration and scan timing at CT: considerations and approaches. Radiology. 2010;256(1):32-61.（造影CTシミュレータのモデルの出典） <a href="https://pubmed.ncbi.nlm.nih.gov/20574084/" target="_blank" rel="noopener">PubMed</a></li>
+        <li>Henzler T, Meyer M, Reichert M, et al. Dual-energy CT angiography of the lungs: comparison of test bolus and bolus tracking techniques for the determination of scan delay. Eur J Radiol. 2012;81(1):132-138. doi:10.1016/j.ejrad.2010.06.023. <a href="https://pubmed.ncbi.nlm.nih.gov/20621430/" target="_blank" rel="noopener">PubMed</a></li>
+        <li>Sun K, Liu GR, Li YC, et al. Intravenous contrast material administration at high-pitch dual-source CT coronary angiography: bolus-tracking technique with shortened time of respiratory instruction versus test bolus technique. Chin Med Sci J. 2013;27(4):225-231. doi:10.1016/s1001-9294(13)60006-1. <a href="https://pubmed.ncbi.nlm.nih.gov/23294588/" target="_blank" rel="noopener">PubMed</a></li>
+        <li>Yoshida M, Matsumoto Y, Masuda T, et al. Comparison of contrast enhancement between bolus-tracking and test-bolus methods on coronary CT angiography. 日本放射線技術学会雑誌. 2020;76(6):579-585. doi:10.6009/jjrt.2020_JSRT_76.6.579. <a href="https://pubmed.ncbi.nlm.nih.gov/32565515/" target="_blank" rel="noopener">PubMed</a></li>
+        <li>Murphy A, White H. A comparison of bolus track and test bolus computed tomography pulmonary angiography and the implications on pulmonary and aortic vessel enhancement, effective dose and suboptimal scan rate. J Med Radiat Sci. 2024;71(1):44-50. doi:10.1002/jmrs.724.（Plattらの先行研究とCARE Bolusの記載もこの論文による） <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10920937/" target="_blank" rel="noopener">PMC</a></li>
+        <li>山口隆義, 高橋大地. 新しい造影方法であるtest bolus tracking法の開発と，冠状動脈CT造影検査における有用性について. 日本放射線技術学会雑誌. 2009;65(8):1032-1040. doi:10.6009/jjrt.65.1032. <a href="https://www.jstage.jst.go.jp/article/jjrt/65/8/65_8_1032/_article/-char/ja/" target="_blank" rel="noopener">J-STAGE</a></li>
+        <li>山口隆義. 新しい造影テクニックTBT（第16回CTサミット報告）. INNERVISION. 2012;27(11):39. <a href="https://www.innervision.co.jp/01inner/2012/pdf/iv201211_039.pdf" target="_blank" rel="noopener">PDF</a></li>
+        <li>鷹尾祐一. 可変ヘリカルピッチスキャンを用いた胸部–下肢CTAにおける造影効果均一化および造影剤量最適化に関する検討. 日本放射線技術学会雑誌. 2026;82(2):26-1599. doi:10.6009/jjrt.26-1599.（TECの用例） <a href="https://www.jstage.jst.go.jp/article/jjrt/82/2/82_26-1599/_html/-char/ja" target="_blank" rel="noopener">J-STAGE</a></li>
+        <li>CT用語集（暫定版）. 2004年8月1日.（リアルプレップの説明） <a href="https://iwatect.sakura.ne.jp/yougo.pdf" target="_blank" rel="noopener">PDF</a></li>
       </ol>
     </div>
   </article>
