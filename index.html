@@ -751,6 +751,28 @@ body {
     gap: 0.25rem;
   }
 }
+
+/* 5項目が1段に収まらない幅では、フッターにもある2項目を隠して1段に保つ */
+@media (max-width: 640px) {
+  .header-logo-text {
+    white-space: nowrap;
+  }
+
+  .header-nav {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  .header-nav a {
+    padding: 0.6rem 0.35rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+
+  .header-nav-wide {
+    display: none;
+  }
+}
 </style>
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -768,8 +790,8 @@ body {
   <nav class="header-nav">
     <a href="#tools">ツール一覧</a>
     <a href="/blog/">ブログ</a>
-    <a href="/about/">サイトについて</a>
-    <a href="/privacy/">プライバシー</a>
+    <a href="/about/" class="header-nav-wide">サイトについて</a>
+    <a href="/privacy/" class="header-nav-wide">プライバシー</a>
     <a href="/contact/">お問い合わせ</a>
   </nav>
 </header>
