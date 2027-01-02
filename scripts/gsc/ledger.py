@@ -31,7 +31,9 @@ BASE_DAYS = 28
 AFTER_OFFSET = 3
 AFTER_DAYS = 28
 DATA_LAG = 3
-SITEWIDE_FILES = 10
+TOUCHED_MIN_LINES = 10  # 期間内の変更がこの行数以上なら「中身を変えた」とみなす（関連リンクの追記は1〜7行）
+_DIFF_FILE = re.compile(r"^diff --git a/(.+) b/\1$")
+_HEAD_TEXT = re.compile(r'^[+-]\s*(?:<title>|<meta\s+name="description")')
 _SPLIT = re.compile(r"(?<!\\)\|")
 
 
@@ -110,22 +112,50 @@ def deploy_date(pr_number: int, runner=subprocess.run) -> dt.date | None:
 
 
 def touched_pages(since: dt.date, until: dt.date, runner=subprocess.run, cwd: str | None = None) -> set[str]:
-    """origin/main で、期間中にコミットがあったページ（`<dir>/index.html` → `/<dir>/`）。"""
+    """origin/main で、期間中に検索の数字へ響く変更があったページ（`<dir>/index.html` → `/<dir>/`）。
+
+    題名・説明文の変更は1行でも数える。ほかは期間内の変更行数の合計が TOUCHED_MIN_LINES 以上のときだけ数える。
+    """
     got = runner(["git", "fetch", "origin", "main"], capture_output=True, text=True, cwd=cwd)
     if got.returncode != 0:
         raise RuntimeError("git fetch に失敗（最新のコミットが分からないので判定しない）")
-    # rt-lab はマージコミットで取り込むので、main に入った日（--first-parent）とマージで入ったファイル（-m）で見る
-    res = runner(["git", "log", "origin/main", "--first-parent", "-m", f"--since={since}",
-                  f"--until={until} 23:59:59", "--name-only", "--format=@@%H"], capture_output=True, text=True, cwd=cwd)
+    # rt-lab はマージコミットで取り込むので、main に入った日（--first-parent）とマージで入った差分（--diff-merges）で見る。
+    # 時刻のない --since は「その日の今の時刻」からになり初日を取りこぼすので、00:00:00 を付ける
+    res = runner(["git", "log", "origin/main", "--first-parent", "--diff-merges=first-parent",
+                  f"--since={since} 00:00:00",
+                  f"--until={until} 23:59:59", "--format=", "-p", "-U0", "--no-renames", "--no-color",
+                  "--no-ext-diff", "--src-prefix=a/", "--dst-prefix=b/", "--", ":(top)*index.html"],
+                 capture_output=True, encoding="utf-8", errors="replace", cwd=cwd)
     if res.returncode != 0:
         raise RuntimeError("git log に失敗（コミットの有無が分からないので判定しない）")
+    return _changed_pages(res.stdout)
+
+
+def _changed_pages(diff: str) -> set[str]:
+    lines: dict[str, int] = {}
     pages: set[str] = set()
-    for block in res.stdout.split("@@")[1:]:
-        files = [f.strip() for f in block.splitlines()[1:] if f.strip().endswith("index.html")]
-        # 10ページ以上を一度に変えたコミットはサイト全体のひな形の変更（favicon・関連リンクなど）とみなし数えない
-        if len(files) < SITEWIDE_FILES:
-            pages |= {normalize_page(f) for f in files}
-    return pages
+    page, in_hunk, added, deleted = None, False, 0, 0
+
+    def close() -> None:
+        if page:  # 1行の書き換えは「-」と「+」の2行で出るので、多いほうを変更行数とする
+            lines[page] = lines.get(page, 0) + max(added, deleted)
+
+    for ln in diff.split("\n"):
+        if ln.startswith("diff --git "):
+            close()
+            m = _DIFF_FILE.match(ln)  # 引用符つきのパス（日本語など）は合わないので数えない
+            path = m.group(1) if m else ""
+            page = normalize_page(path) if path.rsplit("/", 1)[-1] == "index.html" else None
+            in_hunk, added, deleted = False, 0, 0
+        elif ln.startswith("@@"):
+            in_hunk = True
+        elif in_hunk and page and ln[:1] in ("+", "-"):
+            added += ln[0] == "+"
+            deleted += ln[0] == "-"
+            if _HEAD_TEXT.match(ln):
+                pages.add(page)
+    close()
+    return pages | {p for p, n in lines.items() if n >= TOUCHED_MIN_LINES}
 
 
 def _fmt_base(r: dict) -> str:
@@ -149,7 +179,7 @@ def judge(entry: dict, base: dict, after: dict, touched: bool) -> tuple[str, str
     fmt = (lambda v: f"{v:.1%}") if metric == "ctr" else (lambda v: f"{v}")
     change = f"{label} {fmt(base[metric])}→{fmt(after[metric])}、表示 {base['impressions']}→{after['impressions']}"
     if touched:
-        return "判定不能", f"判定期間中に同じページへ別のコミットがあった（{change}）"
+        return "判定不能", f"判定期間中に同じページの題名・説明文が変わったか、変更が合計{TOUCHED_MIN_LINES}行以上あった（{change}）"
     if base["impressions"] < MIN_IMPRESSIONS or after["impressions"] < MIN_IMPRESSIONS:
         return "判定不能", f"表示が {MIN_IMPRESSIONS} 未満の期間がある（{change}）"
     # 順位の動きで判定不能にするのは R1 だけ（R2 は順位を上げるための直しなので、順位が動いて当然）

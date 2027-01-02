@@ -205,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--titles")
     ap.add_argument("--frozen", default="")
     ap.add_argument("--collect-titles", metavar="ROOT")
-    ap.add_argument("--no-git", action="store_true", help="28日以内にコミットのあったページを外さない")
+    ap.add_argument("--no-git", action="store_true", help="28日以内に中身を変えたページも外さない")
     args = ap.parse_args(argv)
     if args.collect_titles:
         print(json.dumps(collect_titles(pathlib.Path(args.collect_titles)), ensure_ascii=False, indent=1))
