@@ -130,6 +130,22 @@ for (const p of pages) {
   }
 }
 
+// 3b. トップの目的別ツール一覧：全ツールのカードが1枚ずつあり、目次のリンク先と件数がグループと合うこと
+{
+  const top = stripNonContent(byUrl.get('/').html);
+  const list = top.slice(top.indexOf('id="tools"'), top.indexOf('id="games"'));
+  const groups = [...list.matchAll(/<section class="tool-group" id="([^"]+)"[\s\S]*?<\/section>/g)]
+    .map(m => ({ id: m[1], slugs: [...m[0].matchAll(/<a href="\/([a-z0-9-]+)\/" class="tool-link"/g)].map(x => x[1]) }));
+  const carded = groups.flatMap(g => g.slugs);
+  for (const s of toolSlugs) {
+    const n = carded.filter(x => x === s).length;
+    check(n === 1, 'トップ: /' + s + '/ のカードが目的別グループの中に ' + n + ' 枚ある（1枚であるべき）');
+  }
+  const jump = [...list.matchAll(/<a href="#(tools-[a-z]+)">[^<]*<span class="tool-jump-count">(\d+)<\/span>/g)].map(m => m[1] + ':' + m[2]);
+  const want = groups.map(g => g.id + ':' + g.slugs.length);
+  check(want.length > 0 && jump.join() === want.join(), 'トップ: 目次（.tool-jump）がグループと合わない。目次=' + jump.join() + ' グループ=' + want.join());
+}
+
 // 4. 被リンク（静的HTML上の <a href>。site.js が注入する応援帯は数えない）
 function normalize(href) {
   let h = href.split('#')[0].split('?')[0].replace(/^https?:\/\/(www\.)?rt-ai-lab\.com/, '');

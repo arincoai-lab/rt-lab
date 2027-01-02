@@ -224,7 +224,7 @@ check(/function runSimulation\(\) \{\s*const \{ weight, co: CO \} = getPatientIn
   const top = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const quick = fs.readFileSync(path.join(ROOT, 'contrast-quick/index.html'), 'utf8');
   const related = fs.readFileSync(path.join(ROOT, 'scripts/generate-related.js'), 'utf8');
-  const card = (top.match(/造影CT薬物動態シミュレータ<\/h3>[\s\S]*?<\/p>/) || [''])[0];
+  const card = (top.match(/造影CT薬物動態シミュレータ<\/h4>[\s\S]*?<\/p>/) || [''])[0];
   check(card.includes(SAFE), 'トップのカードに診療に使えない旨が無い');
   check(quick.includes('診療の判断には使えません'), 'contrast-quick の案内に診療に使えない旨が無い');
   for (const [name, text] of [['本ページ', body], ['トップ', card], ['関連リンク', related]]) {

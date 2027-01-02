@@ -399,6 +399,90 @@ body {
   opacity: 0.7;
 }
 
+/* 目的別のグループ */
+.tool-jump {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.tool-jump a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  background: var(--white);
+  border: 1px solid #c9d9e8;
+  border-radius: 6px;
+  color: var(--main);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.tool-jump a:hover {
+  background: #eef4fa;
+  border-color: var(--main);
+}
+
+.tool-jump-count {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #5f6f7f;
+}
+
+.tool-group {
+  padding-top: 2rem;
+  scroll-margin-top: 60px;
+}
+
+.tool-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.tool-group-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--main);
+}
+
+.tool-group-desc {
+  font-size: 0.875rem;
+  color: #555;
+}
+
+.tool-also {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
+
+.tool-also span {
+  color: #555;
+}
+
+.tool-also a {
+  color: var(--main);
+  padding: 0.25rem 0;
+}
+
+.tool-request {
+  margin-top: 3rem;
+}
+
 /* ===== Posts (最新記事) ===== */
 .posts {
   display: grid;
@@ -647,6 +731,17 @@ body {
     grid-template-columns: 1fr;
   }
 
+  .tool-jump {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .tool-jump a {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
   .section {
     padding: 3rem 1.25rem;
   }
@@ -712,24 +807,61 @@ body {
   </div>
 </section>
 
-<!-- ===== Tools ===== -->
+<!-- ===== Tools =====
+     目的別の6グループ。カードは1ツール1枚で、主な用途のグループに置く。
+     ほかの用途でも使うツールは、そのグループの「こちらも」(.tool-also) からリンクする。 -->
 <section class="section" id="tools">
   <h2 class="section-title">ツール一覧</h2>
-  <div class="tools">
+  <nav class="tool-jump" aria-label="目的からツールを探す">
+    <a href="#tools-ct">CT<span class="tool-jump-count">2</span></a>
+    <a href="#tools-mri">MRI<span class="tool-jump-count">3</span></a>
+    <a href="#tools-xray">一般撮影<span class="tool-jump-count">1</span></a>
+    <a href="#tools-contrast">造影検査<span class="tool-jump-count">3</span></a>
+    <a href="#tools-dose">線量管理・防護<span class="tool-jump-count">2</span></a>
+    <a href="#tools-quality">画質評価・画像解析<span class="tool-jump-count">6</span></a>
+  </nav>
+
+  <section class="tool-group" id="tools-ct" aria-labelledby="tools-ct-title">
+    <div class="tool-group-head">
+      <h3 class="tool-group-title" id="tools-ct-title">CT</h3>
+      <p class="tool-group-desc">線量の計算と、心臓CTの再構成</p>
+    </div>
+    <div class="tools">
 
     <div class="tool-card">
-      <div class="tool-icon">🧠</div>
-      <h3 class="tool-name">DWI高信号と脳の症状マップ</h3>
-      <p class="tool-desc">DWIで光った場所を断面の模式図で選ぶと、起こりうる症状と出る側が、人の図と大きな文字で分かります。クイズ付きの学習用で、診断には使えません。</p>
+      <div class="tool-icon">☢️</div>
+      <h4 class="tool-name">SSDE計算・CT線量推定ツール</h4>
+      <p class="tool-desc">CTDIvol・DLPと患者径からSSDEと実効線量を推定。AAPM Report 204に基づくサイズ換算。Japan DRL 2025との比較機能搭載。複数シリーズの合算にも対応。</p>
       <div class="tool-footer">
         <span class="badge badge-live">✅ 公開中</span>
-        <a href="/dwi-brain-map/" class="tool-link">使ってみる →</a>
+        <a href="/ct-dose-estimator/" class="tool-link">使ってみる →</a>
       </div>
     </div>
 
     <div class="tool-card">
+      <div class="tool-icon">❤️</div>
+      <h4 class="tool-name">心臓CT 最適位相決定ツール</h4>
+      <p class="tool-desc">心拍数・CT装置・再構成モードから最適な再構成位相（% R-R）を算出。拡張中期静止位相（Diastasis）と時間分解能の関係を心電図ビジュアルで確認できます。</p>
+      <div class="tool-footer">
+        <span class="badge badge-live">✅ 公開中</span>
+        <a href="/cardiac-phase-optimizer/" class="tool-link">使ってみる →</a>
+      </div>
+    </div>
+
+    </div>
+    <p class="tool-also"><span>こちらも</span><a href="/contrast-quick/">造影剤クイック計算</a><a href="/drl-comparison/">DRL比較</a><a href="/mtf-calculator/">MTF計算</a><a href="/brain-diff/">脳画像差分</a></p>
+  </section>
+
+  <section class="tool-group" id="tools-mri" aria-labelledby="tools-mri-title">
+    <div class="tool-group-head">
+      <h3 class="tool-group-title" id="tools-mri-title">MRI</h3>
+      <p class="tool-group-desc">日常点検と、画像の学習</p>
+    </div>
+    <div class="tools">
+
+    <div class="tool-card">
       <div class="tool-icon">🧰</div>
-      <h3 class="tool-name">MRI日常点検ツール</h3>
+      <h4 class="tool-name">MRI日常点検ツール</h4>
       <p class="tool-desc">ファントムを同じ条件で2回撮ったDICOM画像から、SNR・均一性・ゴースト比を計算。ROIは自動配置、日ごとの推移をグラフで確認。NEMA MS 1・MS 3 と ACR の手引きの計算手順に基づきます。画像は外部に送信しません。</p>
       <div class="tool-footer">
         <span class="badge badge-live">✅ 公開中</span>
@@ -738,28 +870,8 @@ body {
     </div>
 
     <div class="tool-card">
-      <div class="tool-icon">🩺</div>
-      <h3 class="tool-name">造影検査 腎機能チェッカー（eGFR）</h3>
-      <p class="tool-desc">血清クレアチニン・年齢・性別からeGFR（日本人向け推算式）を即計算しCKD区分を判定。造影CT（ヨード・PC-AKI/メトホルミン）とMRI（ガドリニウム・NSF）のガイドライン閾値の目安を参照。Gd投与量計算つき。保存なし・外部送信なし。</p>
-      <div class="tool-footer">
-        <span class="badge badge-live">✅ 公開中</span>
-        <a href="/egfr-checker/" class="tool-link">使ってみる →</a>
-      </div>
-    </div>
-
-    <div class="tool-card">
-      <div class="tool-icon">☢️</div>
-      <h3 class="tool-name">散乱線シミュレータ（教育用）</h3>
-      <p class="tool-desc">撮影室・CT室・血管撮影室の見取り図に患者・管球・壁を置くと、散乱線と漏れ線の届き方を線量の地図で表示。壁の材質・厚さや立ち位置で線量がどう変わるかを学べます。NCRP Report 147 の方法に基づく桁の目安。</p>
-      <div class="tool-footer">
-        <span class="badge badge-live">✅ 公開中</span>
-        <a href="/scatter-simulator/" class="tool-link">使ってみる →</a>
-      </div>
-    </div>
-
-    <div class="tool-card">
       <div class="tool-icon">🧲</div>
-      <h3 class="tool-name">MRIシミュレータ</h3>
+      <h4 class="tool-name">MRIシミュレータ</h4>
       <p class="tool-desc">脳の模式ファントムに信号方程式を適用し、TE・TR・TI・フリップ角を動かすとMRI画像コントラストがリアルタイムに変化。SE / IR（FLAIR・STIR）/ GRE対応。T1/T2/PD強調の理屈を「画像」で学べる教育ツール。</p>
       <div class="tool-footer">
         <span class="badge badge-live">✅ 公開中</span>
@@ -768,8 +880,90 @@ body {
     </div>
 
     <div class="tool-card">
+      <div class="tool-icon">🧠</div>
+      <h4 class="tool-name">DWI高信号と脳の症状マップ</h4>
+      <p class="tool-desc">DWIで光った場所を断面の模式図で選ぶと、起こりうる症状と出る側が、人の図と大きな文字で分かります。クイズ付きの学習用で、診断には使えません。</p>
+      <div class="tool-footer">
+        <span class="badge badge-live">✅ 公開中</span>
+        <a href="/dwi-brain-map/" class="tool-link">使ってみる →</a>
+      </div>
+    </div>
+
+    </div>
+    <p class="tool-also"><span>こちらも</span><a href="/egfr-checker/">腎機能チェッカー（ガドリニウム造影）</a><a href="/brain-diff/">脳画像差分</a></p>
+  </section>
+
+  <section class="tool-group" id="tools-xray" aria-labelledby="tools-xray-title">
+    <div class="tool-group-head">
+      <h3 class="tool-group-title" id="tools-xray-title">一般撮影</h3>
+      <p class="tool-group-desc">撮影条件の早見表と補正計算</p>
+    </div>
+    <div class="tools">
+
+    <div class="tool-card">
+      <div class="tool-icon">🦴</div>
+      <h4 class="tool-name">一般撮影条件参照</h4>
+      <p class="tool-desc">部位別の標準撮影条件（kVp・mAs・SID・グリッド・焦点）を早見表で確認。代表値を自施設の値に編集・保存でき、kVp15%ルール・グリッド変換係数の補正計算も搭載。新人教育・条件見直しに。</p>
+      <div class="tool-footer">
+        <span class="badge badge-live">✅ 公開中</span>
+        <a href="/exposure-reference/" class="tool-link">使ってみる →</a>
+      </div>
+    </div>
+
+    </div>
+    <p class="tool-also"><span>こちらも</span><a href="/drl-comparison/">DRL比較</a><a href="/scatter-simulator/">散乱線シミュレータ</a><a href="/mtf-calculator/">MTF計算</a></p>
+  </section>
+
+  <section class="tool-group" id="tools-contrast" aria-labelledby="tools-contrast-title">
+    <div class="tool-group-head">
+      <h3 class="tool-group-title" id="tools-contrast-title">造影検査</h3>
+      <p class="tool-group-desc">投与量の計算、腎機能の確認、造影効果の学習</p>
+    </div>
+    <div class="tools">
+
+    <div class="tool-card">
+      <div class="tool-icon">🧮</div>
+      <h4 class="tool-name">造影剤クイック計算</h4>
+      <p class="tool-desc">体重とヨード濃度から造影剤量(mL)・必要ヨード量(gI)・注入速度(mL/s)・注入時間を瞬時に計算。300/350/370 mgI/mL対応。生食後押し・希釈にも対応した、毎日の造影業務向けクイック計算。</p>
+      <div class="tool-footer">
+        <span class="badge badge-live">✅ 公開中</span>
+        <a href="/contrast-quick/" class="tool-link">使ってみる →</a>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🩺</div>
+      <h4 class="tool-name">造影検査 腎機能チェッカー（eGFR）</h4>
+      <p class="tool-desc">血清クレアチニン・年齢・性別からeGFR（日本人向け推算式）を即計算しCKD区分を判定。造影CT（ヨード・PC-AKI/メトホルミン）とMRI（ガドリニウム・NSF）のガイドライン閾値の目安を参照。Gd投与量計算つき。保存なし・外部送信なし。</p>
+      <div class="tool-footer">
+        <span class="badge badge-live">✅ 公開中</span>
+        <a href="/egfr-checker/" class="tool-link">使ってみる →</a>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">💉</div>
+      <h4 class="tool-name">造影CT薬物動態シミュレータ</h4>
+      <p class="tool-desc">Baeの薬物動態モデルに基づき、体格・心拍出量・注入プロトコルから各臓器のTime-Density Curveをリアルタイムにシミュレーション。学習用の計算モデルで、診療の判断には使えません。</p>
+      <div class="tool-footer">
+        <span class="badge badge-live">✅ 公開中</span>
+        <a href="/contrast-simulator/" class="tool-link">使ってみる →</a>
+      </div>
+    </div>
+
+    </div>
+  </section>
+
+  <section class="tool-group" id="tools-dose" aria-labelledby="tools-dose-title">
+    <div class="tool-group-head">
+      <h3 class="tool-group-title" id="tools-dose-title">線量管理・防護</h3>
+      <p class="tool-group-desc">診断参考レベルとの比較と、散乱線の学習</p>
+    </div>
+    <div class="tools">
+
+    <div class="tool-card">
       <div class="tool-icon">📊</div>
-      <h3 class="tool-name">DRL比較ツール</h3>
+      <h4 class="tool-name">DRL比較ツール</h4>
       <p class="tool-desc">施設の検査データをCSVで読み込み、Japan DRLs 2025と自施設の中央値を自動比較。CT（成人・小児）・一般撮影・マンモグラフィ・歯科・IVR・核医学の7モダリティに対応。</p>
       <div class="tool-footer">
         <span class="badge badge-live">✅ 公開中</span>
@@ -778,8 +972,29 @@ body {
     </div>
 
     <div class="tool-card">
+      <div class="tool-icon">☢️</div>
+      <h4 class="tool-name">散乱線シミュレータ（教育用）</h4>
+      <p class="tool-desc">撮影室・CT室・血管撮影室の見取り図に患者・管球・壁を置くと、散乱線と漏れ線の届き方を線量の地図で表示。壁の材質・厚さや立ち位置で線量がどう変わるかを学べます。NCRP Report 147 の方法に基づく桁の目安。</p>
+      <div class="tool-footer">
+        <span class="badge badge-live">✅ 公開中</span>
+        <a href="/scatter-simulator/" class="tool-link">使ってみる →</a>
+      </div>
+    </div>
+
+    </div>
+    <p class="tool-also"><span>こちらも</span><a href="/ct-dose-estimator/">SSDE計算・CT線量推定</a></p>
+  </section>
+
+  <section class="tool-group" id="tools-quality" aria-labelledby="tools-quality-title">
+    <div class="tool-group-head">
+      <h3 class="tool-group-title" id="tools-quality-title">画質評価・画像解析</h3>
+      <p class="tool-group-desc">MTF・NPS・CNRなどの計測と、2時点の画像の差分</p>
+    </div>
+    <div class="tools">
+
+    <div class="tool-card">
       <div class="tool-icon">📈</div>
-      <h3 class="tool-name">MTF計算ツール</h3>
+      <h4 class="tool-name">MTF計算ツール</h4>
       <p class="tool-desc">Circular Edge法によるCT・DR装置の空間分解能（MTF）を定量評価。DICOM/PNG対応。DICOMならPixelSpacing自動取得・16bit解析。</p>
       <div class="tool-footer">
         <span class="badge badge-live">✅ 公開中</span>
@@ -789,7 +1004,7 @@ body {
 
     <div class="tool-card">
       <div class="tool-icon">📉</div>
-      <h3 class="tool-name">NPS計算ツール</h3>
+      <h4 class="tool-name">NPS計算ツール</h4>
       <p class="tool-desc">2D-NPS法によるノイズパワースペクトル計算。DICOM対応。均一ファントム画像からROIを自動分割し、2D-FFT→Radial Averageで1D-NPSを算出。</p>
       <div class="tool-footer">
         <span class="badge badge-live">✅ 公開中</span>
@@ -798,48 +1013,8 @@ body {
     </div>
 
     <div class="tool-card">
-      <div class="tool-icon">💉</div>
-      <h3 class="tool-name">造影CT薬物動態シミュレータ</h3>
-      <p class="tool-desc">Baeの薬物動態モデルに基づき、体格・心拍出量・注入プロトコルから各臓器のTime-Density Curveをリアルタイムにシミュレーション。学習用の計算モデルで、診療の判断には使えません。</p>
-      <div class="tool-footer">
-        <span class="badge badge-live">✅ 公開中</span>
-        <a href="/contrast-simulator/" class="tool-link">使ってみる →</a>
-      </div>
-    </div>
-
-    <div class="tool-card">
-      <div class="tool-icon">🧮</div>
-      <h3 class="tool-name">造影剤クイック計算</h3>
-      <p class="tool-desc">体重とヨード濃度から造影剤量(mL)・必要ヨード量(gI)・注入速度(mL/s)・注入時間を瞬時に計算。300/350/370 mgI/mL対応。生食後押し・希釈にも対応した、毎日の造影業務向けクイック計算。</p>
-      <div class="tool-footer">
-        <span class="badge badge-live">✅ 公開中</span>
-        <a href="/contrast-quick/" class="tool-link">使ってみる →</a>
-      </div>
-    </div>
-
-    <div class="tool-card">
-      <div class="tool-icon">☢️</div>
-      <h3 class="tool-name">SSDE計算・CT線量推定ツール</h3>
-      <p class="tool-desc">CTDIvol・DLPと患者径からSSDEと実効線量を推定。AAPM Report 204に基づくサイズ換算。Japan DRL 2025との比較機能搭載。複数シリーズの合算にも対応。</p>
-      <div class="tool-footer">
-        <span class="badge badge-live">✅ 公開中</span>
-        <a href="/ct-dose-estimator/" class="tool-link">使ってみる →</a>
-      </div>
-    </div>
-
-    <div class="tool-card">
-      <div class="tool-icon">🧠</div>
-      <h3 class="tool-name">脳画像差分ツール</h3>
-      <p class="tool-desc">脳CT/MRIの2シリーズを位置合わせし差分を可視化。剛体・affine・弱い非剛体位置合わせで経時変化を定量評価。DICOM複数スライス対応。</p>
-      <div class="tool-footer">
-        <span class="badge badge-live">✅ 公開中</span>
-        <a href="/brain-diff/" class="tool-link">使ってみる →</a>
-      </div>
-    </div>
-
-    <div class="tool-card">
       <div class="tool-icon">🎯</div>
-      <h3 class="tool-name">CNR計測ツール</h3>
+      <h4 class="tool-name">CNR計測ツール</h4>
       <p class="tool-desc">DICOM画像にROIを設定し、CNR・CNRlow・Detectability Index (d')・Visibilityを自動算出。画質評価に。</p>
       <div class="tool-footer">
         <span class="badge badge-live">✅ 公開中</span>
@@ -848,38 +1023,8 @@ body {
     </div>
 
     <div class="tool-card">
-      <div class="tool-icon">❤️</div>
-      <h3 class="tool-name">心臓CT 最適位相決定ツール</h3>
-      <p class="tool-desc">心拍数・CT装置・再構成モードから最適な再構成位相（% R-R）を算出。拡張中期静止位相（Diastasis）と時間分解能の関係を心電図ビジュアルで確認できます。</p>
-      <div class="tool-footer">
-        <span class="badge badge-live">✅ 公開中</span>
-        <a href="/cardiac-phase-optimizer/" class="tool-link">使ってみる →</a>
-      </div>
-    </div>
-
-    <div class="tool-card">
-      <div class="tool-icon">🦴</div>
-      <h3 class="tool-name">一般撮影条件参照</h3>
-      <p class="tool-desc">部位別の標準撮影条件（kVp・mAs・SID・グリッド・焦点）を早見表で確認。代表値を自施設の値に編集・保存でき、kVp15%ルール・グリッド変換係数の補正計算も搭載。新人教育・条件見直しに。</p>
-      <div class="tool-footer">
-        <span class="badge badge-live">✅ 公開中</span>
-        <a href="/exposure-reference/" class="tool-link">使ってみる →</a>
-      </div>
-    </div>
-
-    <div class="tool-card">
-      <div class="tool-icon">🔀</div>
-      <h3 class="tool-name">Subtractionツール（脳CT/MRI差分）</h3>
-      <p class="tool-desc">2時点の脳CT/MRIを位置合わせして差分を確認するツールの出力例。差分オーバーレイ・代表スライス・レポートのサンプルを掲載した研究公開デモです。</p>
-      <div class="tool-footer">
-        <span class="badge badge-dev">🔬 研究公開</span>
-        <a href="/subtraction-demo/" class="tool-link">デモを見る →</a>
-      </div>
-    </div>
-
-    <div class="tool-card">
       <div class="tool-icon">🎯</div>
-      <h3 class="tool-name">Task-based IQ評価ツール</h3>
+      <h4 class="tool-name">Task-based IQ評価ツール</h4>
       <p class="tool-desc">CTの低コントラスト条件を比較するための画質評価ツール。DICOM画像からCNR・NPS・タスク関数を算出し、観察者モデルにもとづく検出能を評価します。</p>
       <div class="tool-footer">
         <span class="badge badge-dev">🔬 研究公開</span>
@@ -888,15 +1033,37 @@ body {
     </div>
 
     <div class="tool-card">
-      <div class="tool-icon">💡</div>
-      <h3 class="tool-name">ほしいツールを教えてください</h3>
-      <p class="tool-desc">「こんな計算・確認ツールがあったら」という要望を受け付けています。2分ほどで終わり、ログインもメールアドレスも要りません。患者さんの情報・院内の資料・施設名は書かないでください。</p>
+      <div class="tool-icon">🧠</div>
+      <h4 class="tool-name">脳画像差分ツール</h4>
+      <p class="tool-desc">脳CT/MRIの2シリーズを位置合わせし差分を可視化。剛体・affine・弱い非剛体位置合わせで経時変化を定量評価。DICOM複数スライス対応。</p>
       <div class="tool-footer">
-        <span class="badge badge-dev">📝 要望フォーム</span>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe8YNkJZz-g1M8rzKPFgclE0DpwxTRcYGk2LL2lfu3BVtXNdg/viewform" class="tool-link" target="_blank" rel="noopener">要望を送る →</a>
+        <span class="badge badge-live">✅ 公開中</span>
+        <a href="/brain-diff/" class="tool-link">使ってみる →</a>
       </div>
     </div>
 
+    <div class="tool-card">
+      <div class="tool-icon">🔀</div>
+      <h4 class="tool-name">Subtractionツール（脳CT/MRI差分）</h4>
+      <p class="tool-desc">2時点の脳CT/MRIを位置合わせして差分を確認するツールの出力例。差分オーバーレイ・代表スライス・レポートのサンプルを掲載した研究公開デモです。</p>
+      <div class="tool-footer">
+        <span class="badge badge-dev">🔬 研究公開</span>
+        <a href="/subtraction-demo/" class="tool-link">デモを見る →</a>
+      </div>
+    </div>
+
+    </div>
+    <p class="tool-also"><span>こちらも</span><a href="/mri-qa/">MRI日常点検（SNR・均一性）</a></p>
+  </section>
+
+  <div class="tool-card tool-request">
+    <div class="tool-icon">💡</div>
+    <h3 class="tool-name">ほしいツールを教えてください</h3>
+    <p class="tool-desc">「こんな計算・確認ツールがあったら」という要望を受け付けています。2分ほどで終わり、ログインもメールアドレスも要りません。患者さんの情報・院内の資料・施設名は書かないでください。</p>
+    <div class="tool-footer">
+      <span class="badge badge-dev">📝 要望フォーム</span>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSe8YNkJZz-g1M8rzKPFgclE0DpwxTRcYGk2LL2lfu3BVtXNdg/viewform" class="tool-link" target="_blank" rel="noopener">要望を送る →</a>
+    </div>
   </div>
 </section>
 
